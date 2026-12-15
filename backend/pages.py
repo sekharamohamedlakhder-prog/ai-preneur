@@ -63,10 +63,11 @@ def _err(request, e):
     messages.error(request, word(str(e), request.lang))
 
 
-def chart_data(fc, alt=None):
+def chart_data(fc, alt=None, mark=None):
+    """mark: index of a day to show as a divider on the chart (day 7 = index 6)."""
     return {"dates": fc["dates"], "expected": fc["expected"], "bad": fc["bad"], "good": fc["good"],
             "cushion": fc["cushion"], "cash": fc["cash_tonight"], "events": fc["events"], "low": fc["lowest"]["index"],
-            "level": fc["level"], "alt": alt[:len(fc["dates"])] if alt else None}
+            "level": fc["level"], "alt": alt[:len(fc["dates"])] if alt else None, "mark": mark}
 
 
 def lab_chart(r):
@@ -137,7 +138,8 @@ def forecast(request, shop):
             for j, d in enumerate(fc["dates"])]
     alert_day = next((d["date"] for d in days if d["level"] in ("danger", "watch")), None)
     return show(request, "forecast.html", shop, fc=fc, s=f["text"], cards=f["cards"], week=f["coming_up"],
-                few_sales=f["few_sales"], steps=actions.setup_steps(shop), chart=chart_data(fc),
+                week7=f["week"], few_sales=f["few_sales"], steps=actions.setup_steps(shop),
+                chart=chart_data(fc, mark=6 if fc["horizon"] > 7 else None),
                 days=days, alert_day=alert_day,
                 normal=[{"name": DAYS_FULL[request.lang][w],
                          "v": fc["normal_day"].get(w, fc["normal_day"].get(str(w), 0))} for w in range(7)])

@@ -6,13 +6,13 @@
 <title>{% w "Cash Assistant" %}{% if shop %} - {{ shop.name }}{% endif %}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="{% static 'css/app.css' %}?v=18">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f5d4a'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>C</text></svg>">
+<link rel="stylesheet" href="{% static 'css/app.css' %}?v=20">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23157F1F'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>C</text></svg>">
 <script>
 window.CA = {label: "{{ shop.currency|default:'DA'|escapejs }}",
-  L: {expected: "{% w 'Expected cash' %}", range: "{% w 'Likely range' %}", alt: "{% w 'What if' %}", real: "{% w 'Really happened' %}"}};
+  L: {expected: "{% w 'Expected cash' %}", range: "{% w 'Likely range' %}", alt: "{% w 'What if' %}", real: "{% w 'Really happened' %}", day7: "{% w 'Day 7' %}"}};
 </script>
 </head>
 <body>
@@ -63,20 +63,21 @@ window.CA = {label: "{{ shop.currency|default:'DA'|escapejs }}",
     <!-- Nav links -->
     <div class="side-body">
       <a href="{% url 'forecast' shop.id %}" class="{% if page == 'forecast' %}on{% endif %}"><span class="ic"><i class="ti ti-chart-line" aria-hidden="true"></i></span>{% w "Forecast" %}</a>
-      <a href="{% url 'bills' shop.id %}" class="{% if page == 'bills' %}on{% endif %}"><span class="ic"><i class="ti ti-receipt-2" aria-hidden="true"></i></span>{% w "Bills & income" %}</a>
+      <a href="{% url 'assistant' shop.id %}" class="{% if page == 'assistant' %}on{% endif %}"><span class="ic"><i class="ti ti-robot" aria-hidden="true"></i></span>{% w "Ask your data" %}</a>
       <a href="{% url 'sales' shop.id %}" class="{% if page == 'sales' %}on{% endif %}"><span class="ic"><i class="ti ti-pencil" aria-hidden="true"></i></span>{% w "Sales today" %}</a>
+      <a href="{% url 'bills' shop.id %}" class="{% if page == 'bills' %}on{% endif %}"><span class="ic"><i class="ti ti-receipt-2" aria-hidden="true"></i></span>{% w "Bills & income" %}</a>
+      <p class="side-sec">{% w "Tools" %}</p>
+      <a href="{% url 'spend' shop.id %}" class="{% if page == 'spend' %}on{% endif %}"><span class="ic"><i class="ti ti-wallet" aria-hidden="true"></i></span>{% w "Safe to spend" %}</a>
+      <a href="{% url 'chase' shop.id %}" class="{% if page == 'chase' %}on{% endif %}"><span class="ic"><i class="ti ti-users" aria-hidden="true"></i></span>{% w "Who to chase" %}</a>
+      <a href="{% url 'late' shop.id %}" class="{% if page == 'late' %}on{% endif %}"><span class="ic"><i class="ti ti-clock" aria-hidden="true"></i></span>{% w "Late payment test" %}</a>
+      <a href="{% url 'long' shop.id %}" class="{% if page == 'long' %}on{% endif %}"><span class="ic"><i class="ti ti-calendar-month" aria-hidden="true"></i></span>{% w "Long term" %}</a>
+      <p class="side-sec">{% w "Shop" %}</p>
       <a href="{% url 'import' shop.id %}" class="{% if page == 'import' %}on{% endif %}"><span class="ic"><i class="ti ti-upload" aria-hidden="true"></i></span>{% w "Import a file" %}</a>
       <a href="{% url 'settings' shop.id %}" class="{% if page == 'settings' %}on{% endif %}"><span class="ic"><i class="ti ti-settings" aria-hidden="true"></i></span>{% w "Settings" %}</a>
-      <a href="{% url 'assistant' shop.id %}" class="{% if page == 'assistant' %}on{% endif %}"><span class="ic"><i class="ti ti-message-chatbot-2" aria-hidden="true"></i></span>{% w "Ask your data" %}</a>
       <p class="side-sec">{% w "Proof" %}</p>
       <a href="{% url 'jury' %}"><span class="ic"><i class="ti ti-certificate" aria-hidden="true"></i></span>{% w "Jury page" %}</a>
       <a href="{% url 'lab' shop.id %}" class="{% if page == 'lab' %}on{% endif %}"><span class="ic"><i class="ti ti-flask" aria-hidden="true"></i></span>{% w "Test lab" %}</a>
       <a href="{% url 'results' %}"><span class="ic"><i class="ti ti-checklist" aria-hidden="true"></i></span>{% w "Model results" %}</a>
-      <p class="side-sec">{% w "Extras" %}</p>
-      <a href="{% url 'late' shop.id %}" class="{% if page == 'late' %}on{% endif %}"><span class="ic"><i class="ti ti-clock" aria-hidden="true"></i></span>{% w "Late payment test" %}</a>
-      <a href="{% url 'chase' shop.id %}" class="{% if page == 'chase' %}on{% endif %}"><span class="ic"><i class="ti ti-users" aria-hidden="true"></i></span>{% w "Who to chase" %}</a>
-      <a href="{% url 'spend' shop.id %}" class="{% if page == 'spend' %}on{% endif %}"><span class="ic"><i class="ti ti-wallet" aria-hidden="true"></i></span>{% w "Safe to spend" %}</a>
-      <a href="{% url 'long' shop.id %}" class="{% if page == 'long' %}on{% endif %}"><span class="ic"><i class="ti ti-calendar-month" aria-hidden="true"></i></span>{% w "Long term" %}</a>
     </div>
     <!-- Language + user (desktop) -->
     <div class="side-footer">
@@ -106,8 +107,13 @@ window.CA = {label: "{{ shop.currency|default:'DA'|escapejs }}",
   {% block single %}{% endblock %}
 </main>
 {% endif %}
+{% if shop %}
+<a href="{% url 'assistant' shop.id %}" class="fab-assistant {% if page == 'assistant' %}on{% endif %}" aria-label="{% w 'Ask your data' %}" title="{% w 'Ask your data' %}">
+  <i class="ti ti-robot" aria-hidden="true"></i>
+</a>
+{% endif %}
 <footer class="foot">{% w "Advice only. The app never pays or sends anything. Your data stays on this computer." %}</footer>
-<script src="{% static 'js/app.js' %}?v=9"></script>
+<script src="{% static 'js/app.js' %}?v=10"></script>
 <script>
 function toggleShops(btn) {
   var menu = document.getElementById('shops-menu');

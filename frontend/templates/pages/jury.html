@@ -57,6 +57,6 @@
 
 <div class="card"><h3>{% w "Every variable of the model" %}</h3>
 <p class="mute">{% w "Frozen before the final exam. They do not change with your numbers." %}</p>
-<div class="tablewrap"><table><thead><tr><th>{% w "Variable" %}</th><th class="r">{% w "Value" %}</th><th>{% w "What it does" %}</th></tr></thead><tbody>
-{% for n, v, m in variables %}<tr><td><code dir="ltr">{{ n }}</code></td><td class="r"><bdi dir="ltr">{{ v }}</bdi></td><td>{% w m %}</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="tablewrap"><table><thead><tr><th>{% w "Value" %}</th><th>{% w "What it does" %}</th></tr></thead><tbody>
+{% for n, v, m in variables %}<tr><td style="white-space:nowrap"><b><bdi dir="ltr">{{ v }}</bdi></b></td><td>{% w m %}</td></tr>{% endfor %}</tbody></table></div></div>
 {% endblock %}

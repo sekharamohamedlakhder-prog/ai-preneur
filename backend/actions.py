@@ -248,6 +248,32 @@ def next_sales_day(shop):
     return min(d, date.today())
 
 
+# ------------------------------------------------------------------ the 7-day slice
+def week_view(fc, days=7):
+    """The first `days` of the SAME 30-day run - a slice, not a second forecast.
+
+    The model is frozen at H=30 (model/frozen_model.py). Day 7 is already inside it, so there is
+    nothing to compute again here: we only read days 1-7 of the arrays the 30-day run returned.
+    """
+    h = min(int(days), int(fc["horizon"]))
+    if h <= 0:
+        return None
+    exp, bad = fc["expected"][:h], fc["bad"][:h]
+    chance, level = fc["chance_below"][:h], fc["level"][:h]
+    li = min(range(h), key=lambda j: exp[j])
+    return {
+        "days": h,
+        "end_date": fc["dates"][h - 1],
+        "end_expected": exp[h - 1],
+        "lowest": {"date": fc["dates"][li], "expected": exp[li], "bad": bad[li]},
+        "worst_chance": max(chance),
+        "status": "danger" if "danger" in level else "watch" if "watch" in level else "ok",
+        "tone": "danger" if "danger" in level else "careful" if "watch" in level else "safe",
+        "days_at_risk": sum(1 for x in level if x != "ok"),
+        "first_risk_day": next((fc["dates"][j] for j in range(h) if level[j] != "ok"), None),
+    }
+
+
 # ------------------------------------------------------------------ the forecast, ready to show
 def forecast(shop, lang="en"):
     """Model result + the short sentences + what is coming in the next 7 days."""
@@ -256,7 +282,7 @@ def forecast(shop, lang="en"):
     fc = get_forecast(shop)
     text = sentences.owner_sentences(fc, lang, shop.currency)
     return {"forecast": fc, "text": text, "cards": sentences.answer_cards(fc, lang, shop.currency),
-            "coming_up": sentences.week_items(fc, 7),
+            "coming_up": sentences.week_items(fc, 7), "week": week_view(fc, 7),
             "few_sales": fc["history_days"] < 28}
 
 

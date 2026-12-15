@@ -42,33 +42,39 @@
     if (rtl) svg.style.direction = "ltr";
     for (var i = 0; i <= 4; i++) {
       var v = lo + (hi - lo) * i / 4;
-      el("line", { x1: l, x2: W - r, y1: Y(v), y2: Y(v), stroke: "#1a2a24", "stroke-opacity": .08 }, svg);
-      var tx = el("text", { x: l - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11.5, fill: "#5a6e65" }, svg);
+      el("line", { x1: l, x2: W - r, y1: Y(v), y2: Y(v), stroke: "#393E41", "stroke-opacity": .08 }, svg);
+      var tx = el("text", { x: l - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11.5, fill: "#737B7D" }, svg);
       tx.textContent = k(v);
     }
     var step = n > 10 ? 7 : 1;
     for (var j = 0; j < n; j += step) {
-      var tt = el("text", { x: X(j), y: H - 22, "text-anchor": "middle", "font-size": 11.5, fill: "#5a6e65" }, svg);
+      var tt = el("text", { x: X(j), y: H - 22, "text-anchor": "middle", "font-size": 11.5, fill: "#737B7D" }, svg);
       tt.textContent = short(d.dates[j]);
     }
     var x0 = d.cash !== null && d.cash !== undefined ? X(-1) + "," + Y(d.cash) + " " : "";
     var pts = function (a) { return a.map(function (v, j) { return v === null ? null : X(j) + "," + Y(v); }).filter(Boolean).join(" "); };
     // likely range
     var band = x0 + pts(d.good) + " " + d.bad.map(function (v, j) { return X(j) + "," + Y(v); }).reverse().join(" ");
-    el("polygon", { points: band, fill: "rgba(10,79,62,.14)" }, svg);
-    if (lo < 0 && hi > 0) el("line", { x1: l, x2: W - r, y1: Y(0), y2: Y(0), stroke: "#1a2a24", "stroke-opacity": .45 }, svg);
+    el("polygon", { points: band, fill: "rgba(21,127,31,.14)" }, svg);
+    if (lo < 0 && hi > 0) el("line", { x1: l, x2: W - r, y1: Y(0), y2: Y(0), stroke: "#393E41", "stroke-opacity": .45 }, svg);
     if (d.cushion !== null && d.cushion !== undefined)
-      el("line", { x1: l, x2: W - r, y1: Y(d.cushion), y2: Y(d.cushion), stroke: "#c73828", "stroke-width": 2, "stroke-dasharray": "7 5" }, svg);
-    if (d.alt) el("polyline", { points: x0 + pts(d.alt), fill: "none", stroke: "#b87012", "stroke-width": 3, "stroke-dasharray": "2 5", "stroke-linecap": "round" }, svg);
-    el("polyline", { points: x0 + pts(d.expected), fill: "none", stroke: "#0a4f3e", "stroke-width": 3, "stroke-linejoin": "round" }, svg);
+      el("line", { x1: l, x2: W - r, y1: Y(d.cushion), y2: Y(d.cushion), stroke: "#D00000", "stroke-width": 2, "stroke-dasharray": "7 5" }, svg);
+    if (d.alt) el("polyline", { points: x0 + pts(d.alt), fill: "none", stroke: "#A66B18", "stroke-width": 3, "stroke-dasharray": "2 5", "stroke-linecap": "round" }, svg);
+    el("polyline", { points: x0 + pts(d.expected), fill: "none", stroke: "#157F1F", "stroke-width": 3, "stroke-linejoin": "round" }, svg);
     if (d.real) el("polyline", { points: x0 + pts(d.real), fill: "none", stroke: "#2563eb", "stroke-width": 3, "stroke-linejoin": "round" }, svg);
     (d.events || []).forEach(function (e) {
-      var c = el("circle", { cx: X(e.day), cy: H - b + 6, r: 5, fill: e.amount < 0 ? "#c73828" : "#1a7840" }, svg);
+      var c = el("circle", { cx: X(e.day), cy: H - b + 6, r: 5, fill: e.amount < 0 ? "#D00000" : "#00AF54" }, svg);
       var ti = el("title", {}, c); ti.textContent = e.what + " " + money(e.amount);
     });
-    if (d.low !== null && d.low !== undefined) el("circle", { cx: X(d.low), cy: Y(d.expected[d.low]), r: 6.5, fill: "#c73828", stroke: "#fff", "stroke-width": 2 }, svg);
+    if (d.low !== null && d.low !== undefined) el("circle", { cx: X(d.low), cy: Y(d.expected[d.low]), r: 6.5, fill: "#D00000", stroke: "#fff", "stroke-width": 2 }, svg);
+    // day-7 divider: where the 7-day view of the same run stops
+    if (d.mark !== null && d.mark !== undefined && d.mark < n - 1) {
+      el("line", { x1: X(d.mark), x2: X(d.mark), y1: t, y2: H - b, stroke: "#157F1F", "stroke-opacity": .45, "stroke-width": 1.5, "stroke-dasharray": "4 4" }, svg);
+      var ml = el("text", { x: X(d.mark), y: t + 11, "text-anchor": "middle", "font-size": 11, fill: "#157F1F", "fill-opacity": .8 }, svg);
+      ml.textContent = L.day7 || "Day 7";
+    }
     // hover
-    var guide = el("line", { y1: t, y2: H - b, stroke: "#1a2a24", "stroke-opacity": 0, "stroke-width": 1 }, svg);
+    var guide = el("line", { y1: t, y2: H - b, stroke: "#393E41", "stroke-opacity": 0, "stroke-width": 1 }, svg);
     var tip = document.createElement("div"); tip.className = "ctip"; box.appendChild(tip);
     svg.addEventListener("mousemove", function (ev) {
       var rect = svg.getBoundingClientRect(), x = (ev.clientX - rect.left) * W / rect.width;
@@ -96,19 +102,19 @@
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H }, box); svg.style.direction = "ltr";
     for (var i = 0; i <= 4; i++) {
       var v = lo + (hi - lo) * i / 4;
-      el("line", { x1: l, x2: W - r, y1: Y(v), y2: Y(v), stroke: "#1a2a24", "stroke-opacity": .08 }, svg);
-      el("text", { x: l - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11.5, fill: "#5a6e65" }, svg).textContent = k(v);
+      el("line", { x1: l, x2: W - r, y1: Y(v), y2: Y(v), stroke: "#393E41", "stroke-opacity": .08 }, svg);
+      el("text", { x: l - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11.5, fill: "#737B7D" }, svg).textContent = k(v);
     }
-    el("line", { x1: l, x2: W - r, y1: Y(0), y2: Y(0), stroke: "#1a2a24", "stroke-opacity": .4 }, svg);
-    el("line", { x1: l, x2: W - r, y1: Y(d.cushion), y2: Y(d.cushion), stroke: "#c73828", "stroke-width": 2, "stroke-dasharray": "7 5" }, svg);
+    el("line", { x1: l, x2: W - r, y1: Y(0), y2: Y(0), stroke: "#393E41", "stroke-opacity": .4 }, svg);
+    el("line", { x1: l, x2: W - r, y1: Y(d.cushion), y2: Y(d.cushion), stroke: "#D00000", "stroke-width": 2, "stroke-dasharray": "7 5" }, svg);
     d.end.forEach(function (v, j) {
       var x = l + j * bw + bw * .18, w = bw * (d.alt ? .32 : .64);
-      el("rect", { x: x, y: Math.min(Y(v), Y(0)), width: w, height: Math.abs(Y(v) - Y(0)), rx: 3, fill: v < d.cushion ? "#c73828" : "#0a4f3e" }, svg)
+      el("rect", { x: x, y: Math.min(Y(v), Y(0)), width: w, height: Math.abs(Y(v) - Y(0)), rx: 3, fill: v < d.cushion ? "#D00000" : "#157F1F" }, svg)
         .appendChild(document.createElementNS(NS, "title")).textContent = d.months[j] + ": " + money(v);
-      if (d.alt) el("rect", { x: x + w + 2, y: Math.min(Y(d.alt[j]), Y(0)), width: w, height: Math.abs(Y(d.alt[j]) - Y(0)), rx: 3, fill: "#b87012" }, svg)
+      if (d.alt) el("rect", { x: x + w + 2, y: Math.min(Y(d.alt[j]), Y(0)), width: w, height: Math.abs(Y(d.alt[j]) - Y(0)), rx: 3, fill: "#A66B18" }, svg)
         .appendChild(document.createElementNS(NS, "title")).textContent = d.months[j] + ": " + money(d.alt[j]);
-      if (d.low[j] !== null) el("line", { x1: l + j * bw + bw / 2, x2: l + j * bw + bw / 2, y1: Y(d.low[j]), y2: Y(d.high[j]), stroke: "#1a2a24", "stroke-opacity": .5, "stroke-width": 1.5 }, svg);
-      var tx = el("text", { x: l + j * bw + bw / 2, y: H - 24, "text-anchor": "middle", "font-size": 10.5, fill: "#5a6e65" }, svg);
+      if (d.low[j] !== null) el("line", { x1: l + j * bw + bw / 2, x2: l + j * bw + bw / 2, y1: Y(d.low[j]), y2: Y(d.high[j]), stroke: "#393E41", "stroke-opacity": .5, "stroke-width": 1.5 }, svg);
+      var tx = el("text", { x: l + j * bw + bw / 2, y: H - 24, "text-anchor": "middle", "font-size": 10.5, fill: "#737B7D" }, svg);
       tx.textContent = d.months[j].split(" ")[0].slice(0, 5);
     });
   }

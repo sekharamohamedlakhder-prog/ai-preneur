@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash Assistant — C2 Hackathon Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F8F8;
+    --paper: #FFFFFF;
+    --ink: #393E41;
+    --mute: #737B7D;
+    --line: #E7EBE8;
+    --soft: #F3F5F4;
+    --brand: #157F1F;
+    --brand2: #11691A;
+    --brand-soft: #EDF4ED;
+    --danger: #D00000;
+    --danger-soft: #FCEBEC;
+    --warn: #A66B18;
+    --warn-soft: #FFF3E4;
+    --ok: #157F1F;
+    --ok-soft: #EDF4ED;
+    --accent: #00AF54;
+    --font: "Poppins", "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #0b1412;
+    color: var(--ink);
+    font-family: var(--font);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Deck stage */
+  .stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 24px 64px;
+  }
+
+  .slide {
+    display: none;
+    width: min(1240px, 100%);
+    height: min(698px, calc(100vh - 88px));
+    background: var(--paper);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    padding: 44px 54px 36px;
+    position: relative;
+    overflow: hidden;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .slide.active { display: flex; }
+
+  /* Dark cover slide */
+  .slide.cover {
+    background: linear-gradient(135deg, #0a4713 0%, #157F1F 55%, #1DA62A 100%);
+    color: #fff;
+  }
+  .slide.cover .mute { color: rgba(255,255,255,.76); }
+  .slide.cover .pill {
+    background: rgba(255,255,255,.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.22);
+  }
+
+  /* Header / footer inside slide */
+  .slide-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+  .slide.cover .kicker { color: #9ee0c9; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--brand-soft);
+    color: var(--brand);
+  }
+  .pill.danger { background: var(--danger-soft); color: var(--danger); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+
+  h1 {
+    font-size: 46px;
+    line-height: 1.08;
+    letter-spacing: -.03em;
+    margin: 0 0 16px;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: 31px;
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    margin: 0 0 8px;
+    font-weight: 800;
+  }
+  h3 {
+    font-size: 16px;
+    line-height: 1.3;
+    margin: 0 0 8px;
+    font-weight: 700;
+  }
+  p { margin: 0 0 10px; line-height: 1.5; }
+  .lead { font-size: 20px; line-height: 1.45; color: rgba(255,255,255,.9); max-width: 780px; }
+  .sublead { font-size: 16px; color: var(--mute); margin-bottom: 18px; }
+
+  .slide-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .slide-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--mute);
+  }
+  .slide.cover .slide-foot {
+    border-top-color: rgba(255,255,255,.16);
+    color: rgba(255,255,255,.72);
+  }
+
+  /* Grids & cards */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: stretch; }
+  .grid-60-40 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: stretch; }
+
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .card.white { background: #fff; }
+  .card.brand { background: var(--brand-soft); border-color: #b7decb; }
+  .card.danger { background: var(--danger-soft); border-color: #f3c2bc; }
+  .card.warn { background: var(--warn-soft); border-color: #edd5a4; }
+  .card.ok { background: var(--ok-soft); border-color: #b8dfc6; }
+
+  .stat-val {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.05;
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-val.danger { color: var(--danger); }
+  .stat-val.ok { color: var(--ok); }
+  .stat-lbl {
+    font-size: 13px;
+    color: var(--mute);
+    margin-top: 6px;
+    line-height: 1.35;
+  }
+
+  ul.clean {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+  ul.clean li strong { color: var(--ink); }
+
+  /* Tables */
+  table.tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  table.tbl th, table.tbl td {
+    padding: 9px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+  table.tbl th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--mute);
+    background: var(--bg);
+    font-weight: 700;
+  }
+  table.tbl td.num, table.tbl th.num { text-align: right; }
+  table.tbl tr.hl td { background: var(--brand-soft); font-weight: 700; color: var(--brand); }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .badge.ok { background: var(--ok-soft); color: var(--ok); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); }
+  .badge.danger { background: var(--danger-soft); color: var(--danger); }
+  .badge.brand { background: var(--brand-soft); color: var(--brand); }
+
+  .code {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    background: var(--soft);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--brand);
+  }
+
+  /* Cover decorative badges */
+  .cover-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .cover-box {
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 10px;
+    padding: 12px 16px;
+    min-width: 170px;
+  }
+  .cover-box .t { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; opacity: .75; }
+  .cover-box .v { font-size: 16px; font-weight: 700; margin-top: 3px; }
+
+  /* Controls bar */
+  .controls {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(17, 25, 40, .88);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.14);
+    font-size: 13px;
+    z-index: 40;
+  }
+  .controls button {
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    padding: 5px 12px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+  }
+  .controls button:hover { background: rgba(255,255,255,.22); }
+  .controls button.active { background: var(--brand2); }
+  .progress {
+    width: 120px;
+    height: 5px;
+    background: rgba(255,255,255,.16);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress > i {
+    display: block;
+    height: 100%;
+    background: #5eead4;
+    width: 10%;
+    transition: width .2s ease;
+  }
+
+  /* Speaker notes drawer */
+  .notes-drawer {
+    position: fixed;
+    right: 20px;
+    bottom: 64px;
+    width: min(440px, calc(100vw - 40px));
+    background: #393E41;
+    color: #F3F5F4;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.45);
+    z-index: 45;
+    display: none;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .notes-drawer.open { display: block; }
+  .notes-drawer .nh {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: #5eead4;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  /* Overview grid */
+  .overview {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 20, 18, .94);
+    z-index: 50;
+    display: none;
+    padding: 32px;
+    overflow-y: auto;
+  }
+  .overview.open { display: block; }
+  .ov-grid {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .ov-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform .12s ease, border-color .12s ease;
+  }
+  .ov-card:hover { transform: translateY(-2px); border-color: #5eead4; }
+  .ov-card.current { border-color: var(--brand2); }
+  .ov-num { font-size: 11px; font-weight: 700; color: var(--brand); text-transform: uppercase; }
+  .ov-title { font-size: 15px; font-weight: 700; margin: 4px 0 6px; }
+  .ov-sub { font-size: 12px; color: var(--mute); }
+
+  /* Print / PDF export */
+  @media print {
+    @page { size: landscape; margin: 0; }
+    html, body { background: #fff; overflow: visible; height: auto; }
+    .stage { display: block; padding: 0; height: auto; width: auto; }
+    .slide {
+      display: flex !important;
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+      page-break-after: always;
+      break-after: page;
+    }
+    .controls, .notes-drawer, .overview { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide cover active" data-title="Cash Assistant — C2" data-note="Hook the jury in 15 seconds: Algerian small merchants don't go broke from lack of sales—they get hit by timing mismatches between rent/suppliers and late customer payments. We built Cash Assistant: an offline-first, statistical 30-day cash outlook that tells a merchant Safe, Careful, or Danger, when, why, and what to do.">
+    <div class="slide-head">
+      <span class="kicker">BankTech AI &amp; Deep Tech Hackathon · Challenge C2</span>
+      <span class="pill">University of Constantine 2 · Faculty of NTIC · 13–15 Dec 2026</span>
+    </div>
+    <div class="slide-body">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+        <div style="width:52px;height:52px;border-radius:12px;background:#fff;color:#157F1F;display:grid;place-items:center;font-weight:900;font-size:24px;">CA</div>
+        <span style="font-size:15px;font-weight:600;opacity:.88;">Cash Management Assistant for Merchants</span>
+      </div>
+      <h1>Cash Assistant</h1>
+      <p class="lead">Will your cash stay above your safety cushion in the next 30 days?<br>If not: <strong>when</strong>, <strong>why</strong>, and <strong>what to do</strong>.</p>
+      <div class="cover-meta">
+        <div class="cover-box">
+          <div class="t">Forecast Horizon</div>
+          <div class="v">7-Day &amp; 30-Day Daily</div>
+        </div>
+        <div class="cover-box">
+          <div class="t">Engine</div>
+          <div class="v">1,000 Bootstrap Futures</div>
+        </div>
+        <div class="cover-box">
+          <div class="t">Exam Recall</div>
+          <div class="v">91.0% Danger Days</div>
+        </div>
+        <div class="cover-box">
+          <div class="t">Deployment</div>
+          <div class="v">100% Offline · EN / FR / AR</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Advisory-only system · No automatic transfers · No LLM-invented numbers</span>
+      <span>Slide 1 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: THE PROBLEM -->
+  <section class="slide" data-title="The Problem" data-note="Explain the real merchant pain point in Algeria: cash is split between drawer and bank, bills are fixed on calendar dates, but customer payments arrive late. Also highlight why standard LLMs fail here—you cannot ask an LLM to guess a DZD balance or send merchant data to the cloud.">
+    <div class="slide-head">
+      <span class="kicker">01 · Problem Statement</span>
+      <span class="pill danger">Merchant Cash Flow</span>
+    </div>
+    <div class="slide-body">
+      <h2>Profitable shops still run out of cash</h2>
+      <p class="sublead">Small Algerian merchants track sales in their head or a notebook—until a rent or supplier bill hits before a customer pays.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Timing Mismatches</h3>
+          <ul class="clean">
+            <li><strong>Fixed outflows:</strong> rent, salaries, electricity, and wholesaler bills have hard due dates.</li>
+            <li><strong>Late inflows:</strong> B2B/credit customers often pay 5–10 days late.</li>
+            <li><strong>Result:</strong> a healthy shop crosses below its safety cushion without warning.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Why Spreadsheets Fail</h3>
+          <ul class="clean">
+            <li>Assume every customer pays on their exact due date.</li>
+            <li>Give a single deterministic line—no uncertainty band.</li>
+            <li>Don't separate normal daily sales variance from scheduled obligations.</li>
+          </ul>
+        </div>
+        <div class="card danger">
+          <h3>Why Generic AI Fails</h3>
+          <ul class="clean">
+            <li><strong>Hallucination risk:</strong> LLMs cannot reliably do day-by-day DZD arithmetic.</li>
+            <li><strong>Privacy &amp; connectivity:</strong> shops won't upload ledgers to cloud APIs and may lack stable internet.</li>
+            <li><strong>Trust:</strong> merchants need auditable math, not a black box.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Challenge C2 · Cash Management Assistant for Merchants</span>
+      <span>Slide 2 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: OUR SOLUTION -->
+  <section class="slide" data-title="Our Solution" data-note="Show how simple the UX is for a busy shop owner: 3 inputs (opening cash + cushion, bills/receivables, and one daily sales number each evening) -> 1 clear verdict (Safe, Careful, Danger) with exact date, amount, cause, and action. Emphasize advisory-only and 3 languages.">
+    <div class="slide-head">
+      <span class="kicker">02 · Solution Overview</span>
+      <span class="pill ok">Working Web App</span>
+    </div>
+    <div class="slide-body">
+      <h2>One screen, one answer, zero black boxes</h2>
+      <p class="sublead">Runs locally on the shop's own computer (<span class="code">127.0.0.1:8000</span>) in English, French, and Arabic (RTL).</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>How a Merchant Uses It</h3>
+          <ul class="clean">
+            <li><strong>1. Setup once:</strong> opening cash (drawer + bank) and minimum safety cushion in DZD.</li>
+            <li><strong>2. Add obligations:</strong> rent, salaries, supplier bills, and money customers owe.</li>
+            <li><strong>3. Log daily sales:</strong> one number each evening—forecast updates immediately.</li>
+            <li><strong>4. Read the verdict:</strong> <span class="badge ok">Safe</span> <span class="badge warn">Careful</span> <span class="badge danger">Danger</span> + date, DZD amount, cause, and concrete action.</li>
+          </ul>
+        </div>
+        <div class="card brand">
+          <h3>Design Principles</h3>
+          <ul class="clean">
+            <li><strong>Statistical math only:</strong> deterministic engine + 1,000 bootstrap futures; fixed templates fill the exact numbers—no LLM writes balances or advice.</li>
+            <li><strong>Strictly advisory:</strong> never initiates transfers or payments, even in demo mode.</li>
+            <li><strong>Local-first privacy:</strong> SQLite on disk, zero external API calls, no internet needed at the jury table.</li>
+            <li><strong>Bank import ready:</strong> accepts CSV/Excel including French bank statements (<span class="code">Date;Libellé;Débit;Crédit</span>).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Cash Assistant · Local-first Django + SQLite + Pure Python Model</span>
+      <span>Slide 3 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: C2 COMPLIANCE MATRIX -->
+  <section class="slide" data-title="C2 Requirements" data-note="Walk the jury quickly through every bullet of the C2 Participant Guide: we didn't skip a single requirement—including the 80% prediction interval, late-payment test case, held-out time-split evaluation, and advisory-only constraint.">
+    <div class="slide-head">
+      <span class="kicker">03 · Challenge C2 Alignment</span>
+      <span class="pill">100% Requirements Covered</span>
+    </div>
+    <div class="slide-body">
+      <h2>Every C2 requirement mapped to our build</h2>
+      <table class="tbl" style="margin-top:8px;">
+        <thead>
+          <tr>
+            <th>C2 Participant Guide Requirement</th>
+            <th>How Cash Assistant Implements It</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Opening balance &amp; dated income/expense in DZD</td>
+            <td>Shop ledger + CSV/Excel importer + daily sales entry</td>
+            <td><span class="badge ok">Verified</span></td>
+          </tr>
+          <tr>
+            <td>Known future events (rent, salaries, suppliers, receivables)</td>
+            <td>Scheduled obligations with due dates &amp; historical delay tracking</td>
+            <td><span class="badge ok">Verified</span></td>
+          </tr>
+          <tr>
+            <td>Daily 7-day &amp; 30-day closing cash + uncertainty range</td>
+            <td>1,000 Monte Carlo futures → 10th / 50th / 90th percentiles (80% interval)</td>
+            <td><span class="badge ok">Verified</span></td>
+          </tr>
+          <tr>
+            <td>Flag dates below stated minimum reserve</td>
+            <td>Shows cushion value, Watch (25–40%) &amp; Danger (40%+ or median &lt; cushion)</td>
+            <td><span class="badge ok">Verified</span></td>
+          </tr>
+          <tr>
+            <td>Plain-language explanations with figures &amp; assumptions</td>
+            <td>Fixed templates filled with exact DZD amounts, cause, and what-if impact</td>
+            <td><span class="badge ok">Verified</span></td>
+          </tr>
+          <tr>
+            <td>Held-out time-split test + late-invoice case</td>
+            <td>30 unseen exam shops (450 Sunday forecasts) + Test Lab + Late Payment simulator</td>
+            <td><span class="badge ok">Verified</span></td>
+          </tr>
+          <tr>
+            <td>Advisory only — no automatic payment execution</td>
+            <td>Zero payment/transfer endpoints; recommendations only</td>
+            <td><span class="badge ok">Verified</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-foot">
+      <span>Aligned with BankTech Hackathon Guide (Page 3, C2)</span>
+      <span>Slide 4 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: HOW THE MODEL WORKS -->
+  <section class="slide" data-title="Forecasting Engine" data-note="Explain the 4-step statistical pipeline in model/forecast.py. Highlight two smart details: (1) if an invoice/bill has fewer than 3 past payments, it borrows delays from its category so one lucky on-time payment doesn't fool us; (2) we use 7-day block bootstrap residuals scaled by x2.0 (days 1-14) and x3.5 (days 15-30) so bad weeks stay bad weeks and the 80% interval actually hits 80%.">
+    <div class="slide-head">
+      <span class="kicker">04 · Statistical Method</span>
+      <span class="pill">model/forecast.py (Frozen)</span>
+    </div>
+    <div class="slide-body">
+      <h2>How the 30-day forecast is computed</h2>
+      <p class="sublead">Pure Python statistical forecasting—frozen before the final exam, bit-identical in the web app.</p>
+      <div class="grid-4">
+        <div class="card">
+          <div class="badge brand" style="margin-bottom:8px;">Step 1</div>
+          <h3>Cash Tonight</h3>
+          <p style="font-size:13.5px;color:var(--mute);">Opening balance + all recorded inflows − all recorded outflows up to today.</p>
+        </div>
+        <div class="card">
+          <div class="badge brand" style="margin-bottom:8px;">Step 2</div>
+          <h3>Normal Day</h3>
+          <p style="font-size:13.5px;color:var(--mute);">28-day day-of-week average (sales − small spending) + 56-day payday effect (days 26th–3rd).</p>
+        </div>
+        <div class="card">
+          <div class="badge brand" style="margin-bottom:8px;">Step 3</div>
+          <h3>Payment Delays</h3>
+          <p style="font-size:13.5px;color:var(--mute);">Expected date = due date + usual delay. Fewer than 3 past payments? Borrow category delays.</p>
+        </div>
+        <div class="card brand">
+          <div class="badge brand" style="margin-bottom:8px;">Step 4</div>
+          <h3>1,000 Futures</h3>
+          <p style="font-size:13.5px;">7-day block bootstrap of past surprises (×2.0 days 1–14, ×3.5 days 15–30) + sampled delays.</p>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top:16px;">
+        <div class="card white">
+          <strong>Expected Cash (50th pct)</strong>
+          <div class="stat-lbl">Middle of the 1,000 futures each day.</div>
+        </div>
+        <div class="card white">
+          <strong>80% Likely Range (10th–90th)</strong>
+          <div class="stat-lbl">Bad case to good case; calibrated so 8 in 10 real days land inside.</div>
+        </div>
+        <div class="card white">
+          <strong>Risk Probability</strong>
+          <div class="stat-lbl">Share of 1,000 futures below cushion: Watch (25–40%), Danger (40%+).</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Transparent math · Checkable step-by-step on /jury/</span>
+      <span>Slide 5 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: GREEN STORE CASE STUDY + LATE PAYMENT -->
+  <section class="slide" data-title="Green Store & Late Invoice" data-note="Walk through the concrete Green Store example that judges can verify by hand on /jury/. Point out the chart: on Fri 1 Jan, rent (-60,000 DA) hits while School Canteen (+30,000 DA, usually 6 days late) doesn't arrive until 3 Jan. Collecting before 1 Jan lifts the lowest point from 31,000 DA (Danger) to 56,000 DA (Safe). If they never pay, it drops to 26,000 DA.">
+    <div class="slide-head">
+      <span class="kicker">05 · Live Case Study (Synthetic)</span>
+      <span class="pill danger">Green Store · Late Invoice Test</span>
+    </div>
+    <div class="slide-body">
+      <h2>Green Store: Catching a 19,000 DA shortfall before it hits</h2>
+      <div class="grid-60-40" style="margin-top:10px;">
+        <div class="card white" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:14px;">30-Day Cash Trajectory (DZD)</strong>
+            <span class="mute" style="font-size:12px;">Cushion: 50,000 DA</span>
+          </div>
+          <!-- Inline SVG chart -->
+          <svg viewBox="0 0 560 230" width="100%" height="220" aria-label="Green Store forecast chart">
+            <!-- Grid lines -->
+            <line x1="48" y1="25" x2="540" y2="25" stroke="#E7EBE8" stroke-dasharray="3,3"/>
+            <line x1="48" y1="75" x2="540" y2="75" stroke="#E7EBE8" stroke-dasharray="3,3"/>
+            <line x1="48" y1="125" x2="540" y2="125" stroke="#D00000" stroke-width="1.5" stroke-dasharray="6,4"/>
+            <line x1="48" y1="175" x2="540" y2="175" stroke="#E7EBE8" stroke-dasharray="3,3"/>
+            <!-- Y labels -->
+            <text x="42" y="29" text-anchor="end" font-size="10" fill="#737B7D">110k</text>
+            <text x="42" y="79" text-anchor="end" font-size="10" fill="#737B7D">80k</text>
+            <text x="42" y="129" text-anchor="end" font-size="10" fill="#D00000" font-weight="700">50k</text>
+            <text x="42" y="179" text-anchor="end" font-size="10" fill="#737B7D">20k</text>
+            <!-- Uncertainty band -->
+            <polygon points="56,82 140,68 220,48 290,42 340,148 395,102 470,86 530,72 530,132 470,142 395,152 340,174 290,74 220,76 140,90 56,82" fill="rgba(10,79,62,0.12)"/>
+            <!-- What-if recovery line (Canteen pays on time) -->
+            <polyline fill="none" stroke="#00AF54" stroke-width="2.5" stroke-dasharray="5,4"
+              points="265,62 290,56 340,115 395,108 470,98 530,90"/>
+            <!-- Expected cash line -->
+            <polyline fill="none" stroke="#157F1F" stroke-width="3"
+              points="56,82 140,78 220,62 290,58 340,157 395,122 470,112 530,100"/>
+            <!-- Danger dot on 1 Jan (31,000 DA) -->
+            <circle cx="340" cy="157" r="6" fill="#D00000" stroke="#fff" stroke-width="2"/>
+            <text x="340" y="192" text-anchor="middle" font-size="10.5" fill="#D00000" font-weight="700">1 Jan: 31,000 DA</text>
+            <!-- Safe what-if dot (56,000 DA) -->
+            <circle cx="340" cy="115" r="5" fill="#00AF54" stroke="#fff" stroke-width="2"/>
+            <text x="348" y="106" font-size="10" fill="#00AF54" font-weight="700">What-if: 56k</text>
+            <!-- X labels -->
+            <text x="56" y="216" text-anchor="middle" font-size="10" fill="#737B7D">13 Dec (75k)</text>
+            <text x="220" y="216" text-anchor="middle" font-size="10" fill="#737B7D">28 Dec (Canteen due)</text>
+            <text x="340" y="216" text-anchor="middle" font-size="10" fill="#393E41" font-weight="700">1 Jan (Rent)</text>
+            <text x="435" y="216" text-anchor="middle" font-size="10" fill="#737B7D">3 Jan (Canteen arrives)</text>
+          </svg>
+          <div style="display:flex;gap:14px;font-size:11.5px;color:var(--mute);">
+            <span><strong style="color:var(--brand);">━━</strong> Expected cash</span>
+            <span><strong style="color:var(--ok);">┅┅</strong> If Canteen pays before 1 Jan</span>
+            <span><strong style="color:var(--danger);">┅┅</strong> Cushion (50,000 DA)</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="card danger">
+            <div class="badge danger" style="margin-bottom:6px;">Forecast Verdict: Danger</div>
+            <p style="font-size:13.5px;margin:0;">On <strong>Fri 1 Jan</strong>, cash drops to <strong>31,000 DA</strong> (<strong>19,000 DA</strong> under cushion).<br><strong>Cause:</strong> Shop rent (-60,000 DA); School Canteen (+30,000 DA) usually pays 6 days late (3 Jan).</p>
+          </div>
+          <div class="card ok">
+            <div class="badge ok" style="margin-bottom:6px;">Actionable Recommendation</div>
+            <p style="font-size:13.5px;margin:0;">Ask School Canteen to pay before 1 Jan → lowest cash rises to <strong>56,000 DA</strong> (0 days under cushion).</p>
+          </div>
+          <div class="card warn">
+            <div class="badge warn" style="margin-bottom:6px;">Stress Test: Never Pays</div>
+            <p style="font-size:13.5px;margin:0;">If School Canteen defaults → lowest cash hits <strong>26,000 DA</strong> (5 Jan), <strong>11 days</strong> under cushion.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Numbers from green_store_simple.csv · Reproducible on /jury/</span>
+      <span>Slide 6 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: FINAL EXAM RESULTS -->
+  <section class="slide" data-title="Final Exam Results" data-note="Present our frozen final exam numbers from evidence/FINAL_RESULTS.md: 30 brand-new synthetic shops (seeds 9500-9709), 450 forecasts, 13,500 days, run once after freezing all parameters. We beat the simple guess on every overall metric, cut 7-day cash error by 59%, and hit exactly 80% coverage on our 80% prediction interval.">
+    <div class="slide-head">
+      <span class="kicker">06 · Held-Out Evaluation (Final Exam)</span>
+      <span class="pill ok">30 Unseen Shops · 13,500 Days</span>
+    </div>
+    <div class="slide-body">
+      <h2>Tested once on 30 unseen shops after freezing the model</h2>
+      <div class="grid-4" style="margin:12px 0 18px;">
+        <div class="card brand">
+          <div class="stat-val">91.0%</div>
+          <div class="stat-lbl">Danger days caught (Recall @ 30%)<br><span style="color:var(--ink);">Simple guess: 87.6%</span></div>
+        </div>
+        <div class="card brand">
+          <div class="stat-val">85.3%</div>
+          <div class="stat-lbl">Precision when showing <strong>Danger</strong> (40%+ threshold)</div>
+        </div>
+        <div class="card ok">
+          <div class="stat-val ok">59% closer</div>
+          <div class="stat-lbl">7-day cash gap: <strong>12,656 DA</strong> vs 31,088 DA simple guess</div>
+        </div>
+        <div class="card ok">
+          <div class="stat-val ok">80%</div>
+          <div class="stat-lbl">Real cash inside our 80% likely range (target: 80%)</div>
+        </div>
+      </div>
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Exam Tier (10 shops each)</th>
+            <th class="num">Danger Days</th>
+            <th class="num">Accuracy</th>
+            <th class="num">Precision</th>
+            <th class="num">Recall</th>
+            <th class="num">F1 (Ours)</th>
+            <th class="num">F1 (Simple Guess)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Easy</td>
+            <td class="num">14%</td>
+            <td class="num">99.6%</td>
+            <td class="num">98.5%</td>
+            <td class="num">98.2%</td>
+            <td class="num"><strong>98.4%</strong></td>
+            <td class="num">84.8%</td>
+          </tr>
+          <tr>
+            <td>Medium</td>
+            <td class="num">16%</td>
+            <td class="num">94.7%</td>
+            <td class="num">77.2%</td>
+            <td class="num">93.9%</td>
+            <td class="num"><strong>84.7%</strong></td>
+            <td class="num">84.0%</td>
+          </tr>
+          <tr>
+            <td>Hard</td>
+            <td class="num">34%</td>
+            <td class="num">87.8%</td>
+            <td class="num">79.2%</td>
+            <td class="num">86.6%</td>
+            <td class="num"><strong>82.8%</strong></td>
+            <td class="num">82.1%</td>
+          </tr>
+          <tr class="hl">
+            <td>All 30 Exam Shops (450 forecasts)</td>
+            <td class="num">21%</td>
+            <td class="num">94.0%</td>
+            <td class="num">82.4%</td>
+            <td class="num">91.0%</td>
+            <td class="num">86.5%</td>
+            <td class="num">83.1%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-foot">
+      <span>Source: evidence/FINAL_RESULTS.md &amp; replay_exam.csv · 30-day MAE: 20,070 DA vs 24,681 DA (19% closer)</span>
+      <span>Slide 7 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: HONEST LIMITS & DATA -->
+  <section class="slide" data-title="Honest Limits & Data" data-note="Judges respect honesty. Explicitly state that all 60 shops are synthetic DZD data, that on medium/hard shops F1 is only slightly ahead of the simple guess (where our real edge is 7-day amount accuracy and calibrated uncertainty), and that medium-shop precision trades off false alarms to achieve 93.9% recall.">
+    <div class="slide-head">
+      <span class="kicker">07 · Transparency &amp; Limits</span>
+      <span class="pill warn">Honest Reporting</span>
+    </div>
+    <div class="slide-body">
+      <h2>Clear limits and synthetic data disclosure</h2>
+      <p class="sublead">“Build something useful, test it honestly, and make its limits clear.” — Hackathon Guide</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Synthetic Algerian Dataset</h3>
+          <ul class="clean">
+            <li><strong>No public merchant ledger exists:</strong> all 30 practice + 30 exam shops (seeds 9500–9709) are clearly labelled <strong>synthetic</strong> DZD histories.</li>
+            <li><strong>Not claimed as real statistics:</strong> synthetic data models plausible Algerian retail patterns (Friday dip, payday window, supplier delays) without pretending to be real bank records.</li>
+            <li><strong>Reproducible:</strong> exam CSVs (<span class="code">replay_exam.csv</span>) and 30 test shop files are bundled in the repo.</li>
+          </ul>
+        </div>
+        <div class="card warn">
+          <h3>Where the Model Has Limits</h3>
+          <ul class="clean">
+            <li><strong>Medium &amp; hard F1 margin:</strong> F1 is only slightly above the simple guess (84.7 vs 84.0; 82.8 vs 82.1)—the big win there is <strong>7-day amount accuracy (59% closer)</strong>.</li>
+            <li><strong>Recall-first trade-off:</strong> on medium shops, precision is 77.2% vs 81.0% because we warn earlier to catch <strong>93.9%</strong> of danger days (a missed shortfall hurts more than a false check).</li>
+            <li><strong>Real-world surprises:</strong> real merchants face sudden shocks outside our synthetic rules.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Full analysis in evidence/FINAL_RESULTS.md</span>
+      <span>Slide 8 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: ARCHITECTURE & JURY DEMO -->
+  <section class="slide" data-title="Architecture & Live Demo" data-note="Briefly show the clean engineering (pure Python model/ separated from Django backend/, 35 passing tests, offline wheels/ support) and lay out the exact 4 things we can show live on the laptop right now.">
+    <div class="slide-head">
+      <span class="kicker">08 · Architecture &amp; Live Demo</span>
+      <span class="pill">35 Automated Tests</span>
+    </div>
+    <div class="slide-body">
+      <h2>Clean, modular codebase ready for live inspection</h2>
+      <div class="grid-2" style="margin-top:10px;">
+        <div class="card">
+          <h3>System Architecture</h3>
+          <ul class="clean">
+            <li><span class="code">model/</span> — Frozen statistical engine + deterministic multilingual sentence templates (zero Django dependency).</li>
+            <li><span class="code">backend/</span> — Django + SQLite, REST JSON API (<span class="code">docs/API.md</span>), CSV/Excel bank statement parser.</li>
+            <li><span class="code">frontend/</span> — Responsive UI in <strong>English, French, and العربية (RTL)</strong>.</li>
+            <li><span class="code">extras/</span> — Late-payment simulator, who to chase, safe-to-spend, long-term view.</li>
+            <li><span class="code">tests/</span> — 35 tests verifying bit-identical exam math, 3 languages, API, and privacy.</li>
+          </ul>
+        </div>
+        <div class="card brand">
+          <h3>Live Jury Demo (At the Table)</h3>
+          <ul class="clean">
+            <li><strong>1. <span class="code">/jury/</span> calculator:</strong> enter custom sales, bills, delays, and cushion—inspect every calculation step by hand.</li>
+            <li><strong>2. Green Store forecast:</strong> see the 1 Jan Danger alert and watch it move live when logging today's sales.</li>
+            <li><strong>3. Test Lab (Time-Split):</strong> pick any past Sunday, hide the future, run the frozen model, and compare with reality.</li>
+            <li><strong>4. Upload any CSV/Excel:</strong> import one of the 30 exam shops or a French bank statement and forecast immediately.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Start locally: sh run.sh (Linux/macOS) or run.bat (Windows) · Demo: demo / demo1234</span>
+      <span>Slide 9 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: THANK YOU / Q&A -->
+  <section class="slide cover" data-title="Thank You & Q&A" data-note="Close with the one-sentence summary for the jury, invite them to test /jury/ or ask questions.">
+    <div class="slide-head">
+      <span class="kicker">09 · Summary &amp; Q&amp;A</span>
+      <span class="pill">Challenge C2 · Cash Assistant</span>
+    </div>
+    <div class="slide-body">
+      <h1 style="font-size:40px;max-width:920px;">“On 30 unseen shops, Cash Assistant caught 91% of danger days, is right 85% of the time on Danger alerts, and predicts 7-day cash 59% closer to reality.”</h1>
+      <div class="cover-meta" style="margin-top:28px;">
+        <div class="cover-box">
+          <div class="t">Try It Live</div>
+          <div class="v">http://127.0.0.1:8000/jury/</div>
+        </div>
+        <div class="cover-box">
+          <div class="t">Demo Account</div>
+          <div class="v">demo / demo1234</div>
+        </div>
+        <div class="cover-box">
+          <div class="t">Languages</div>
+          <div class="v">EN · FR · العربية</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Thank you · Ready for your questions &amp; live demo</span>
+      <span>Slide 10 / 10</span>
+    </div>
+  </section>
+
+</div>
+
+<!-- Controls -->
+<div class="controls">
+  <button id="prevBtn" title="Previous (←)">← Prev</button>
+  <div class="progress"><i id="progBar"></i></div>
+  <span id="counter" style="min-width:54px;text-align:center;font-variant-numeric:tabular-nums;">1 / 10</span>
+  <button id="nextBtn" title="Next (→ / Space)">Next →</button>
+  <button id="notesBtn" title="Speaker Notes (N)">Notes (N)</button>
+  <button id="gridBtn" title="Slide Overview (G)">Grid (G)</button>
+</div>
+
+<!-- Speaker Notes -->
+<div class="notes-drawer" id="notesDrawer">
+  <div class="nh">
+    <span>Speaker Notes</span>
+    <span style="opacity:.7;">Press N to close</span>
+  </div>
+  <div id="notesText"></div>
+</div>
+
+<!-- Overview Grid -->
+<div class="overview" id="overview">
+  <div style="max-width:1180px;margin:0 auto 18px;display:flex;justify-content:space-between;align-items:center;color:#fff;">
+    <strong style="font-size:18px;">Slide Overview (Click any slide · Press G or Esc to close)</strong>
+    <span style="font-size:13px;opacity:.75;">Tip: Ctrl+P → Save as PDF for handout</span>
+  </div>
+  <div class="ov-grid" id="ovGrid"></div>
+</div>
+
+<script>
+(function() {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const progBar = document.getElementById('progBar');
+  const notesDrawer = document.getElementById('notesDrawer');
+  const notesText = document.getElementById('notesText');
+  const notesBtn = document.getElementById('notesBtn');
+  const overview = document.getElementById('overview');
+  const ovGrid = document.getElementById('ovGrid');
+  const gridBtn = document.getElementById('gridBtn');
+  let idx = 0;
+
+  function show(n) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    counter.textContent = (idx + 1) + ' / ' + slides.length;
+    progBar.style.width = (((idx + 1) / slides.length) * 100) + '%';
+    notesText.textContent = slides[idx].dataset.note || '';
+    renderOverview();
+  }
+
+  function renderOverview() {
+    ovGrid.innerHTML = '';
+    slides.forEach((s, i) => {
+      const card = document.createElement('div');
+      card.className = 'ov-card' + (i === idx ? ' current' : '');
+      card.innerHTML = '<div class="ov-num">Slide ' + (i + 1) + '</div>' +
+        '<div class="ov-title">' + (s.dataset.title || 'Slide ' + (i + 1)) + '</div>' +
+        '<div class="ov-sub">' + (s.dataset.note || '').slice(0, 90) + '…</div>';
+      card.onclick = () => { show(i); overview.classList.remove('open'); };
+      ovGrid.appendChild(card);
+    });
+  }
+
+  document.getElementById('prevBtn').onclick = () => show(idx - 1);
+  document.getElementById('nextBtn').onclick = () => show(idx + 1);
+  notesBtn.onclick = () => {
+    notesDrawer.classList.toggle('open');
+    notesBtn.classList.toggle('active');
+  };
+  gridBtn.onclick = () => overview.classList.toggle('open');
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault(); show(idx + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); show(idx - 1);
+    } else if (e.key === 'Home') {
+      show(0);
+    } else if (e.key === 'End') {
+      show(slides.length - 1);
+    } else if (e.key.toLowerCase() === 'n') {
+      notesDrawer.classList.toggle('open');
+      notesBtn.classList.toggle('active');
+    } else if (e.key.toLowerCase() === 'g') {
+      overview.classList.toggle('open');
+    } else if (e.key === 'Escape') {
+      overview.classList.remove('open');
+      notesDrawer.classList.remove('open');
+      notesBtn.classList.remove('active');
+    }
+  });
+
+  show(0);
+})();
+</script>
+</body>
+</html>

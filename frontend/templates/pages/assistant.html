@@ -6,7 +6,7 @@
     {% if not chat %}
     <div class="chat-empty">
       <i class="ti ti-message-chatbot-2" aria-hidden="true"></i>
-      <p>{% w 'Ask about your bills, sales or forecast. For example: "How much do I owe this month?"' %}</p>
+      <p><b>{% w "Ask about your bills, sales or forecast — and understand how the system works." %}</b></p>
     </div>
     {% else %}
       {% for m in chat %}
@@ -26,6 +26,10 @@
 </form>
 {% endif %}
 <p class="note">{% w "Preview only: answers are not yet generated from your data." %}</p>
+<div class="card">
+  <h3>{% w "Description" %}</h3>
+  <p>{% w "This assistant helps you ask questions in plain words about your bills, sales, and 30-day cash forecast, and understand how the Cash Assistant model works (such as payment delays, payday boosts, and risk levels)." %}</p>
+</div>
 <script>
 (function() {
   var log = document.getElementById('chat-log');

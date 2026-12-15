@@ -44,10 +44,34 @@
 </div>
 
 <div class="card">
-  <h3>{% w "Next 7 days" %}</h3>
+  <h3>{% w "Next 7 days" %}{% help "week7" %}</h3>
+  {% if week7 %}
+  <p class="mute" style="margin:0 0 12px">{% w "Days 1 to 7 of the forecast above. The model looks 30 days ahead; this is its first week, not a second forecast." %}</p>
+  <div class="grid g3 cards">
+    <div class="acard {{ week7.tone }}">
+      <small>{% w "Expected cash on" %} {% day week7.end_date %}</small>
+      <b>{% da week7.end_expected %}</b>
+      <p>{% w "after 7 days" %}</p>
+    </div>
+    <div class="acard {{ week7.tone }}">
+      <small>{% w "Lowest point in the 7 days" %}</small>
+      <b>{% da week7.lowest.expected %}</b>
+      <p>{% day week7.lowest.date %}</p>
+      <p>{% w "Bad case" %}: {% da week7.lowest.bad %}</p>
+    </div>
+    <div class="acard {{ week7.tone }}">
+      <small>{% w "Highest risk in the 7 days" %}{% help "chance" %}</small>
+      <b>{{ week7.worst_chance|pct }}</b>
+      {% if week7.first_risk_day %}<p>{% w "First day to watch" %}: {% day week7.first_risk_day %}</p>
+      {% else %}<p>{% w "No day under the cushion this week." %}</p>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+  <p class="side-sec" style="padding:0;margin:14px 0 8px">{% w "Planned this week" %}</p>
   {% for p in week %}
     <div class="line"><span>{% day p.expected_date %} · <b>{{ p.what }}</b></span><b class="money {% if p.amount < 0 %}out{% else %}in{% endif %}">{% da p.amount True %}</b></div>
   {% empty %}<p class="mute">{% w "Nothing planned." %}</p>{% endfor %}
+  <p class="note">{% w "Measured on the final exam: the average gap between expected and real cash is smaller at 7 days than at 30." %} <a href="{% url 'results' %}">{% w "Model results" %} →</a></p>
 </div>
 
 {% if few_sales %}<p class="note">{% w "Under 28 days of sales: the forecast uses your first balance, your bills and the sales entered so far." %}</p>{% endif %}
