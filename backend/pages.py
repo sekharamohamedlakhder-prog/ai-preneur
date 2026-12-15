@@ -2,11 +2,12 @@
 extras_actions.py and proof.py, which the JSON API (api.py) uses too.
 
 Main pages  forecast · bills · sales · import · settings
-Proof       test lab · model results
+Proof       jury page · test lab · model results
 Extras      late payment · who to chase · safe to spend · long term
 """
-from datetime import date
+from datetime import date, timedelta
 from functools import wraps
+from types import SimpleNamespace
 
 from django.conf import settings
 from django.contrib import messages
@@ -16,11 +17,12 @@ from django.contrib.auth.forms import UserCreationForm
 from django.db import transaction as db_tx
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from model.sentences import DAYS_FULL
 
-from . import actions, extras_actions, file_import, proof
+from . import actions, choices, extras_actions, file_import, jury as jury_calc, proof
 from .actions import UserError
 from .forecast_cache import export_csv, has_data, load_csv_file, load_table_into_shop
 from .models import ImportBatch, Shop, Transaction
@@ -65,7 +67,7 @@ def chart_data(fc, alt=None):
 
 def lab_chart(r):
     return {"dates": r["dates"], "expected": r["expected"], "bad": r["bad"], "good": r["good"], "real": r["real"],
-            "simple": r.get("simple"), "cushion": r.get("cushion"), "events": [], "low": None, "level": None,
+            "cushion": r.get("cushion"), "events": [], "low": None, "level": None,
             "cash": r.get("cash")}
 
 
@@ -125,7 +127,7 @@ def try_demo(request):
 def forecast(request, shop):
     f = actions.forecast(shop, request.lang)
     fc = f["forecast"]
-    return show(request, "forecast.html", shop, fc=fc, s=f["text"], week=f["coming_up"], few_sales=f["few_sales"],
+    return show(request, "forecast.html", shop, fc=fc, s=f["text"], cards=f["cards"], week=f["coming_up"], few_sales=f["few_sales"],
                 steps=actions.setup_steps(shop), chart=chart_data(fc),
                 days=[{"date": d, "expected": fc["expected"][j], "bad": fc["bad"][j], "good": fc["good"][j],
                        "chance": fc["chance_below"][j], "level": fc["level"][j],
@@ -142,7 +144,11 @@ def bills(request, shop):
         a = request.POST.get("action")
         try:
             if a == "add":
-                actions.add_planned(shop, request.POST.get("kind"), request.POST.get("what"),
+                kind = "income" if request.POST.get("kind") == "income" else "bill"
+                what = request.POST.get("what_" + kind) or request.POST.get("what")
+                if what == choices.OTHER:
+                    what = request.POST.get("what_other")
+                actions.add_planned(shop, kind, what,
                                     request.POST.get("amount"), request.POST.get("due"))
                 messages.success(request, word("Added. Forecast updated.", request.lang))
             elif a == "paid":
@@ -156,7 +162,11 @@ def bills(request, shop):
         return redirect("bills", shop.id)
     fc = actions.forecast(shop, request.lang)["forecast"]
     return show(request, "bills.html", shop, fc=fc, planned=actions.planned_lines(fc), past=actions.past_payments(shop),
-                steps=actions.setup_steps(shop), today=date.today())
+                steps=actions.setup_steps(shop), today=date.today(), other=choices.OTHER,
+                name_lists=[{"kind": kind, "used": choices.shop_names(shop, type_),
+                             "usual": [n for _, n in choices.options(names, request.lang)]}
+                            for kind, type_, names in (("bill", "bill", choices.BILLS),
+                                                       ("income", "customer", choices.INCOME))])
 
 
 # ------------------------------------------------------------------ main: sales of the day
@@ -322,7 +332,7 @@ def lab(request, shop):
     week = proof.every_week(shop, cushion) if request.GET.get("all") else None
     return show(request, "lab.html", shop, days=days, pick=pick, idx=days.index(pick), res=res, cushion=cushion,
                 week=week, chart=lab_chart(res) if res else None,
-                rows=list(zip(res["dates"], res["expected"], res["bad"], res["good"], res["real"], res["simple"],
+                rows=list(zip(res["dates"], res["expected"], res["bad"], res["good"], res["real"],
                               res["chance"], res["verdict"])) if res else [])
 
 
@@ -332,6 +342,39 @@ def results(request):
     return render(request, "pages/results.html", {
         "o": o, "page": "results",
         "lv": [(k, o["res"]["exam"]["by_level_main"][k]) for k in ("easy", "medium", "hard")]})
+
+
+def jury(request):
+    """Open to everyone, saves nothing in the database: the typed numbers stay in the browser session."""
+    if request.method == "POST":
+        request.session["jury"] = jury_calc.clean(request.POST)
+        return redirect(reverse("jury") + ("?go=1#answer" if request.POST.get("go") else ""))
+    if request.GET.get("fill") in ("example", "empty"):
+        request.session["jury"] = jury_calc.empty() if request.GET["fill"] == "empty" else jury_calc.example()
+        return redirect("jury")
+    f = request.session.get("jury") or jury_calc.example()
+    res = jury_calc.run(f, request.lang) if request.GET.get("go") else None
+    errors = res["errors"] if res else []
+    ok, bad = bool(res) and not errors, {e["field"] for e in errors}
+    try:
+        t = date.fromisoformat(f["today"])
+        t - timedelta(days=jury_calc.DAYS)
+    except (ValueError, OverflowError):
+        t = date.today() - timedelta(days=1)
+    rows = {"b": [], "c": []}
+    for p, i, names in jury_calc.ROWS:
+        key = f"{p}{i}"
+        rows[p].append({"key": key, "name": f[key + "_name"], "bad": key + "_name" in bad,
+                        "options": choices.options(names, request.lang),
+                        "cells": [{"k": f"{key}_{x}", "v": f[f"{key}_{x}"], "bad": f"{key}_{x}" in bad,
+                                   "type": "date" if x == "due" else "number"} for x in jury_calc.PARTS[1:]]})
+    return render(request, "pages/jury.html", {
+        "f": f, "bad": bad, "errors": sorted({e["message"] for e in errors}), "res": res if ok else None,
+        "bills": rows["b"], "income": rows["c"], "variables": jury_calc.settings_table(),
+        "past": [{"k": f"s{k}", "v": f[f"s{k}"], "date": (t - timedelta(days=k - 1)).isoformat(), "bad": f"s{k}" in bad}
+                 for k in range(jury_calc.DAYS, 0, -1)],
+        "chart": chart_data(res["forecast"]) if ok else None,
+        "mini": SimpleNamespace(cushion=res["forecast"]["cushion"], currency="DA") if ok else None})
 
 
 # ------------------------------------------------------------------ extras

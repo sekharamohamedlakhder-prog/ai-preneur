@@ -1,0 +1,61 @@
+{% extends "base.html" %}{% load ui %}
+{% block single %}
+<div class="pagehead"><div><h1>{% w "Jury page" %}{% help "page_jury" %}</h1>
+<p>{% w "Will this shop have enough cash on the day the rent is due? Type your own numbers and check the answer." %}</p></div>
+<div><a class="btn light" href="{% url 'jury' %}?fill=example">{% w "Example numbers" %}</a> <a class="btn light" href="{% url 'jury' %}?fill=empty">{% w "Empty the fields" %}</a>
+{% if user.is_authenticated %} <a class="btn ghost" href="{% url 'home' %}">{% w "Back" %}</a>{% endif %}</div></div>
+
+{% if errors %}<ul class="msgs" id="errors">{% for e in errors %}<li class="error">{% w e %}</li>{% endfor %}</ul>{% endif %}
+
+<form method="post" novalidate>{% csrf_token %}
+<div class="card"><h3><span class="num-step">1</span>{% w "The shop" %}</h3>
+<div class="grid g4">
+  <div><label for="today">{% w "Last past day" %}</label><input type="date" id="today" name="today" value="{{ f.today }}" data-autosubmit class="{% if 'today' in bad %}bad{% endif %}"></div>
+  <div><label for="balance">{% w "Cash before the 28 days" %} (DA)</label><input type="number" id="balance" name="balance" step="any" value="{{ f.balance }}" class="{% if 'balance' in bad %}bad{% endif %}"></div>
+  <div><label for="paid">{% w "Bills paid in the 28 days" %} (DA)</label><input type="number" id="paid" name="paid" step="any" value="{{ f.paid }}" class="{% if 'paid' in bad %}bad{% endif %}"></div>
+  <div><label for="cushion">{% w "Cushion" %} (DA){% help "cushion" %}</label><input type="number" id="cushion" name="cushion" step="any" value="{{ f.cushion }}" class="{% if 'cushion' in bad %}bad{% endif %}"></div>
+</div></div>
+
+<div class="card"><h3><span class="num-step">2</span>{% w "Sales of the 28 days before" %} (DA)</h3>
+<div class="past">{% for p in past %}<div><label for="{{ p.k }}">{% day p.date %}</label><input type="number" id="{{ p.k }}" name="{{ p.k }}" step="any" min="0" value="{{ p.v }}" class="{% if p.bad %}bad{% endif %}"></div>{% endfor %}</div>
+<div class="row" style="margin-top:14px;max-width:460px"><div><label for="fillpast">{% w "Same sales every day" %}</label><input type="number" id="fillpast" step="any" min="0" value="5000"></div>
+<div style="flex:0"><button type="button" class="btn light" data-fill-past style="white-space:nowrap">{% w "Fill all days" %}</button></div></div>
+</div>
+
+<div class="card"><h3><span class="num-step">3</span>{% w "Bills to pay" %}</h3>{% include "parts/jury_rows.html" with rows=bills %}</div>
+<div class="card"><h3><span class="num-step">4</span>{% w "Money expected" %}</h3>{% include "parts/jury_rows.html" with rows=income %}</div>
+<p><button class="btn big" name="go" value="1">{% w "Calculate" %}</button> <small>{% w "Nothing is saved." %}</small></p>
+</form>
+
+{% if res %}
+<h2 id="answer" style="margin-top:28px;scroll-margin-top:70px">{% w "The answer" %}</h2>
+{% include "parts/answer.html" with s=res.text cards=res.cards status=res.forecast.status %}
+<div class="card" style="margin-top:16px"><h3>{% w "Cash, day by day" %}{% help "chart" %}</h3>
+{{ chart|json_script:"chartdata" }}<div class="chart" data-chart data-src="chartdata"></div>{% include "parts/legend.html" with shop=mini dots=1 %}</div>
+
+<h2 style="margin-top:28px">{% w "How it is calculated" %}</h2>
+<div class="grid g2">
+<div class="card"><h3><span class="num-step">1</span>{% w "Cash today" %}</h3><table><tbody>
+<tr><td>{% w "Cash before the 28 days" %}</td><td class="r money">{% da res.steps.cash.balance %}</td></tr>
+<tr><td>+ {% w "Sales of the 28 days before" %}</td><td class="r money in">{% da res.steps.cash.sales %}</td></tr>
+<tr><td>− {% w "Bills paid in the 28 days" %}</td><td class="r money out">{% da res.steps.cash.paid %}</td></tr>
+<tr class="total"><td>= {% w "Cash today" %}</td><td class="r money">{% da res.steps.cash.today %}</td></tr></tbody></table></div>
+<div class="card"><h3><span class="num-step">2</span>{% w "A normal day" %}</h3><table><thead><tr><th>{% w "Day" %}</th><th class="r">{% w "Average sales" %}</th></tr></thead><tbody>
+{% for x in res.steps.normal_day %}<tr><td>{{ x.day }}</td><td class="r money">{% da x.amount %}</td></tr>{% endfor %}
+<tr class="total"><td>{% w "Extra on payday days (26 to 3)" %}</td><td class="r money">{% da res.steps.payday_extra True %}</td></tr></tbody></table></div>
+</div>
+<div class="card"><h3><span class="num-step">3</span>{% w "The day each payment is expected" %}</h3><div class="tablewrap"><table>
+<thead><tr><th>{% w "Name" %}</th><th class="r">{% w "Amount" %}</th><th class="r">{% w "Due" %}</th><th class="r">+ {% w "Usual delay" %}</th><th class="r">= {% w "Expected" %}</th></tr></thead><tbody>
+{% for p in res.steps.payments %}<tr><td><b>{{ p.what }}</b></td><td class="r money {% if p.amount < 0 %}out{% else %}in{% endif %}">{% da p.amount True %}</td><td class="r">{% day p.due %}</td><td class="r">{% usual p %}</td><td class="r">{% if p.expected_date %}<b>{% day p.expected_date %}</b>{% if not p.in_forecast %} <small>({% w "after 30 days" %})</small>{% endif %}{% else %}{% w "may never pay" %}{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5" class="mute">{% w "Nothing planned." %}</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="card"><h3><span class="num-step">4</span>{% w "Add it up, day by day" %}</h3><div class="tablewrap"><table>
+<thead><tr><th>{% w "Day" %}</th><th class="r">{% w "Cash in the morning" %}</th><th class="r">+ {% w "Normal day" %}</th><th class="r">± {% w "Bills & income" %}</th><th class="r">= {% w "By hand" %}</th><th class="r">{% w "Model" %}{% help "by_hand" %}</th><th class="r">{% w "Bad case" %}{% help "bad" %}</th><th class="r">{% w "Good case" %}</th><th class="r">{% w "Risk" %}{% help "chance" %}</th></tr></thead><tbody>
+{% for d in res.steps.days %}<tr class="{{ d.level }}"><td style="white-space:nowrap">{% day d.date %}</td><td class="r money">{% da d.start %}</td><td class="r money">{% da d.sales %}</td><td class="r">{% for p in d.items %}<div>{{ p.what }} <span class="money {% if p.amount < 0 %}out{% else %}in{% endif %}">{% da p.amount True %}</span></div>{% endfor %}</td><td class="r money">{% da d.end %}</td><td class="r money"><b>{% da d.expected %}</b></td><td class="r money">{% da d.bad %}</td><td class="r money">{% da d.good %}</td><td class="r">{{ d.chance|pct }}</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endif %}
+
+<div class="card"><h3>{% w "Every variable of the model" %}</h3>
+<p class="mute">{% w "Frozen before the final exam. They do not change with your numbers." %}</p>
+<div class="tablewrap"><table><thead><tr><th>{% w "Variable" %}</th><th class="r">{% w "Value" %}</th><th>{% w "What it does" %}</th></tr></thead><tbody>
+{% for n, v, m in variables %}<tr><td><code dir="ltr">{{ n }}</code></td><td class="r"><bdi dir="ltr">{{ v }}</bdi></td><td>{% w m %}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

@@ -13,19 +13,7 @@
 </div>
 {% endif %}
 
-<section class="status {{ fc.status }}">
-  <span class="badge">{% w "Cushion" %} {% da fc.cushion %}</span>
-  <h2>{{ s.title }}</h2>
-  <p class="big">{{ s.main }}</p>
-  {% if s.reason %}<p class="why">{{ s.reason }}</p>{% endif %}
-</section>
-<p class="act"><b>{% w "What to do" %} →</b> {{ s.action }}</p>
-
-<div class="grid g3">
-  <div class="kpi"><small>{% w "Cash today" %}{% help "cash" %}</small><b class="money">{% da fc.cash_tonight %}</b><small>{% day fc.today %}</small></div>
-  <div class="kpi"><small>{% w "Lowest expected" %}{% help "expected" %}</small><b class="money">{% da fc.lowest.expected %}</b><small>{% day fc.lowest.date %}</small></div>
-  <div class="kpi"><small>{% w "Days at risk" %}{% help "risk" %}</small><b>{{ fc.days_at_risk }} / {{ fc.horizon }}</b><small>{% w "under or near the cushion" %}</small></div>
-</div>
+{% include "parts/answer.html" with status=fc.status %}
 
 <div class="card" style="margin-top:16px">
   <h3>{% w "Cash, day by day" %}{% help "chart" %}</h3>

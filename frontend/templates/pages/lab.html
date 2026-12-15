@@ -16,9 +16,8 @@
 <p class="note">{% w "Same rule as the official exam: the forecast only sees lines up to that day." %}</p></div>
 
 {% if res %}
-<div class="grid g4">
-  <div class="kpi"><small>{% w "Average gap, our method" %}</small><b class="money {% if res.mean_gap <= res.simple_mean_gap %}win{% else %}lose{% endif %}">{% da res.mean_gap %}</b><small>{{ res.known_days }} {% w "days known" %}</small></div>
-  <div class="kpi"><small>{% w "Average gap, simple guess" %}</small><b class="money">{% da res.simple_mean_gap %}</b><small>{% w "repeat last week, bills on their paper date" %}</small></div>
+<div class="grid g3">
+  <div class="kpi"><small>{% w "Average gap, our method" %}</small><b class="money">{% da res.mean_gap %}</b><small>{{ res.known_days }} {% w "days known" %}</small></div>
   <div class="kpi"><small>{% w "Real cash inside the likely range" %}</small><b>{{ res.inside|pct }}</b><small>{% w "target" %} 80%</small></div>
   <div class="kpi"><small>{% w "Warnings" %}{% help "verdict" %}</small><b><span class="v-caught">{{ res.ours.caught }}✓</span> <span class="v-missed">{{ res.ours.missed }}✗</span> <span class="v-false">{{ res.ours.false }}!</span></b><small>{% w "caught · missed · false" %}</small></div>
 </div>
@@ -27,8 +26,8 @@
   {{ chart|json_script:"labchart" }}<div class="chart" data-chart data-src="labchart"></div>{% include "parts/legend.html" with real=1 %}
 </div>
 <div class="card"><h3>{% w "Day by day" %}</h3><div class="tablewrap"><table>
-<thead><tr><th>{% w "Day" %}</th><th class="r">{% w "Expected cash" %}</th><th class="r">{% w "Likely range" %}</th><th class="r">{% w "Really happened" %}</th><th class="r">{% w "Simple guess" %}</th><th class="r">{% w "Chance below cushion" %}</th><th>{% w "Verdict" %}</th></tr></thead><tbody>
-{% for d, e, b, g, r, s, c, v in rows %}<tr><td>{% day d %}</td><td class="r money"><b>{% da e %}</b></td><td class="r money">{% da b %} – {% da g %}</td><td class="r money" style="color:#2563eb"><b>{% da r %}</b></td><td class="r money mute">{% da s %}</td><td class="r">{{ c|pct }}</td>
+<thead><tr><th>{% w "Day" %}</th><th class="r">{% w "Expected cash" %}</th><th class="r">{% w "Likely range" %}</th><th class="r">{% w "Really happened" %}</th><th class="r">{% w "Chance below cushion" %}</th><th>{% w "Verdict" %}</th></tr></thead><tbody>
+{% for d, e, b, g, r, c, v in rows %}<tr><td>{% day d %}</td><td class="r money"><b>{% da e %}</b></td><td class="r money">{% da b %} – {% da g %}</td><td class="r money" style="color:#2563eb"><b>{% da r %}</b></td><td class="r">{{ c|pct }}</td>
 <td class="v-{{ v }}">{% if v == 'caught' %}✓ {% w "danger caught" %}{% elif v == 'missed' %}✗ {% w "danger missed" %}{% elif v == 'false' %}! {% w "false warning" %}{% else %}{% w "calm, right" %}{% endif %}</td></tr>{% endfor %}
 </tbody></table></div>
 <p class="note">{% w "A day is warned when 30% or more of the futures are under the cushion." %} {% w "Cushion" %}: {% da res.cushion %}</p></div>
@@ -38,11 +37,11 @@
 {% if week %}
   <p>{{ week.origins }} {% w "past dates tested, 30 days each" %} ({{ week.days_checked }} {% w "days" %}).</p>
   {% include "parts/scores.html" with s=week.ours %}
-  <table style="margin-top:12px"><thead><tr><th></th><th class="r">{% w "Our method" %}</th><th class="r">{% w "Simple guess" %}</th></tr></thead><tbody>
-  <tr><td>{% w "Average gap 7 days ahead" %}</td><td class="r money {% if week.gap7 <= week.simple_gap7 %}win{% else %}lose{% endif %}">{% da week.gap7 %}</td><td class="r money">{% da week.simple_gap7 %}</td></tr>
-  <tr><td>{% w "Average gap 30 days ahead" %}</td><td class="r money {% if week.gap30 <= week.simple_gap30 %}win{% else %}lose{% endif %}">{% da week.gap30 %}</td><td class="r money">{% da week.simple_gap30 %}</td></tr>
-  <tr><td>{% w "Real cash inside the likely range" %}</td><td class="r">{{ week.inside|pct }}</td><td class="r">-</td></tr>
-  <tr><td>F1</td><td class="r">{{ week.ours.f1|pct }}</td><td class="r">{{ week.simple.f1|pct }}</td></tr></tbody></table>
+  <table style="margin-top:12px"><thead><tr><th></th><th class="r">{% w "Our method" %}</th></tr></thead><tbody>
+  <tr><td>{% w "Average gap 7 days ahead" %}</td><td class="r money">{% da week.gap7 %}</td></tr>
+  <tr><td>{% w "Average gap 30 days ahead" %}</td><td class="r money">{% da week.gap30 %}</td></tr>
+  <tr><td>{% w "Real cash inside the likely range" %}</td><td class="r">{{ week.inside|pct }}</td></tr>
+  <tr><td>F1</td><td class="r">{{ week.ours.f1|pct }}</td></tr></tbody></table>
 {% else %}
   <form method="get"><input type="hidden" name="all" value="1"><input type="hidden" name="cushion" value="{{ cushion|floatformat:0 }}"><button class="btn ghost">{% w "Run the test on every past week" %}</button></form>
 {% endif %}

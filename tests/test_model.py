@@ -14,7 +14,7 @@ import pandas as pd
 from model import frozen_model as m
 from model.forecast import prepare, read_paths, run_forecast, simulate
 from extras.long_term import long_term_review
-from model.sentences import owner_sentences
+from model.sentences import answer_cards, owner_sentences
 from extras.what_if import chase_and_ask, move_payment
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -71,6 +71,35 @@ class GreenStore(unittest.TestCase):
         for lang in ("en", "fr", "ar"):
             s = owner_sentences(r, lang)
             self.assertIn("31,000 DA", s["main"])
+
+    def test_answer_cards_green_store(self):
+        c = {x["key"]: x for x in answer_cards(run_forecast(GREEN, 50000), "en")}
+        text = {k: (v["value"] + " | " + " | ".join(v["lines"])).translate({0x2066: None, 0x2069: None}) for k, v in c.items()}
+        self.assertEqual(list(c), ["when", "lowest", "missing", "why", "do", "cash"])
+        self.assertIn("Fri 1 Jan | Day 19 of 30", text["when"])
+        self.assertIn("31,000 DA | 19,000 DA under", text["lowest"])
+        self.assertIn("19,000 DA", text["missing"])
+        self.assertIn("60,000 DA", text["why"])
+        self.assertIn("31,000 DA → 56,000 DA", text["do"])
+
+    def test_answer_cards_every_status(self):
+        """The 30 exam shops, 3 cushions, 3 languages: always 6 complete cards, no missing word."""
+        seen = set()
+        for f in sorted((ROOT / "demo_data" / "test_files").glob("*.csv")):
+            df = pd.read_csv(f)
+            for cushion in (0, 30000, 90000):
+                r = run_forecast(df, cushion)
+                seen.add(r["status"])
+                for lang in ("en", "fr", "ar"):
+                    cards = answer_cards(r, lang)
+                    self.assertEqual(len(cards), 6)
+                    if lang == "en" and r["status"] == "danger":      # the headline agrees with the numbers
+                        under = owner_sentences(r, lang)["answer"] == "Your cash goes under your cushion."
+                        self.assertEqual(under, r["lowest"]["expected"] < cushion)
+                    for c in cards:
+                        self.assertTrue(c["value"], (f.name, c))
+                        self.assertNotIn("None", c["value"] + "".join(c["lines"]))
+        self.assertEqual(seen, {"danger", "careful", "safe"})
 
     def test_review_runs(self):
         rv = long_term_review(GREEN, 50000)

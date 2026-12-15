@@ -10,8 +10,8 @@ from django.core.management import call_command
 from django.test import Client, TestCase
 from django.urls import reverse
 
-from backend import actions
-from backend.models import Shop
+from backend import actions, jury
+from backend.models import ForecastRun, Shop
 
 YESTERDAY = date.today() - timedelta(days=1)
 
@@ -47,6 +47,17 @@ class Pages(TestCase):
         self.assertContains(r, "31,000 DA")
         self.assertContains(r, "50,000 DA")                  # the cushion is shown next to the warning
         self.assertNotContains(r, "WhatsApp")
+        for question in ("When?", "Lowest cash", "Money missing", "Why?", "What to do", "Cash today"):
+            self.assertContains(r, question)
+
+    def test_no_simple_guess_on_any_page(self):
+        r = self.client.get(reverse("lab", args=[self.green.id]), {"go": 1, "all": 1, "lang": "en"})
+        self.assertContains(r, "Day by day")
+        self.assertContains(r, "Average gap 7 days ahead")
+        self.assertNotIn("simple guess", r.content.decode().lower())
+        r = self.client.get(reverse("results"), {"lang": "en"})
+        self.assertContains(r, "12,656 DA")
+        self.assertNotIn("simple guess", r.content.decode().lower())
 
     def test_one_shop_goes_straight_to_forecast(self):
         r = self.client.get("/")
@@ -180,3 +191,78 @@ class Api(TestCase):
         j = self.c.get(f"/api/shops/{self.green.id}/extras/late-payment?line={line.id}&never=1").json()
         self.assertTrue(j["ok"])
         self.assertEqual(self.c.get("/api/model-results").json()["recomputed"]["days"], 13500)
+
+
+class Jury(TestCase):
+    """The jury page works without login, saves nothing, and its steps add up to the model's answer."""
+
+    def _post(self, f, lang="en"):
+        return self.client.post(f"/api/jury?lang={lang}", json.dumps(f), content_type="application/json")
+
+    def test_page_and_answer_every_language(self):
+        for lang in ("en", "fr", "ar"):
+            self.assertEqual(self.client.get("/jury/?fill=example", {"lang": lang}).status_code, 200)
+            self.client.get("/jury/", {"lang": lang})
+            r = self.client.post("/jury/", dict(jury.example(), go="1"))
+            self.assertEqual(r.status_code, 302)
+            r = self.client.get("/jury/?go=1")
+            self.assertContains(r, 'id="answer"')
+            self.assertContains(r, "46,000")
+        self.assertEqual((Shop.objects.count(), ForecastRun.objects.count()), (0, 0))
+
+    def test_sum_by_hand_equals_model(self):
+        j = self._post(jury.example()).json()
+        for d in j["steps"]["days"]:
+            self.assertAlmostEqual(d["end"], d["expected"], places=1)
+        self.assertEqual(j["steps"]["cash"]["today"], 20000 + 132000 - 87000)
+        self.assertEqual(j["forecast"]["lowest"]["expected"], 46000)
+        self.assertEqual(j["forecast"]["status"], "danger")
+
+    def test_typed_numbers_change_the_answer(self):
+        f = dict(jury.example(), b0_amount="50000")
+        self.assertEqual(self._post(f).json()["forecast"]["lowest"]["expected"], 56000)
+        f = dict(jury.example(), b1_name="rent")          # same name twice: two separate bills
+        names = [p["what"] for p in self._post(f).json()["forecast"]["planned"]]
+        self.assertIn("Shop rent 2", names)
+
+    def test_only_balance_and_one_bill(self):
+        f = dict(jury.empty(), balance="10000", cushion="5000", b0_name="rent", b0_amount="8000",
+                 b0_due=date.today().isoformat())
+        self.assertEqual(self._post(f).json()["forecast"]["lowest"]["expected"], 2000)
+
+    def test_bad_fields_give_a_message_not_a_crash(self):
+        for k, v in [("balance", "abc"), ("balance", ""), ("cushion", "nan"), ("today", "x"), ("today", "0001-01-01"),
+                     ("today", "9999-12-31"), ("s3", "-5"), ("b0_amount", "0"), ("b0_due", ""), ("b0_name", "zzz"),
+                     ("b0_l1", "400"), ("paid", "inf")]:
+            f = dict(jury.example(), **{k: v})
+            r = self._post(f)
+            self.assertEqual(r.status_code, 400, (k, v))
+            self.assertIn(k, [e["field"] for e in r.json()["errors"]])
+            self.client.post("/jury/", dict(f, go="1"))
+            r = self.client.get("/jury/?go=1")
+            self.assertEqual(r.status_code, 200)
+            self.assertContains(r, 'class="error"')
+        for body in ("[1]", "{bad"):
+            self.assertEqual(self.client.post("/api/jury", body, content_type="application/json").status_code, 400)
+
+    def test_every_model_variable_is_shown(self):
+        names = {v["name"] for v in self.client.get("/api/jury").json()["variables"]}
+        self.assertLessEqual({"H", "N", "K_NEAR", "K_FAR", "WATCH", "DANGER", "MAIN", "MIN_OWN", "LOST_AFTER", "SEED"}, names)
+
+
+class BillNames(TestCase):
+    def test_dropdown_used_names_and_other(self):
+        u = User.objects.create_user("o", password="pw12345678")
+        self.client.force_login(u)
+        shop = actions.create_shop(u, "S", 1000, 0)
+        actions.add_planned(shop, "bill", "Wholesaler Ahmed", 100, date.today().isoformat())
+        url, base = reverse("bills", args=[shop.id]), {"action": "add", "amount": "10", "due": date.today().isoformat()}
+        self.assertContains(self.client.get(url), "<option>Wholesaler Ahmed</option>")
+        self.client.post(url, dict(base, kind="bill", what_bill="Shop rent", what_income="Customer order"))
+        self.client.post(url, dict(base, kind="income", what_bill="Shop rent", what_income="Customer order"))
+        self.client.post(url, dict(base, kind="bill", what_bill="__other__", what_other="Parking"))
+        got = set(shop.transactions.values_list("what", "type"))
+        self.assertLessEqual({("Shop rent", "bill"), ("Customer order", "customer"), ("Parking", "bill")}, got)
+        n = shop.transactions.count()
+        self.client.post(url, dict(base, kind="bill", what_bill=""))
+        self.assertEqual(shop.transactions.count(), n)

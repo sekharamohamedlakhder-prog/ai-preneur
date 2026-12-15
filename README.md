@@ -39,6 +39,7 @@ Every page has a **?** next to its title that says how to use it.
 The demo shop **Green Store** has small round numbers you can check by hand:
 first balance 105,000 DA, sales 5,000 DA a day (3,000 DA on Fridays), cushion 50,000 DA.
 
+0. **Jury page** (<http://localhost:8000/jury/>, no login). Type your own numbers: past sales, bills, days late, cushion. You get the answer, then every step of the calculation, so you can check it by hand.
 1. **Forecast.** Danger: on Fri 1 Jan the cash may drop to **31,000 DA**, 19,000 DA under the cushion. Cause: shop rent 60,000 DA. Action: the school canteen owes 30,000 DA; paid before 1 Jan, the lowest becomes 56,000 DA.
 2. **Sales today.** Enter a number: the forecast moves by exactly that amount.
 3. **Test lab.** Pick a past day: the app hides what came after, forecasts with the frozen model, then shows what really happened.
@@ -83,7 +84,7 @@ Full map: [docs/STRUCTURE.md](docs/STRUCTURE.md). API for another front end: [do
 ## Tests
 
 ```
-python manage.py test tests     # 25 tests: model bit-identical to the exam code, pages x 3 languages, API, privacy
+python manage.py test tests     # 35 tests: model bit-identical to the exam code, pages x 3 languages, API, privacy
 ```
 
 Use `.venv\Scripts\python` (Windows) or `.venv/bin/python` after the first run.

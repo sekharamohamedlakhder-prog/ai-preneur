@@ -12,9 +12,9 @@ KEYWORDS = [
     ("electricity", ["sonelgaz", "electricite", "electricity", "gaz", "كهرباء", "غاز"]),
     ("water", ["ade", "eau", "water", "ماء", "مياه"]),
     ("phone", ["djezzy", "mobilis", "ooredoo", "algerie telecom", "internet", "telephone", "هاتف", "انترنت"]),
-    ("salaries", ["salaire", "salary", "paie", "اجرة", "خلاص", "شهرية"]),
-    ("taxes", ["ifu", "impot", "impots", "tax", "cnas", "casnos", "ضريبة", "الضرائب"]),
-    ("suppliers", ["grossiste", "fournisseur", "wholesaler", "supplier", "distributeur", "جملة", "ممون"]),
+    ("salaries", ["salaire", "salaires", "salary", "salaries", "paie", "اجرة", "اجور", "راتب", "رواتب", "خلاص", "شهرية"]),
+    ("taxes", ["ifu", "impot", "impots", "tax", "taxes", "cnas", "casnos", "ضريبة", "ضرائب", "الضمان الاجتماعي"]),
+    ("suppliers", ["grossiste", "fournisseur", "fournisseurs", "suppliers", "wholesaler", "supplier", "distributeur", "جملة", "ممون"]),
 ]
 
 

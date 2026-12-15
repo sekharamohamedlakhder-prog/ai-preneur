@@ -1,0 +1,6 @@
+{% load ui %}<div class="tablewrap"><table class="fields">
+<thead><tr><th>{% w "Name" %}</th><th>{% w "Amount" %} (DA)</th><th>{% w "Due date" %}</th><th colspan="3">{% w "Days late, last 3 times" %}{% help "delay" %}</th></tr></thead>
+<tbody>{% for r in rows %}<tr>
+<td><select name="{{ r.key }}_name" class="{% if r.bad %}bad{% endif %}" aria-label="{% w 'Name' %}"><option value="">—</option>{% for k, n in r.options %}<option value="{{ k }}" {% if k == r.name %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></td>
+{% for c in r.cells %}<td><input type="{{ c.type }}" name="{{ c.k }}" value="{{ c.v }}" step="any" class="{% if forloop.counter > 2 %}late{% endif %}{% if c.bad %} bad{% endif %}" aria-label="{% if forloop.counter == 1 %}{% w 'Amount' %}{% elif forloop.counter == 2 %}{% w 'Due date' %}{% else %}{% w 'Days late, last 3 times' %}{% endif %}"></td>{% endfor %}
+</tr>{% endfor %}</tbody></table></div>

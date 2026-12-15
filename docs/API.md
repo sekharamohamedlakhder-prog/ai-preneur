@@ -46,6 +46,10 @@ A new shop's first balance is dated **yesterday evening** unless `first_balance_
     "reason": "Cause: Shop rent, 60,000 DA on Fri 1 Jan.",
     "action": "School canteen order owes you 30,000 DA. Paid before Fri 1 Jan, your lowest becomes 56,000 DA."
   },
+  "cards": [
+    {"key": "when", "question": "When?", "value": "Fri 1 Jan", "lines": ["Day 19 of 30", "Days at risk: 2 of 30"], "tone": "danger", "link": null},
+    {"key": "lowest | missing (or free) | why | do | cash", "...": "same fields; always 6 cards, in this order"}
+  ],
   "coming_up": [{"what", "amount", "expected_date", "...": "next 7 days"}],
   "forecast": {
     "today": "2026-12-13", "cushion": 50000, "horizon": 30, "cash_tonight": 75000,
@@ -86,6 +90,11 @@ If the shop has no first balance yet: `400 {"error": "Set your first balance to 
 | GET | `/shops/{id}/test-lab?day=YYYY-MM-DD&cushion=` | `{"days", "default_day", "result": {dates, expected, bad, good, real, simple, chance, verdict, scores...}}` |
 | GET | `/shops/{id}/test-lab?all=1` | `{"days", "default_day", "every_week": {...}}` |
 | GET | `/model-results` | `{"official", "recomputed", "gap_by_day", "inside", "calibration"}` (no login needed) |
+| GET | `/jury?lang=` | `{"fields": {example}, "bills": [{key, name}], "income": [{key, name}], "variables": [{name, value, meaning}]}` (no login) |
+| POST | `/jury?lang=` body = the same `fields` | `{"forecast", "text", "cards", "steps": {cash, normal_day, payday_extra, payments, days}}` or 400 `{"error", "errors": [{field, message}]}` (no login, nothing saved) |
+
+Jury fields: `today`, `balance`, `paid`, `cushion`, `s28` ... `s1` (sales of the 28 past days, `s1` = `today`),
+`b0_` ... `b5_` (bills) and `c0_` ... `c3_` (money expected), each with `name` (a key), `amount`, `due`, `l1` `l2` `l3` (days late).
 
 ## Extras
 

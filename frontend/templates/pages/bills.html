@@ -10,7 +10,16 @@
     <label><input type="radio" name="kind" value="income"><span>↓ {% w "Money expected" %}</span></label>
   </div>
   <div class="row">
-    <div style="flex:2"><label>{% w "Name" %}</label><input type="text" name="what" required placeholder="{% w 'Shop rent' %}"></div>
+    {% for n in name_lists %}
+    <div class="k-{{ n.kind }}" style="flex:2"><label>{% w "Name" %}</label>
+      <select name="what_{{ n.kind }}">
+        <option value="">{% w "Choose" %}</option>
+        {% if n.used %}<optgroup label="{% w 'Already used in this shop' %}">{% for x in n.used %}<option>{{ x }}</option>{% endfor %}</optgroup>{% endif %}
+        <optgroup label="{% if n.kind == 'bill' %}{% w 'All bills' %}{% else %}{% w 'All money expected' %}{% endif %}">{% for x in n.usual %}{% if x not in n.used %}<option>{{ x }}</option>{% endif %}{% endfor %}</optgroup>
+        <option value="{{ other }}">{% w "Other (type the name)" %}</option>
+      </select></div>
+    {% endfor %}
+    <div class="k-other" style="flex:2"><label>{% w "Other name" %}</label><input type="text" name="what_other" maxlength="200"></div>
     <div><label>{% w "Amount" %} ({{ shop.currency }})</label><input type="number" name="amount" min="1" step="any" required inputmode="decimal"></div>
     <div><label>{% w "Due date" %}</label><input type="date" name="due" required value="{{ today|date:'Y-m-d' }}"></div>
     <div style="flex:0"><button class="btn">{% w "Add" %}</button></div>

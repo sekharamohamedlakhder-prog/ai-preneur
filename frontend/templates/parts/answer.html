@@ -1,0 +1,14 @@
+{% load ui %}<section class="answer {{ status }}">
+  <b>{{ s.title }}</b><span>{{ s.answer }}</span>
+</section>
+
+<div class="grid g3 cards">
+  {% for c in cards %}
+  <div class="acard {{ c.tone }}">
+    <small>{{ c.question }}{% if c.key == "lowest" %}{% help "expected" %}{% elif c.key == "missing" %}{% help "missing" %}{% elif c.key == "when" %}{% help "risk" %}{% elif c.key == "cash" %}{% help "cash" %}{% elif c.key == "why" %}{% help "delay" %}{% endif %}</small>
+    <b>{{ c.value }}</b>
+    {% for l in c.lines %}<p>{{ l }}</p>{% endfor %}
+    {% if c.link and shop.id %}<a href="{% url c.link shop.id %}">{% w "Open" %}</a>{% endif %}
+  </div>
+  {% endfor %}
+</div>

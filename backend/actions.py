@@ -162,7 +162,8 @@ def forecast(shop, lang="en"):
         return None
     fc = get_forecast(shop)
     text = sentences.owner_sentences(fc, lang, shop.currency)
-    return {"forecast": fc, "text": text, "coming_up": sentences.week_items(fc, 7),
+    return {"forecast": fc, "text": text, "cards": sentences.answer_cards(fc, lang, shop.currency),
+            "coming_up": sentences.week_items(fc, 7),
             "few_sales": fc["history_days"] < 28}
 
 

@@ -1,6 +1,6 @@
 {% load static ui %}<!DOCTYPE html>
 <html lang="{{ lang }}" dir="{{ dir }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% w "Cash Assistant" %}</title><link rel="stylesheet" href="{% static 'css/app.css' %}?v=4"></head>
+<title>{% w "Cash Assistant" %}</title><link rel="stylesheet" href="{% static 'css/app.css' %}?v=6"></head>
 <body><div class="auth">
 <section class="hero">
   <h1>{% w "Cash Assistant" %}</h1>
@@ -23,7 +23,7 @@
     <button class="btn" style="width:100%">{% w "Log in" %}</button>
   </form>
   <div class="demo-acc">{% w "Demo account (made-up data):" %} <button type="button" data-u="demo">demo</button> · {% w "password" %} <code>demo1234</code></div>
-  <p style="margin-top:14px;font-size:14px"><a href="{% url 'signup' %}">{% w "Create an account" %}</a> · <a href="{% url 'results' %}">{% w "Model results" %}</a></p>
+  <p style="margin-top:14px;font-size:14px"><a href="{% url 'signup' %}">{% w "Create an account" %}</a> · <a href="{% url 'jury' %}">{% w "Jury page" %}</a> · <a href="{% url 'results' %}">{% w "Model results" %}</a></p>
 </div></section></div>
 <script>document.querySelectorAll("[data-u]").forEach(function(b){b.addEventListener("click",function(){document.getElementById("u").value=b.dataset.u;document.getElementById("p").value="demo1234";});});</script>
 </body></html>

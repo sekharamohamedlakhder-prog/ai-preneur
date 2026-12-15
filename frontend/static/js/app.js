@@ -33,7 +33,6 @@
     if (d.cash !== null && d.cash !== undefined) all.push(d.cash);
     if (d.alt) all = all.concat(d.alt);
     if (d.real) all = all.concat(d.real.filter(function (x) { return x !== null; }));
-    if (d.simple) all = all.concat(d.simple);
     var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), pad = (hi - lo) * 0.08 || 1000;
     lo -= pad; hi += pad;
     var X = function (j) { return l + (j + 1) / n * (W - l - r); };
@@ -61,7 +60,6 @@
     if (lo < 0 && hi > 0) el("line", { x1: l, x2: W - r, y1: Y(0), y2: Y(0), stroke: "#1d2a24", "stroke-opacity": .45 }, svg);
     if (d.cushion !== null && d.cushion !== undefined)
       el("line", { x1: l, x2: W - r, y1: Y(d.cushion), y2: Y(d.cushion), stroke: "#b3361f", "stroke-width": 2, "stroke-dasharray": "7 5" }, svg);
-    if (d.simple) el("polyline", { points: x0 + pts(d.simple), fill: "none", stroke: "#8a8f8c", "stroke-width": 2, "stroke-dasharray": "3 4" }, svg);
     if (d.alt) el("polyline", { points: x0 + pts(d.alt), fill: "none", stroke: "#c27a0e", "stroke-width": 3, "stroke-dasharray": "2 5", "stroke-linecap": "round" }, svg);
     el("polyline", { points: x0 + pts(d.expected), fill: "none", stroke: "#0f5d4a", "stroke-width": 3, "stroke-linejoin": "round" }, svg);
     if (d.real) el("polyline", { points: x0 + pts(d.real), fill: "none", stroke: "#2563eb", "stroke-width": 3, "stroke-linejoin": "round" }, svg);
@@ -81,7 +79,6 @@
         "<br>" + (L.range || "Likely range") + ": " + money(d.bad[jj]) + " - " + money(d.good[jj]);
       if (d.alt) h += "<br>" + (L.alt || "What if") + ": " + money(d.alt[jj]);
       if (d.real && d.real[jj] !== null && d.real[jj] !== undefined) h += "<br>" + (L.real || "Really happened") + ": " + money(d.real[jj]);
-      if (d.simple) h += "<br>" + (L.simple || "Simple guess") + ": " + money(d.simple[jj]);
       tip.innerHTML = h; tip.style.display = "block";
       tip.style.left = (X(jj) / W * rect.width) + "px"; tip.style.top = (Y(d.expected[jj]) / H * rect.height) + "px";
     });
@@ -181,6 +178,12 @@
     if (!s) return;
     var dates = JSON.parse(document.getElementById("labdates").textContent), hid = document.getElementById("labt"), lab = document.getElementById("labshow");
     s.addEventListener("input", function () { hid.value = dates[+s.value]; lab.textContent = dates[+s.value]; });
+  });
+
+  /* jury page: same sales on every past day */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-fill-past]");
+    if (b) document.querySelectorAll(".past input").forEach(function (i) { i.value = document.getElementById("fillpast").value; });
   });
 
   /* auto-submit */

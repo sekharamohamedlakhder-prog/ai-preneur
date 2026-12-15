@@ -16,6 +16,7 @@ urlpatterns = [
     path("shops/new/", pages.shop_new, name="shop_new"),
     path("shops/demo/", pages.try_demo, name="try_demo"),
     path("results/", pages.results, name="results"),
+    path("jury/", pages.jury, name="jury"),
     # main
     path(S, pages.forecast, name="forecast"),
     path(S + "bills/", pages.bills, name="bills"),
@@ -40,6 +41,7 @@ urlpatterns = [
     path("api/logout", api.api_logout),
     path("api/me", api.me),
     path("api/model-results", api.model_results),
+    path("api/jury", api.jury),
     path("api/shops", api.shops),
     path("api/shops/<int:sid>", api.shop),
     path(A + "forecast", api.forecast),

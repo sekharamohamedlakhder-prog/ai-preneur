@@ -14,10 +14,11 @@ from django.middleware.csrf import get_token
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_http_methods
 
-from . import actions, extras_actions, file_import, proof
+from . import actions, choices, extras_actions, file_import, jury as jury_calc, proof
 from .actions import UserError
 from .forecast_cache import load_table_into_shop
 from .models import ImportBatch, Shop, Transaction
+from .words import LANGS, word
 
 
 def _body(request):
@@ -204,6 +205,27 @@ def model_results(request):
     o = proof.official_results()
     return JsonResponse({"official": o["res"], "recomputed": o["live"], "gap_by_day": o["gaps"], "inside": o["inside"],
                          "calibration": o["calib"]})
+
+
+@require_http_methods(["GET", "POST"])
+def jury(request):
+    """No login, nothing saved. GET: example fields, dropdown names, model variables. POST: fields -> answer + steps."""
+    lang = request.GET.get("lang") if request.GET.get("lang") in LANGS else request.lang
+    if request.method == "GET":
+        pairs = lambda names: [{"key": k, "name": n} for k, n in choices.options(names, lang)]  # noqa: E731
+        return JsonResponse({"fields": jury_calc.example(), "bills": pairs(choices.BILLS), "income": pairs(choices.INCOME),
+                             "variables": [{"name": n, "value": v, "meaning": word(m, lang)}
+                                           for n, v, m in jury_calc.settings_table()]})
+    try:
+        body = _body(request)
+    except UserError as e:
+        return JsonResponse({"error": str(e)}, status=400)
+    if not hasattr(body, "get"):
+        return JsonResponse({"error": "The body is not valid JSON."}, status=400)
+    res = jury_calc.run(jury_calc.clean(body), lang)
+    if res["errors"]:
+        return JsonResponse({"error": res["errors"][0]["message"], "errors": res["errors"]}, status=400)
+    return JsonResponse(res)
 
 
 # ------------------------------------------------------------------ extras

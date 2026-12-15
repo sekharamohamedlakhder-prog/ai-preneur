@@ -23,6 +23,8 @@ cash_assistant/
 │   ├── models.py         tables: Shop, Transaction, ImportBatch, ForecastRun (cache)
 │   ├── actions.py        everything an owner can do (create shop, add bill, save sales...)
 │   ├── extras_actions.py the extras, ready for a page or the API
+│   ├── jury.py           Jury page: typed fields -> answer + each step of the calculation
+│   ├── choices.py        names in the bill and income dropdowns (en, fr, ar)
 │   ├── proof.py          Test lab + official model results
 │   ├── forecast_cache.py runs the model once per data change, keeps the result
 │   ├── file_import.py    reads any CSV / Excel, guesses columns, refuses bad lines
@@ -71,6 +73,7 @@ its full history.
 | Main | Sales today | pages/sales.html | actions.save_sales |
 | Main | Import a file | pages/import_*.html | file_import |
 | Main | Settings | pages/settings.html | actions.update_shop / set_first_balance |
+| Proof | Jury page (`/jury/`, no login) | pages/jury.html | jury.run |
 | Proof | Test lab | pages/lab.html | proof.test_lab |
 | Proof | Model results | pages/results.html | proof.official_results |
 | Extras | Late payment test, Who to chase, Safe to spend, Long term | pages/extra_*.html | extras_actions |
@@ -108,7 +111,7 @@ without touching `model/` or `backend/`. Suggested setup:
 | Privacy | files never leave the computer; no outside calls; no bank view | Yes | keep: advice stays in the shop |
 | Speed | 1,000 futures × 30 days ≈ 0.1–0.3 s; cached until data changes | Yes | same cache; a task queue if many shops |
 | Auth | Django sessions + CSRF on every form and API call; each shop visible to its owner only (tested) | Yes | add password reset, rate limit on login |
-| Tests | 25 tests: model bit-identical to the exam code, pages × 3 languages, API, owner isolation | Yes | run them in CI |
+| Tests | 35 tests: model bit-identical to the exam code, pages × 3 languages, API, owner isolation | Yes | run them in CI |
 
 Known limits, said plainly:
 - Sales are entered as **one net number per day**. Small daily spending is not entered separately:

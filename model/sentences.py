@@ -129,6 +129,44 @@ T = {
         "ar": "يمكنك صرف حتى {safe} مع البقاء فوق الاحتياط.",
     },
 
+    # ---- answer cards (forecast page): when, how low, how much is missing, why, what to do
+    "ans_danger": {"en": "Your cash goes under your cushion.", "fr": "Votre caisse passe sous votre réserve.", "ar": "سيولتك ستنزل تحت الاحتياط."},
+    "ans_maybe": {"en": "High chance that your cash goes under your cushion.", "fr": "Fort risque que votre caisse passe sous votre réserve.", "ar": "احتمال كبير أن تنزل سيولتك تحت الاحتياط."},
+    "ans_careful": {"en": "Enough cash expected, but the margin is thin.", "fr": "Caisse suffisante en principe, mais la marge est faible.", "ar": "السيولة كافية مبدئيا، لكن الهامش ضعيف."},
+    "ans_safe": {"en": "Enough cash for the next {h} days.", "fr": "Caisse suffisante pour les {h} prochains jours.", "ar": "السيولة كافية لـ {h} يوما القادمة."},
+    "q_when": {"en": "When?", "fr": "Quand ?", "ar": "متى؟"},
+    "q_lowest_day": {"en": "Lowest day", "fr": "Jour le plus bas", "ar": "أدنى يوم"},
+    "q_low": {"en": "Lowest cash", "fr": "Caisse au plus bas", "ar": "أدنى سيولة"},
+    "q_missing": {"en": "Money missing", "fr": "Argent manquant", "ar": "المال الناقص"},
+    "q_missing_bad": {"en": "Money missing in a bad case", "fr": "Argent manquant (mauvais cas)", "ar": "المال الناقص في الحالة السيئة"},
+    "q_free": {"en": "Safe to spend", "fr": "Dépense possible", "ar": "ما يمكنك صرفه"},
+    "q_why": {"en": "Why?", "fr": "Pourquoi ?", "ar": "لماذا؟"},
+    "q_biggest": {"en": "Biggest bill ahead", "fr": "Plus grosse facture à venir", "ar": "أكبر فاتورة قادمة"},
+    "q_do": {"en": "What to do", "fr": "Quoi faire", "ar": "ماذا تفعل"},
+    "q_cash": {"en": "Cash today", "fr": "Caisse aujourd'hui", "ar": "السيولة اليوم"},
+    "c_day_n": {"en": "Day {n} of {h}", "fr": "Jour {n} sur {h}", "ar": "اليوم {n} من {h}"},
+    "c_risk_days": {"en": "Days at risk: {n} of {h}", "fr": "Jours à risque : {n} sur {h}", "ar": "أيام الخطر: {n} من {h}"},
+    "c_under": {"en": "{x} under your cushion", "fr": "{x} sous votre réserve", "ar": "{x} تحت الاحتياط"},
+    "c_above": {"en": "{x} above your cushion", "fr": "{x} au-dessus de votre réserve", "ar": "{x} فوق الاحتياط"},
+    "c_range": {"en": "Likely range: {a} to {b}", "fr": "Fourchette probable : {a} à {b}", "ar": "المجال المحتمل: {a} إلى {b}"},
+    "c_to_cushion": {"en": "To stay at your cushion of {x}", "fr": "Pour rester à votre réserve de {x}", "ar": "للبقاء عند احتياطك {x}"},
+    "c_bad_missing": {"en": "In a bad case: {x}", "fr": "Dans le mauvais cas : {x}", "ar": "في الحالة السيئة: {x}"},
+    "c_cushion": {"en": "Your cushion: {x}", "fr": "Votre réserve : {x}", "ar": "احتياطك: {x}"},
+    "c_as_of": {"en": "Evening of {day}", "fr": "Au soir du {day}", "ar": "مساء {day}"},
+    "c_expected": {"en": "{amount}, expected {day}", "fr": "{amount}, prévu le {day}", "ar": "{amount}، متوقعة يوم {day}"},
+    "c_usual": {"en": "Usually: {x}", "fr": "D'habitude : {x}", "ar": "عادة: {x}"},
+    "c_bills_sales": {"en": "Bills are bigger than sales", "fr": "Les factures dépassent les ventes", "ar": "الفواتير أكبر من المبيعات"},
+    "c_thin": {"en": "Late payments or slow sales", "fr": "Retards de paiement ou ventes faibles", "ar": "تأخر الدفعات أو ضعف المبيعات"},
+    "c_no_bill": {"en": "No bill planned", "fr": "Aucune facture prévue", "ar": "لا توجد فاتورة مبرمجة"},
+    "c_collect": {"en": "Collect {x}", "fr": "Encaisser {x}", "ar": "حصّل {x}"},
+    "c_from": {"en": "From {what}, before {day}", "fr": "De {what}, avant le {day}", "ar": "من {what}، قبل {day}"},
+    "c_low_change": {"en": "Lowest cash: {a} → {b}", "fr": "Caisse au plus bas : {a} → {b}", "ar": "أدنى سيولة: {a} ← {b}"},
+    "c_keep": {"en": "Keep {x} aside", "fr": "Gardez {x} de côté", "ar": "احتفظ بـ {x}"},
+    "c_or_move": {"en": "Before {day}, or ask to move a bill", "fr": "Avant le {day}, ou décalez une facture", "ar": "قبل {day}، أو اطلب تأجيل فاتورة"},
+    "c_continue": {"en": "Nothing urgent", "fr": "Rien d'urgent", "ar": "لا شيء مستعجل"},
+    "c_keep_sales": {"en": "Keep entering your sales each day", "fr": "Continuez à saisir vos ventes chaque jour", "ar": "واصل تسجيل مبيعاتك كل يوم"},
+    "c_even_bad": {"en": "Even in a bad case you stay above your cushion", "fr": "Même dans le mauvais cas, vous restez au-dessus de la réserve", "ar": "حتى في الحالة السيئة تبقى فوق الاحتياط"},
+
     # ---- usual delays (bills table)
     "usual_on_time": {"en": "on time", "fr": "à l'heure", "ar": "في الوقت"},
     "usual_late": {"en": "{n} days late", "fr": "{n} j de retard", "ar": "متأخر {n} أيام"},
@@ -277,7 +315,71 @@ def owner_sentences(result, lang="en", label="DA", fmt="comma", shop=""):
     else:
         action = tr("action_cut", lang, missing=M(max(result["missing"]["likely"], result["missing"]["bad"])),
                     day=day(low["date"], lang))
-    return {"title": title, "main": main, "reason": reason, "action": action}
+    return {"title": title, "answer": tr("ans_maybe" if st == "danger" and low["expected"] >= cush else "ans_" + st, lang, h=result["horizon"]),
+            "main": main, "reason": reason, "action": action}
+
+
+def answer_cards(result, lang="en", label="DA"):
+    """The forecast answer as simple cards. Each card = one question of the shop owner:
+    {"key", "question", "value", "lines": [...], "tone": "danger|careful|safe|", "link": page name or None}"""
+    M = lambda x: money(x, label)  # noqa: E731
+    D = lambda x: day(x, lang)  # noqa: E731
+    say = lambda key, **kw: tr(key, lang, **kw)  # noqa: E731
+    st, low, miss, h = result["status"], result["lowest"], result["missing"], result["horizon"]
+    cushion, dates = result["cushion"], result["dates"]
+    # careful = expected is fine, the bad case is not: the day to watch is the lowest day of the bad case
+    key_day = low["bad_date"] if st == "careful" else low["date"]
+    j = dates.index(key_day)
+    gap = result["expected"][j] - cushion
+    cards = [
+        {"key": "when", "question": say("q_lowest_day" if st == "safe" else "q_when"), "value": D(key_day), "tone": st, "link": None,
+         "lines": [say("c_day_n", n=j + 1, h=h), say("c_risk_days", n=result["days_at_risk"], h=h)]},
+        {"key": "lowest", "question": say("q_low"), "value": M(result["expected"][j]), "tone": st, "link": None,
+         "lines": [say("c_under" if gap < 0 else "c_above", x=M(abs(gap)))]
+         + ([say("c_range", a=M(result["bad"][j]), b=M(result["good"][j]))]
+            if M(result["bad"][j]) != M(result["good"][j]) else [])},
+    ]
+    if st == "safe":
+        cards.append({"key": "free", "question": say("q_free"), "value": M(result["safe_to_spend"]), "tone": st,
+                      "link": "spend", "lines": [say("c_even_bad")]})
+    elif miss["likely"] > 0:
+        cards.append({"key": "missing", "question": say("q_missing"), "value": M(miss["likely"]), "tone": st, "link": None,
+                      "lines": [say("c_to_cushion", x=M(cushion))]
+                      + ([say("c_bad_missing", x=M(miss["bad"]))] if M(miss["bad"]) != M(miss["likely"]) else [])})
+    else:
+        cards.append({"key": "missing", "question": say("q_missing_bad"), "value": M(miss["bad"]), "tone": st,
+                      "link": None, "lines": [say("c_to_cushion", x=M(cushion))]})
+
+    bill = result.get("reason") if st == "danger" else None
+    if st == "safe":
+        bills = [p for p in result["planned"] if p["amount"] < 0 and p["in_forecast"] and p["expected_date"]]
+        bill = min(bills, key=lambda p: p["amount"]) if bills else None
+    why = {"key": "why", "question": say("q_biggest" if st == "safe" else "q_why"), "tone": "", "link": "bills", "lines": []}
+    if bill:
+        why["value"] = bill["what"]
+        why["lines"] = [say("c_expected", amount=M(abs(bill["amount"])), day=D(bill["expected_date"]))]
+        full = next((p for p in result["planned"] if p["what"] == bill["what"] and p["expected_date"] == bill["expected_date"]), None)
+        if full:
+            why["lines"].append(say("c_usual", x=usual_text(full, lang)))
+    else:
+        why["value"] = say({"danger": "c_bills_sales", "careful": "c_thin", "safe": "c_no_bill"}[st])
+    cards.append(why)
+
+    do = {"key": "do", "question": say("q_do"), "tone": "do"}
+    hp = result.get("help")
+    if st == "safe":
+        do |= {"value": say("c_continue"), "lines": [say("c_keep_sales")], "link": "sales"}
+    elif hp and hp["new_lowest"] > low["expected"]:
+        do |= {"value": say("c_collect", x=M(hp["amount"])), "link": "chase",
+               "lines": [say("c_from", what=hp["what"], day=D(hp["pay_before"])),
+                         say("c_low_change", a=M(low["expected"]), b=M(hp["new_lowest"]))]}
+    else:
+        do |= {"value": say("c_keep", x=M(max(miss["likely"], miss["bad"]))), "link": "bills",
+               "lines": [say("c_or_move", day=D(key_day))]}
+    cards.append(do)
+    cards.append({"key": "cash", "question": say("q_cash"), "value": M(result["cash_tonight"]), "tone": "", "link": None,
+                  "lines": [say("c_as_of", day=D(result["today"])), say("c_cushion", x=M(cushion))]})
+    return cards
 
 
 def week_items(result, days=7):

@@ -3,7 +3,7 @@
 <div class="pagehead"><div><h1>{% w "Model results" %}{% help "page_results" %}</h1><p>{% w "Final exam on 30 new made-up shops, run once after all settings were frozen (15 Dec 2026)." %}</p></div>
 {% if user.is_authenticated %}<a class="btn ghost" href="{% url 'home' %}">← {% w "Back" %}</a>{% endif %}</div>
 
-<div class="status safe" style="padding:24px 28px"><p class="big">{% w "91% of danger days caught. Danger right 85% of the time. 7 days ahead: 59% closer to reality than the simple guess." %}</p></div>
+<div class="status safe" style="padding:24px 28px"><p class="big">{% w "91% of danger days caught. Danger right 85% of the time. Real cash inside the likely range 80% of the time." %}</p></div>
 
 <div class="card" style="margin-top:18px"><h3>{% w "Final exam: 30 new shops, 450 forecasts, 13,500 days (main threshold 30%)" %}</h3>
 {% include "parts/scores.html" with s=o.res.exam.main_30pct %}
@@ -11,7 +11,6 @@
 <div class="tablewrap"><table><thead><tr><th>{% w "Exam shops" %}</th><th class="r">{% w "Danger days" %}</th><th class="r">{% w "Accuracy" %}</th><th class="r">{% w "Precision" %}</th><th class="r">{% w "Recall" %}</th><th class="r">F1</th></tr></thead><tbody>
 {% for name, s in lv %}<tr><td>{% w name %}</td><td class="r">{{ s.danger_days_share|pct }}</td><td class="r">{{ s.accuracy|pct:1 }}</td><td class="r">{{ s.precision|pct:1 }}</td><td class="r">{{ s.recall|pct:1 }}</td><td class="r"><b>{{ s.f1|pct:1 }}</b></td></tr>{% endfor %}
 <tr><td><b>{% w "All 30" %}</b></td><td class="r">{{ o.res.exam.main_30pct.danger_days_share|pct }}</td><td class="r"><b>{{ o.res.exam.main_30pct.accuracy|pct:1 }}</b></td><td class="r"><b>{{ o.res.exam.main_30pct.precision|pct:1 }}</b></td><td class="r"><b>{{ o.res.exam.main_30pct.recall|pct:1 }}</b></td><td class="r"><b>{{ o.res.exam.main_30pct.f1|pct:1 }}</b></td></tr>
-<tr class="grey"><td>{% w "Simple guess, all 30" %}</td><td></td><td class="r">92.5%</td><td class="r">79.2%</td><td class="r">87.6%</td><td class="r">83.1%</td></tr>
 <tr class="grey"><td>{% w "Never warn" %}</td><td></td><td class="r">78.9%</td><td class="r">-</td><td class="r">0%</td><td class="r">-</td></tr>
 </tbody></table></div></div>
 
@@ -20,10 +19,10 @@
 <tr><td><span class="pill danger">{% w "Danger" %}</span> 40%+</td><td class="r">{{ o.res.exam.danger_40pct.precision|pct:1 }}</td><td class="r">{{ o.res.exam.danger_40pct.recall|pct:1 }}</td><td class="r">{{ o.res.exam.danger_40pct.caught }}</td><td class="r">{{ o.res.exam.danger_40pct.missed }}</td><td class="r">{{ o.res.exam.danger_40pct.false }}</td></tr>
 <tr><td><span class="pill watch">{% w "Danger + Watch" %}</span> 25%+</td><td class="r">{{ o.res.exam.danger_plus_watch_25pct.precision|pct:1 }}</td><td class="r">{{ o.res.exam.danger_plus_watch_25pct.recall|pct:1 }}</td><td class="r">{{ o.res.exam.danger_plus_watch_25pct.caught }}</td><td class="r">{{ o.res.exam.danger_plus_watch_25pct.missed }}</td><td class="r">{{ o.res.exam.danger_plus_watch_25pct.false }}</td></tr>
 </tbody></table></div>
-<div class="card"><h3>{% w "Amount: average gap between expected cash and real cash" %}</h3><table><thead><tr><th></th><th class="r">{% w "Ours" %}</th><th class="r">{% w "Simple guess" %}</th><th class="r"></th></tr></thead><tbody>
-<tr><td>{% w "7 days ahead" %}</td><td class="r money"><b>12,656 DA</b></td><td class="r money">31,088 DA</td><td class="r win">59% {% w "closer" %}</td></tr>
-<tr><td>{% w "30 days ahead" %}</td><td class="r money"><b>20,070 DA</b></td><td class="r money">24,681 DA</td><td class="r win">19% {% w "closer" %}</td></tr>
-<tr><td>{% w "Real cash inside the likely range" %}</td><td class="r"><b>{{ o.inside|pct }}</b></td><td class="r">-</td><td class="r">{% w "target" %} 80%</td></tr></tbody></table></div>
+<div class="card"><h3>{% w "Amount: average gap between expected cash and real cash" %}</h3><table><thead><tr><th></th><th class="r">{% w "Ours" %}</th></tr></thead><tbody>
+<tr><td>{% w "7 days ahead" %}</td><td class="r money"><b>12,656 DA</b></td></tr>
+<tr><td>{% w "30 days ahead" %}</td><td class="r money"><b>20,070 DA</b></td></tr>
+<tr><td>{% w "Real cash inside the likely range" %}</td><td class="r"><b>{{ o.inside|pct }}</b> <small>({% w "target" %} 80%)</small></td></tr></tbody></table></div>
 </div>
 
 <div class="card"><h3>{% w "When the app says a chance, is it true?" %}{% help "calib" %}</h3>
@@ -32,8 +31,6 @@
 {% for c in o.calib %}<tr><td>{{ c.lo|pct }} – {{ c.hi|pct }}</td><td class="r">{{ c.n }}</td><td class="r">{{ c.said|pct }}</td><td class="r"><b>{{ c.real|pct }}</b></td></tr>{% endfor %}</tbody></table></div>
 
 <div class="card"><h3>{% w "Honest limits" %}</h3><ul class="how">
-<li>{% w "On medium and hard shops, F1 is only a little above the simple guess (84.7 vs 84.0, 82.8 vs 82.1). The big win there is the amount 7 days ahead." %}</li>
-<li>{% w "On medium shops, precision (77.2%) is below the simple guess (81.0%): the method warns more often to catch more danger days (93.9% vs 87.2%)." %}</li>
 <li>{% w "Practice shops gave F1 78.2%. The exam is higher mainly because its shops had more danger days (21% vs 9%)." %}</li>
 <li>{% w "The shops follow our own rules. Real shops can surprise more. That is why the Test lab lets you test it on your own file." %}</li></ul></div>
 
