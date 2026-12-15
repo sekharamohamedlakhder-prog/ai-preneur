@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load ui %}
+{% block single %}
+<div class="pagehead"><div><h1>{% w "My shops" %}{% help "page_shops" %}</h1></div>
+<div class="row" style="flex:0 0 auto">
+<a class="btn" href="{% url 'shop_new' %}">+ {% w "New shop" %}</a>
+<form method="post" action="{% url 'try_demo' %}" class="inline">{% csrf_token %}<button class="btn ghost">{% w "Try the demo shop" %}</button></form>
+</div></div>
+{% for r in rows %}
+<a class="card shopcard" href="{% url 'forecast' r.shop.id %}">
+  <div><h3 style="margin:0">{% if r.fc %}<span class="dot {{ r.fc.status }}"></span>{% endif %}{{ r.shop.name }}</h3>
+  {% if r.shop.is_example %}<small class="example">{% w "Example data" %}</small>{% endif %}</div>
+  <div style="text-align:end">{% if r.fc %}<span class="pill {{ r.fc.status }}">{% if r.fc.status == 'danger' %}{% w "Danger" %}{% elif r.fc.status == 'careful' %}{% w "Careful" %}{% else %}{% w "Safe" %}{% endif %}</span><br><small>{% w "Cash today" %}: <b class="money">{% da r.fc.cash_tonight %}</b></small>{% else %}<span class="pill grey">{% w "No data yet" %}</span>{% endif %}</div>
+</a>
+{% empty %}<div class="card"><h3>{% w "Welcome" %}</h3><p>{% w "Create your shop, or try the demo shop first." %}</p></div>{% endfor %}
+<p class="note"><a href="{% url 'results' %}">{% w "Model results" %} →</a></p>
+{% endblock %}

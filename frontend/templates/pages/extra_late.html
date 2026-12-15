@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+{% include "parts/title.html" with title="Late payment test" help="page_late" sub="Move one payment later, or remove it. See the effect at once." %}
+<div class="card">
+<form id="lateform" method="get" action="{% url 'late' shop.id %}" data-api="{% url 'api_late' shop.id %}">
+  <div class="row">
+    <div style="flex:2"><label>{% w "Payment" %}</label>
+      <select name="row"><option value="">—</option>
+      {% for p in choices %}<option value="{{ p.id }}" {% if row == p.id|stringformat:'s' %}selected{% endif %}>{{ p.what }} · {% da p.amount True %} · {% day p.due %}</option>{% endfor %}
+      </select></div>
+    <div style="flex:2"><label>{% w "Days late" %}: <b id="dayslab">{{ days }}</b></label><input type="range" name="days" min="0" max="45" value="{{ days }}"></div>
+    <div><label><input type="checkbox" name="never" value="1" {% if never %}checked{% endif %}> {% w "Never paid" %}</label></div>
+    <noscript><div><button class="btn">{% w "Test" %}</button></div></noscript>
+  </div>
+</form>
+<div id="lateout" style="{% if not res %}display:none;{% endif %}margin-top:14px">
+  <p class="act" data-s>{{ res.sentence }}</p>
+  <div class="grid g4">
+    <div class="kpi"><small>{% w "Lowest now" %}</small><b class="money" data-before>{{ res.lowest_before }}</b></div>
+    <div class="kpi"><small>{% w "Lowest with this test" %}</small><b class="money" data-after>{{ res.lowest_after }}</b></div>
+    <div class="kpi"><small>{% w "Days under cushion" %}</small><b><span data-du-before>{{ res.compare.days_under_before }}</span> → <span data-du-after>{{ res.compare.days_under_after }}</span></b></div>
+    <div class="kpi"><small>{% w "Status" %}</small><b><span class="pill {{ res.status_key }}" data-status>{{ res.status }}</span></b></div>
+  </div>
+  <p class="note" data-p>{{ res.past }}</p>
+</div>
+</div>
+<div class="card">
+  {{ chart|json_script:"chartdata" }}
+  <div class="chart" data-chart data-src="chartdata"></div>
+  {% include "parts/legend.html" with alt=1 dots=1 %}
+  <p class="note">{% w "Same 1,000 futures before and after: only this payment moves." %}</p>
+</div>
+{% endblock %}

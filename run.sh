@@ -8,7 +8,7 @@ VPY=.venv/bin/python
 echo "[2/4] Installing packages (first time only takes a minute)..."
 if [ -d wheels ]; then $VPY -m pip install -q --no-index --find-links wheels -r requirements.txt
 else $VPY -m pip install -q -r requirements.txt; fi
-echo "[3/4] Preparing the database and the made-up demo shops..."
+echo "[3/4] Preparing the database and the made-up demo shop..."
 $VPY manage.py migrate -v 0
 $VPY manage.py load_demo
 echo "[4/4] Starting: http://127.0.0.1:8000   (Ctrl+C to stop)   Demo login: demo / demo1234"

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+{% include "parts/title.html" with title="Sales today" help="page_sales" sub="One number per day. Entering a day again replaces it." %}
+<div class="card"><form method="post">{% csrf_token %}
+<div class="row">
+  <div><label>{% w "Day" %}</label><input type="date" name="day" value="{{ next_day|date:'Y-m-d' }}" max="{{ today|date:'Y-m-d' }}" required></div>
+  <div style="flex:2"><label>{% w "Sales of the day" %} ({{ shop.currency }})</label><input type="number" name="amount" min="0" step="any" required inputmode="decimal" autofocus style="font-size:22px"></div>
+  <div style="flex:0"><button class="btn big">{% w "Save" %}</button></div>
+</div></form></div>
+<div class="card"><h3>{% w "Last days" %}</h3><table><thead><tr><th>{% w "Day" %}</th><th class="r">{% w "Sales" %}</th></tr></thead><tbody>
+{% for r in recent %}<tr><td>{% day r.date %}</td><td class="r money in">{% da r.amount %}</td></tr>{% empty %}<tr><td colspan="2" class="mute">-</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

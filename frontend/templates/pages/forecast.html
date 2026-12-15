@@ -1,0 +1,74 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+{% include "parts/title.html" with title="Forecast" help="page_forecast" sub="Next 30 days, from your first balance, bills and sales." %}
+
+{% if not steps.done %}
+<div class="card steps">
+  <h3>{% w "Get started" %}{% help "page_start" %}</h3>
+  <ol>
+    <li class="{% if steps.balance %}ok{% endif %}"><a href="{% url 'settings' shop.id %}">{% w "Set your first balance" %}</a></li>
+    <li class="{% if steps.bills %}ok{% endif %}"><a href="{% url 'bills' shop.id %}">{% w "Add your bills and money expected" %}</a></li>
+    <li class="{% if steps.sales %}ok{% endif %}"><a href="{% url 'sales' shop.id %}">{% w "Enter your sales each day" %}</a></li>
+  </ol>
+</div>
+{% endif %}
+
+<section class="status {{ fc.status }}">
+  <span class="badge">{% w "Cushion" %} {% da fc.cushion %}</span>
+  <h2>{{ s.title }}</h2>
+  <p class="big">{{ s.main }}</p>
+  {% if s.reason %}<p class="why">{{ s.reason }}</p>{% endif %}
+</section>
+<p class="act"><b>{% w "What to do" %} →</b> {{ s.action }}</p>
+
+<div class="grid g3">
+  <div class="kpi"><small>{% w "Cash today" %}{% help "cash" %}</small><b class="money">{% da fc.cash_tonight %}</b><small>{% day fc.today %}</small></div>
+  <div class="kpi"><small>{% w "Lowest expected" %}{% help "expected" %}</small><b class="money">{% da fc.lowest.expected %}</b><small>{% day fc.lowest.date %}</small></div>
+  <div class="kpi"><small>{% w "Days at risk" %}{% help "risk" %}</small><b>{{ fc.days_at_risk }} / {{ fc.horizon }}</b><small>{% w "under or near the cushion" %}</small></div>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <h3>{% w "Cash, day by day" %}{% help "chart" %}</h3>
+  {{ chart|json_script:"chartdata" }}
+  <div class="chart" data-chart data-src="chartdata"></div>
+  {% include "parts/legend.html" with dots=1 %}
+</div>
+
+<div class="card">
+  <h3>{% w "Next 7 days" %}</h3>
+  {% for p in week %}
+    <div class="line"><span>{% day p.expected_date %} · <b>{{ p.what }}</b></span><b class="money {% if p.amount < 0 %}out{% else %}in{% endif %}">{% da p.amount True %}</b></div>
+  {% empty %}<p class="mute">{% w "Nothing planned." %}</p>{% endfor %}
+</div>
+
+{% if few_sales %}<p class="note">{% w "Under 28 days of sales: the forecast uses your first balance, your bills and the sales entered so far." %}</p>{% endif %}
+
+<details class="card">
+  <summary>{% w "Day by day table" %}</summary>
+  <div class="tablewrap"><table>
+    <thead><tr><th>{% w "Day" %}</th><th class="r">{% w "Expected" %}</th><th class="r">{% w "Bad case" %}{% help "bad" %}</th><th class="r">{% w "Good case" %}</th><th class="r">{% w "Risk" %}{% help "chance" %}</th><th>{% w "Bills & income" %}</th></tr></thead>
+    <tbody>
+    {% for d in days %}
+      <tr class="{% if d.level == 'danger' %}danger{% elif d.level == 'watch' %}watch{% endif %}">
+        <td>{% day d.date %}</td>
+        <td class="r money"><b>{% da d.expected %}</b></td><td class="r money">{% da d.bad %}</td><td class="r money">{% da d.good %}</td>
+        <td class="r">{{ d.chance|pct }}</td>
+        <td>{% for p in d.items %}<span class="{% if p.amount < 0 %}out{% else %}in{% endif %}">{{ p.what }} {% da p.amount True %}</span>{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+      </tr>
+    {% endfor %}
+    </tbody></table></div>
+  <p class="note">{% w "Orange: 25-40% of futures under the cushion. Red: 40% or more, or expected under the cushion." %}</p>
+</details>
+
+<details class="card">
+  <summary>{% w "How the model works" %}</summary>
+  <div class="how">
+  <p><b>1.</b> {% w "Normal day = average sales of the last 28 days, per weekday:" %}</p>
+  <div class="bars">{% for x in normal %}<div><span>{{ x.name }}</span><i class="{% if x.v < 0 %}neg{% endif %}" style="width:{% widthpct x.v normal %}%"></i><span class="money">{% da x.v %}</span></div>{% endfor %}</div>
+  <p><b>2.</b> {% w "Payday days (26th to 3rd) get their own extra:" %} <b class="money">{% da fc.payday_extra %}</b></p>
+  <p><b>3.</b> {% w "Each bill is placed on its due date + its usual delay." %}</p>
+  <p><b>4.</b> {% w "1,000 possible futures. Middle = expected, 1 in 10 lower = bad case." %}</p>
+  <p class="note">{% w "Tested on 30 new shops: 91% of danger days caught." %} <a href="{% url 'results' %}">{% w "Model results" %} →</a></p>
+  </div>
+</details>
+{% endblock %}

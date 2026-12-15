@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+{% include "parts/title.html" with title="Check before saving" help="page_import" %}
+<div class="grid g4">
+<div class="kpi"><small>{% w "Lines read" %}</small><b>{{ report.read }}</b></div>
+<div class="kpi"><small>{% w "Lines kept" %}</small><b class="in">{{ report.kept }}</b></div>
+<div class="kpi"><small>{% w "Lines refused" %}</small><b class="{% if report.refused %}out{% endif %}">{{ report.refused }}</b></div>
+<div class="kpi"><small>{% w "Cash today" %}</small><b class="money">{% da report.cash %}</b><small>{{ report.first }} → {{ report.last }}</small></div>
+</div>
+{% if refused %}<div class="card" style="border-inline-start:5px solid var(--danger);margin-top:16px"><h3>{% w "Lines refused (they will not be saved)" %}</h3>
+<table><thead><tr><th>{% w "Line" %}</th><th>{% w "What is wrong" %}</th></tr></thead><tbody>{% for r in refused %}<tr><td>{{ r.line }}</td><td>{{ r.reason }}</td></tr>{% endfor %}</tbody></table>
+{% if n_refused > 60 %}<p class="note">… {{ n_refused }}</p>{% endif %}</div>{% endif %}
+{% if report.duplicates %}<p class="act">{% w "Possible duplicates (same day, name and amount):" %} {% w "lines" %} {{ report.duplicates|slice:":20"|join:", " }}</p>{% endif %}
+{% if "opening_added" in report %}<p class="note">{% w "A start line was added with the cash at the start you gave:" %} {% da report.opening_added %}</p>{% endif %}
+
+{% if values %}<form method="get" class="card"><h3>{% w "Which of these are bills or customer payments (not daily sales or small spending)?" %}</h3>
+<div class="grid g3">{% for v, n in values %}<label style="font-weight:400"><input type="checkbox" name="pv" value="{{ v }}" {% if v in planned_vals %}checked{% endif %}> {{ v }} <small class="mute">({{ n }})</small></label>{% endfor %}</div>
+<p style="margin-top:12px"><button class="btn light">{% w "Apply" %}</button></p></form>{% endif %}
+
+<div class="card"><h3>{% w "Your data, as the app will read it" %} <small class="mute">({% w "first 15 lines" %})</small></h3><div class="tablewrap"><table class="preview"><thead><tr><th>#</th><th>date</th><th>what</th><th class="r">money_in</th><th class="r">money_out</th><th>type</th><th>due_date</th><th>status</th></tr></thead><tbody>
+{% for r in show %}<tr><td>{{ r.line }}</td><td>{{ r.date }}</td><td>{{ r.what }}</td><td class="r">{{ r.money_in|floatformat:0 }}</td><td class="r">{{ r.money_out|floatformat:0 }}</td><td>{{ r.type }}</td><td>{{ r.due_date|default_if_none:"" }}</td><td>{{ r.status }}</td></tr>{% endfor %}</tbody></table></div>
+<p class="note">{% for k, v in report.types.items %}{{ k }}: {{ v }} · {% endfor %}{% w "planned" %}: {{ report.planned }}</p></div>
+
+<form method="post" class="card">{% csrf_token %}{% for v in planned_vals %}<input type="hidden" name="pv" value="{{ v }}">{% endfor %}
+<p><label style="display:inline;font-weight:400"><input type="radio" name="mode" value="replace" checked> {% w "Replace the data of this shop" %}</label> &nbsp; <label style="display:inline;font-weight:400"><input type="radio" name="mode" value="add"> {% w "Add to the data already there" %}</label></p>
+<p><label style="display:inline;font-weight:400"><input type="checkbox" name="drop_dup" value="1" checked> {% w "Remove duplicates" %}</label></p>
+<button class="btn big" name="save" value="1">✓ {% w "Save and show my forecast" %}</button> {% if not native %}<a class="btn light" href="{% url 'import_map' shop.id %}">← {% w "Change the columns" %}</a>{% endif %}
+</form>
+{% endblock %}

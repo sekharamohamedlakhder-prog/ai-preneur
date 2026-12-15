@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load ui %}
+{% block single %}
+<div style="max-width:560px;margin:10px auto">
+<h1>{% w "New shop" %}{% help "page_start" %}</h1>
+<form method="post" class="card">{% csrf_token %}
+<label>{% w "Shop name" %}</label><input type="text" name="name" required autofocus><br><br>
+<label>{% w "Cash you have now (drawer + bank)" %}{% help "balance" %} (DA)</label><input type="number" name="balance" step="any" required inputmode="decimal"><br><br>
+<label>{% w "Cushion: the minimum you want to keep" %}{% help "cushion" %} (DA)</label><input type="number" name="cushion" value="50000" min="0" step="any"><br><br>
+<label>{% w "Language" %}</label><select name="language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en" {% if lang == 'en' %}selected{% endif %}>English</option></select>
+<p style="margin-top:18px"><button class="btn big" style="width:100%">{% w "Create" %} →</button></p>
+<p class="note">{% w "Next: add your bills (rent, suppliers). You can also import a file instead." %}</p>
+</form></div>
+{% endblock %}

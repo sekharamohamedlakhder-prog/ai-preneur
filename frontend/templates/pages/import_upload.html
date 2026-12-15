@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+{% include "parts/title.html" with title="Import a file" help="page_import" sub="CSV or Excel, any column names. The file stays on this computer." %}
+<div class="card"><h3>1. {% w "Choose your file (CSV or Excel)" %}</h3>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+<div class="row"><div style="flex:3"><input type="file" name="file" accept=".csv,.txt,.xlsx,.xls,.xlsm" required></div><div style="flex:0"><button class="btn">{% w "Read the file" %}</button></div></div></form>
+<details><summary>{% w "The simple format (7 columns)" %}</summary><div class="how"><p><code>date,what,money_in,money_out,type,due_date,status</code></p>
+<p>{% w "type: start = first balance, daily = sales of the day, bill = to pay, customer = money expected. status: done or planned. A paid bill: date = day paid, due_date = day it was due." %}</p></div></details>
+</div>
+{% if batches %}<div class="card"><h3>{% w "Files already imported" %}</h3><table><thead><tr><th>{% w "File" %}</th><th class="r">{% w "Lines" %}</th><th class="r">{% w "Refused" %}</th><th>{% w "When" %}</th><th></th></tr></thead><tbody>
+{% for b in batches %}<tr><td>{{ b.file_name }}</td><td class="r">{{ b.rows_read }}</td><td class="r">{{ b.rows_refused }}</td><td>{{ b.created|date:"Y-m-d H:i" }}</td><td><form method="post" action="{% url 'import_undo' shop.id b.id %}" onsubmit="return confirm('{% w 'Remove all lines of this import?' %}')">{% csrf_token %}<button class="btn small light">{% w "Remove this import" %}</button></form></td></tr>{% endfor %}
+</tbody></table></div>{% endif %}
+{% endblock %}

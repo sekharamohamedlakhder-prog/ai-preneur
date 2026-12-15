@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+{% include "parts/title.html" with title="Safe to spend" help="page_spend" sub="How much you can invest without going under your cushion." %}
+<div class="status {% if out.safe_to_spend > 0 %}safe{% else %}careful{% endif %}" style="padding:24px 28px">
+  <h2 style="font-size:40px" class="money">{% da out.safe_to_spend %}</h2><p class="big">{{ out.text }}</p>
+</div>
+<div class="card" style="margin-top:18px"><h3>{% w "Test a purchase" %}</h3>
+<form method="get" class="row">
+  <div><label>{% w "Amount" %} ({{ shop.currency }})</label><input type="number" name="amount" min="1" step="any" value="{% if t %}{{ t.amount|floatformat:0 }}{% endif %}" required></div>
+  <div><label>{% w "Day" %}</label><input type="date" name="when" value="{% if t %}{{ t.date }}{% else %}{{ out.first_day }}{% endif %}" min="{{ out.first_day }}" max="{{ out.last_day }}" required></div>
+  <div style="flex:0"><button class="btn">{% w "Test" %}</button></div>
+</form>
+{% if t %}
+  <p class="act">{{ t.text }}</p>
+  <form method="post">{% csrf_token %}<input type="hidden" name="amount" value="{{ t.amount }}"><input type="hidden" name="when" value="{{ t.date }}">
+  <div class="row"><div><label>{% w "Name" %}</label><input type="text" name="what" value="{% w 'Big purchase' %}"></div><div style="flex:0"><button class="btn ghost">{% w "Add as a bill" %}</button></div></div></form>
+{% endif %}
+<p class="note">{% w "Nothing is saved unless you press Add as a bill." %}</p>
+</div>
+<div class="card">{{ chart|json_script:"chartdata" }}<div class="chart" data-chart data-src="chartdata"></div>{% include "parts/legend.html" with alt=t dots=1 %}</div>
+{% endblock %}

@@ -18,7 +18,7 @@ if exist wheels (
   %VPY% -m pip install -q -r requirements.txt || (pause & exit /b 1)
 )
 
-echo [3/4] Preparing the database and the made-up demo shops...
+echo [3/4] Preparing the database and the made-up demo shop...
 %VPY% manage.py migrate -v 0 || (pause & exit /b 1)
 %VPY% manage.py load_demo || (pause & exit /b 1)
 

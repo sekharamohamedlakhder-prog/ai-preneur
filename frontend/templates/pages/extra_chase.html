@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+{% include "parts/title.html" with title="Who to chase" help="page_chase" sub="Same money, earlier or later: which change helps most." %}
+<div class="grid g2">
+<div class="card"><h3 class="in">↓ {% w "Customers to chase" %}</h3>
+  {% for c in chase %}<div class="line col"><p><b>{{ forloop.counter }}.</b> {{ c.text }}</p><small>{{ c.late }} {% w "Gain:" %} <b class="money">{% da c.gain True %}</b></small></div>
+  {% empty %}<p class="mute">{% w "No customer payment would raise your lowest cash." %}</p>{% endfor %}
+</div>
+<div class="card"><h3 class="out">↑ {% w "Suppliers to ask for a delay" %}</h3>
+  {% for a in ask %}<div class="line col"><p><b>{{ forloop.counter }}.</b> {{ a.text }}</p><small>{% w "Gain:" %} <b class="money">{% da a.gain True %}</b> · {% w "only if the supplier agrees" %}</small></div>
+  {% empty %}<p class="mute">{% w "No bill worth moving. Rent, salaries and taxes are never suggested." %}</p>{% endfor %}
+</div>
+</div>
+<p class="note">{% w "Each customer payment is moved to its due date, each bill 7 days later, in the same 1,000 futures." %}</p>
+{% endblock %}

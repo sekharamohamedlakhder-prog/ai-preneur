@@ -1,0 +1,29 @@
+{% load static ui %}<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ dir }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% w "Cash Assistant" %}</title><link rel="stylesheet" href="{% static 'css/app.css' %}?v=4"></head>
+<body><div class="auth">
+<section class="hero">
+  <h1>{% w "Cash Assistant" %}</h1>
+  <p>{% w "Will your cash stay above your cushion in the next 30 days? If not: when, why, and what to do." %}</p>
+  <ul>
+    <li>● {% w "One answer: Safe, Careful or Danger" %}</li>
+    <li>● {% w "The day, the amount and the cause" %}</li>
+    <li>● {% w "91% of danger days caught in the final exam" %}</li>
+    <li>● {% w "Runs on this computer. No AI writes the numbers." %}</li>
+  </ul>
+</section>
+<section class="box"><div class="card">
+  <nav class="seg" style="margin-bottom:16px"><a href="?lang=ar" class="{% if lang == 'ar' %}on{% endif %}">العربية</a><a href="?lang=fr" class="{% if lang == 'fr' %}on{% endif %}">Français</a><a href="?lang=en" class="{% if lang == 'en' %}on{% endif %}">English</a></nav>
+  <h2>{% w "Log in" %}</h2>
+  {% if form.errors %}<ul class="msgs"><li class="error">{% w "Wrong username or password." %}</li></ul>{% endif %}
+  <form method="post">{% csrf_token %}
+    <label for="u">{% w "Username" %}</label><input id="u" type="text" name="username" autocomplete="username" required autofocus><br><br>
+    <label for="p">{% w "Password" %}</label><input id="p" type="password" name="password" autocomplete="current-password" required><br><br>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn" style="width:100%">{% w "Log in" %}</button>
+  </form>
+  <div class="demo-acc">{% w "Demo account (made-up data):" %} <button type="button" data-u="demo">demo</button> · {% w "password" %} <code>demo1234</code></div>
+  <p style="margin-top:14px;font-size:14px"><a href="{% url 'signup' %}">{% w "Create an account" %}</a> · <a href="{% url 'results' %}">{% w "Model results" %}</a></p>
+</div></section></div>
+<script>document.querySelectorAll("[data-u]").forEach(function(b){b.addEventListener("click",function(){document.getElementById("u").value=b.dataset.u;document.getElementById("p").value="demo1234";});});</script>
+</body></html>

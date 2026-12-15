@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+{% include "parts/title.html" with title="Bills & income" help="page_bills" sub="Rent, suppliers, salaries to pay. Money customers owe you." %}
+
+<div class="card">
+  <h3>{% w "Add" %}</h3>
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="add">
+  <div class="kind">
+    <label><input type="radio" name="kind" value="bill" checked><span>↑ {% w "Bill to pay" %}</span></label>
+    <label><input type="radio" name="kind" value="income"><span>↓ {% w "Money expected" %}</span></label>
+  </div>
+  <div class="row">
+    <div style="flex:2"><label>{% w "Name" %}</label><input type="text" name="what" required placeholder="{% w 'Shop rent' %}"></div>
+    <div><label>{% w "Amount" %} ({{ shop.currency }})</label><input type="number" name="amount" min="1" step="any" required inputmode="decimal"></div>
+    <div><label>{% w "Due date" %}</label><input type="date" name="due" required value="{{ today|date:'Y-m-d' }}"></div>
+    <div style="flex:0"><button class="btn">{% w "Add" %}</button></div>
+  </div></form>
+</div>
+
+<div class="card">
+<h3>{% w "Coming up" %}</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>{% w "Name" %}</th><th class="r">{% w "Amount" %}</th><th>{% w "Due" %}</th><th>{% w "Usually" %}{% help "delay" %}</th><th>{% w "Expected" %}</th><th></th></tr></thead>
+<tbody>
+{% for p in planned %}
+<tr>
+  <td><b>{{ p.what }}</b>{% if p.late_now %} <span class="pill careful">{% w "late" %}</span>{% endif %}</td>
+  <td class="r money {% if p.amount < 0 %}out{% else %}in{% endif %}">{% da p.amount True %}</td>
+  <td>{% day p.due %}</td>
+  <td>{% usual p %}</td>
+  <td>{% if p.expected_date %}<b>{% day p.expected_date %}</b>{% else %}<span class="pill danger">{% w "may never pay" %}</span>{% endif %}{% if not p.in_forecast and not p.lost %} <small>({% w "after 30 days" %})</small>{% endif %}</td>
+  <td style="white-space:nowrap">
+    <form method="post" class="inline">{% csrf_token %}<input type="hidden" name="action" value="paid"><input type="hidden" name="id" value="{{ p.id }}"><button class="btn small" title="{% w 'Mark as paid today' %}">✓ {% w "Paid" %}</button></form>
+    <form method="post" class="inline" onsubmit="return confirm('{% w 'Delete this line?' %}')">{% csrf_token %}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ p.id }}"><button class="btn small light" title="{% w 'Delete' %}">✕</button></form>
+  </td>
+</tr>
+{% empty %}<tr><td colspan="6" class="mute">{% w "Nothing yet. Add your rent first." %}</td></tr>{% endfor %}
+</tbody></table></div>
+</div>
+
+<details class="card">
+  <summary>{% w "Past payments" %}{% help "past" %}</summary>
+  <div class="tablewrap"><table><thead><tr><th>{% w "Name" %}</th><th class="r">{% w "Amount" %}</th><th>{% w "Due" %}</th><th>{% w "Paid on" %}</th><th class="r">{% w "Days late" %}</th></tr></thead><tbody>
+  {% for x in past %}<tr><td>{{ x.what }}</td><td class="r money {% if x.amount < 0 %}out{% else %}in{% endif %}">{% da x.amount True %}</td><td>{% day x.due %}</td><td>{% day x.paid_on %}</td><td class="r">{{ x.days_late|default_if_none:"-" }}</td></tr>
+  {% empty %}<tr><td colspan="5" class="mute">-</td></tr>{% endfor %}
+  </tbody></table></div>
+</details>
+{% endblock %}

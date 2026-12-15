@@ -1,0 +1,8 @@
+{% load ui %}<div class="legend">
+<span><i style="background:#0f5d4a"></i>{% w "Expected cash" %}</span>
+<span><i style="background:rgba(15,93,74,.25);height:10px"></i>{% w "Likely range" %}{% help "range" %}</span>
+<span><i style="background:repeating-linear-gradient(90deg,#b3361f 0 7px,transparent 7px 11px)"></i>{% w "Cushion" %} ({% da shop.cushion %})</span>
+{% if alt %}<span><i style="background:repeating-linear-gradient(90deg,#c27a0e 0 3px,transparent 3px 7px)"></i>{% w "What if" %}</span>{% endif %}
+{% if real %}<span><i style="background:#2563eb"></i>{% w "Really happened" %}</span><span><i style="background:repeating-linear-gradient(90deg,#8a8f8c 0 3px,transparent 3px 7px)"></i>{% w "Simple guess" %}</span>{% endif %}
+{% if dots %}<span><b style="color:#b3361f">●</b> {% w "bill" %} &nbsp;<b style="color:#1f7a45">●</b> {% w "money in" %}</span>{% endif %}
+</div>
