@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<h1 style="font-size:clamp(30px,5vw,44px)">{% w "Today and this week" %}</h1>
+<p style="font-size:18px" class="mute">{% w "What to pay and what to collect, from" %} {% day first|date:'Y-m-d' %} {% w "to" %} {% day last|date:'Y-m-d' %}.</p>
+<p class="bigcash">{% w "Cash tonight" %}: <b class="money">{% da fc.cash_tonight %}</b> · <span class="pill {{ fc.status }}">{% if fc.status == 'danger' %}{% w "Danger" %}{% elif fc.status == 'careful' %}{% w "Be careful" %}{% else %}{% w "Safe" %}{% endif %}</span></p>
+{% for p in week %}
+  <div class="task {% if p.amount < 0 %}pay{% else %}collect{% endif %}"><span><b>{% day p.expected_date %}</b> · {% if p.amount < 0 %}{% w "Pay" %}{% else %}{% w "Collect from" %}{% endif %} {{ p.what }}</span><b class="amount money {% if p.amount < 0 %}out{% else %}in{% endif %}">{% da p.amount|absval %}</b></div>
+{% empty %}<p class="task">{% w "Nothing planned this week." %}</p>{% endfor %}
+{% if late_now %}<h3 style="margin-top:24px">{% w "Already late: ask them to pay" %}</h3>
+{% for p in late_now %}<div class="task collect"><span>{{ p.what }} · {% w "due" %} {% day p.due %}</span><b class="amount money in">{% da p.amount %}</b></div>{% endfor %}{% endif %}
+{% if later %}<h3 style="margin-top:24px">{% w "Then" %}</h3>
+<div class="card flat"><table><tbody>{% for p in later %}<tr><td>{% day p.expected_date %}</td><td>{% if p.amount < 0 %}{% w "Pay" %}{% else %}{% w "Collect from" %}{% endif %} {{ p.what }}</td><td class="r money {% if p.amount < 0 %}out{% else %}in{% endif %}">{% da p.amount|absval %}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% if 'enter' in allowed %}<p style="margin-top:24px"><a class="btn big" href="{% url 'enter' shop.id %}">✎ {% w "Enter today's sales and spending" %}</a></p>{% endif %}
+{% endblock %}

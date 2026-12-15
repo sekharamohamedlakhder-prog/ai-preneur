@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<div class="pagehead"><div><h1>{% w "Late payment test" %}</h1><p>{% w "What if a customer pays late, or never? Move one payment and see your cash change." %}</p></div>{% include "shops/_example.html" %}</div>
+<div class="card">
+<form id="lateform" method="get" action="{% url 'late' shop.id %}">
+  <div class="row">
+    <div style="flex:2"><label>{% w "Choose a payment" %}</label>
+      <select name="row"><option value="">{% w "Choose a payment" %}</option>
+      {% for p in choices %}<option value="{{ p.id }}" {% if row == p.id|stringformat:'s' %}selected{% endif %}>{{ p.what }} · {% da p.amount True %} · {% w "due" %} {% day p.due %}</option>{% endfor %}
+      </select></div>
+    <div style="flex:2"><label>{% w "Days late after the due date" %}: <b id="dayslab">{{ days }}</b></label><input type="range" name="days" min="0" max="45" value="{{ days }}"></div>
+    <div><label><input type="checkbox" name="never" value="1" {% if never %}checked{% endif %}> {% w "Never paid" %}</label></div>
+    <noscript><div><button class="btn">{% w "Test" %}</button></div></noscript>
+  </div>
+</form>
+<div id="lateout" style="{% if not res %}display:none;{% endif %}margin-top:14px">
+  <p class="act" data-s>{{ res.sentence }}</p>
+  <div class="grid g4">
+    <div class="kpi"><small>{% w "Lowest cash, normal outlook" %}</small><b class="money" data-before>{% if res %}{% da res.compare.lowest_before %}{% endif %}</b></div>
+    <div class="kpi"><small>{% w "Lowest cash, with this test" %}</small><b class="money" data-after>{% if res %}{% da res.compare.lowest_after %}{% endif %}</b></div>
+    <div class="kpi"><small>{% w "Days below the cushion" %}</small><b><span data-du-before>{{ res.compare.days_under_before }}</span> → <span data-du-after>{{ res.compare.days_under_after }}</span></b></div>
+    <div class="kpi"><small>{% w "Status with this test" %}</small><b><span class="pill {{ res.after.status }}" data-status>{{ res.status_after }}</span></b></div>
+  </div>
+  <p class="note" data-p>{{ res.past }}</p>
+</div>
+</div>
+<div class="card">
+  {{ chart|json_script:"chartdata" }}
+  <div class="chart" data-chart data-src="chartdata"></div>
+  {% include "shops/_legend.html" with alt=1 dots=1 %}
+  <p class="note">{% w "The same 1,000 possible futures are used before and after: only this one payment moves. cushion used:" %} {% da shop.cushion %}</p>
+</div>
+{% endblock %}

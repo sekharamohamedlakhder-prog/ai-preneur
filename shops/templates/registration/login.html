@@ -1,0 +1,34 @@
+{% load static ui %}<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ dir }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% w "Cash Assistant" %}</title><link rel="stylesheet" href="{% static 'css/app.css' %}?v=3"></head>
+<body><div class="auth">
+<section class="hero">
+  <h1>{% w "Cash Assistant" %}</h1>
+  <p>{% w "Will your cash stay above the minimum you want to keep? Day by day, for the next 30 days, and what to do if not." %}</p>
+  <ul>
+    <li>● {% w "One clear answer: Safe, Be careful or Danger" %}</li>
+    <li>● {% w "1,000 possible futures, likely range, late-payment test" %}</li>
+    <li>● {% w "Tested on 30 new shops: 91% of danger days caught" %}</li>
+    <li>● {% w "Runs on this computer: no internet, no AI writes the numbers" %}</li>
+  </ul>
+</section>
+<section class="box"><div class="card">
+  <nav class="seg" style="margin-bottom:16px"><a href="?lang=ar" class="{% if lang == 'ar' %}on{% endif %}">العربية</a><a href="?lang=fr" class="{% if lang == 'fr' %}on{% endif %}">Français</a><a href="?lang=en" class="{% if lang == 'en' %}on{% endif %}">English</a></nav>
+  <h2>{% w "Log in" %}</h2>
+  {% if form.errors %}<ul class="msgs"><li class="error">{% w "Wrong username or password." %}</li></ul>{% endif %}
+  <form method="post">{% csrf_token %}
+    <label for="u">{% w "Username" %}</label><input id="u" type="text" name="username" autocomplete="username" required autofocus><br><br>
+    <label for="p">{% w "Password" %}</label><input id="p" type="password" name="password" autocomplete="current-password" required><br><br>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn" style="width:100%">{% w "Log in" %}</button>
+  </form>
+  <div class="demo-acc">{% w "Demo accounts (made-up data):" %}<br>
+    <button type="button" data-u="demo">demo</button> ({% w "owner" %}) ·
+    <button type="button" data-u="anis">anis</button> ({% w "manager" %}) ·
+    <button type="button" data-u="helper">helper</button> ({% w "helper" %}) ·
+    <button type="button" data-u="bank">bank</button> ({% w "bank adviser" %})<br>
+    <small>{% w "Password for all:" %} <code>demo1234</code></small></div>
+  <p style="margin-top:14px;font-size:14px"><a href="{% url 'signup' %}">{% w "Create an account" %}</a> · <a href="{% url 'reliable_global' %}">{% w "How reliable is it?" %}</a></p>
+</div></section></div>
+<script>document.querySelectorAll("[data-u]").forEach(function(b){b.addEventListener("click",function(){document.getElementById("u").value=b.dataset.u;document.getElementById("p").value="demo1234";});});</script>
+</body></html>

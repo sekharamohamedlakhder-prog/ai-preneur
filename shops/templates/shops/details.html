@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<div class="pagehead">
+  <div><h1>{% w "Details" %}</h1><p>{% day fc.dates.0 %} → {% day fc.dates|last %} · {% include "shops/_example.html" %}</p></div>
+  {% include "shops/_horizon.html" %}
+</div>
+<div class="grid g4">
+  <div class="kpi"><small>{% w "Cash tonight" %}{% help "cash" %}</small><b class="money">{% da fc.cash_tonight %}</b><small>{% day fc.today %}</small></div>
+  <div class="kpi"><small>{% w "Lowest expected cash" %}{% help "expected" %}</small><b class="money">{% da fc.lowest.expected %}</b><small>{% day fc.lowest.date %}</small></div>
+  <div class="kpi"><small>{% w "Missing to stay above your cushion" %}{% help "missing" %}</small><b class="money">{% da fc.missing.likely %}</b><small>{% w "up to" %} {% da fc.missing.bad %} {% w "in a bad case" %}</small></div>
+  <div class="kpi"><small>{% w "Days at risk" %}{% help "risk" %}</small><b>{{ fc.days_at_risk }} / {{ fc.horizon }}</b><small>{% w "cushion used:" %} {% da fc.cushion %}</small></div>
+</div>
+<div class="card" style="margin-top:16px">
+  <h3>{% w "Cash, day by day" %}{% help "range" %}</h3>
+  {{ chart|json_script:"chartdata" }}
+  <div class="chart" data-chart data-src="chartdata"></div>
+  {% include "shops/_legend.html" with dots=1 %}
+</div>
+<div class="card">
+  <h3>{% w "Day by day" %}</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>{% w "Day" %}</th><th class="r">{% w "Expected cash" %}</th><th class="r">{% w "Bad case" %}{% help "bad" %}</th><th class="r">{% w "Good case" %}</th><th class="r">{% w "Chance below cushion" %}{% help "chance" %}</th><th>{% w "Bills and money expected" %}</th></tr></thead>
+    <tbody>
+    {% for d in days %}
+      <tr class="{% if d.level == 'danger' %}danger{% elif d.level == 'watch' %}watch{% endif %}">
+        <td>{% day d.date %} {% if d.level == 'danger' %}<span class="pill danger">{% w "Danger" %}</span>{% elif d.level == 'watch' %}<span class="pill watch">{% w "Watch" %}</span>{% endif %}</td>
+        <td class="r money"><b>{% da d.expected %}</b></td><td class="r money">{% da d.bad %}</td><td class="r money">{% da d.good %}</td>
+        <td class="r">{{ d.chance|pct }}</td>
+        <td>{% for p in d.items %}<span class="{% if p.amount < 0 %}out{% else %}in{% endif %}">{{ p.what }} {% da p.amount True %}</span>{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+      </tr>
+    {% endfor %}
+    </tbody></table></div>
+  <p class="note">{% w "Orange = Watch: 25% to 40% of the 1,000 possible futures are under the cushion. Red = Danger: 40% or more, or the expected cash is under the cushion." %}</p>
+</div>
+<div class="card">
+  <h3>{% w "Assumptions" %}</h3>
+  <p><b>1.</b> {% w "A normal day (sales minus small spending), average of the last 28 days for each day of the week:" %}</p>
+  <div class="bars">{% for x in wd %}<div><span>{{ x.name }}</span><i class="{% if x.v < 0 %}neg{% endif %}" style="width:{{ x.w }}%"></i><span class="money">{% da x.v %}</span></div>{% endfor %}</div>
+  <p><b>2.</b> {% w "Days around payday (26th to 3rd) get their own extra, measured on the last 56 days:" %} <b class="money">{% da fc.payday_extra %}</b> {% w "per day" %}.</p>
+  <p><b>3.</b> {% w "Each bill and customer payment is placed on its due date plus its usual delay (see Bills and payments). A name with fewer than 3 past payments also uses the delays of the same type." %}</p>
+  <p><b>4.</b> {% w "1,000 possible futures: payments a bit earlier or later (as before), normal days a bit better or worse (as before, 7 days in a row). Width x2.0 for days 1-14, x3.5 for days 15-30." %}</p>
+  <p class="note">{% w "Method tested on 30 new made-up shops: 91% of danger days caught, Danger right 85% of the time." %} <a href="{% url 'reliable_global' %}">{% w "How reliable" %} →</a></p>
+</div>
+{% endblock %}

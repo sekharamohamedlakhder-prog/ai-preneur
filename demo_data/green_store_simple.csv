@@ -1,0 +1,184 @@
+date,what,money_in,money_out,type,due_date,status
+2026-09-27,Cash at the start (drawer + bank),105000,0,start,,done
+2026-09-28,Sales of the day,12000,0,daily,,done
+2026-09-28,Small daily spending,0,7000,daily,,done
+2026-09-29,Sales of the day,12000,0,daily,,done
+2026-09-29,Small daily spending,0,7000,daily,,done
+2026-09-30,Helper salary,0,15000,bill,2026-09-30,done
+2026-09-30,Sales of the day,12000,0,daily,,done
+2026-09-30,Small daily spending,0,7000,daily,,done
+2026-10-01,Sales of the day,12000,0,daily,,done
+2026-10-01,Shop rent,0,60000,bill,2026-10-01,done
+2026-10-01,Small daily spending,0,7000,daily,,done
+2026-10-02,Sales of the day,6000,0,daily,,done
+2026-10-02,Small daily spending,0,3000,daily,,done
+2026-10-03,Sales of the day,12000,0,daily,,done
+2026-10-03,Small daily spending,0,7000,daily,,done
+2026-10-04,Sales of the day,12000,0,daily,,done
+2026-10-04,Small daily spending,0,7000,daily,,done
+2026-10-05,Sales of the day,12000,0,daily,,done
+2026-10-05,Small daily spending,0,7000,daily,,done
+2026-10-06,Sales of the day,12000,0,daily,,done
+2026-10-06,School canteen order,30000,0,customer,2026-10-01,done
+2026-10-06,Small daily spending,0,7000,daily,,done
+2026-10-06,Wholesaler Ahmed,0,25000,bill,2026-10-04,done
+2026-10-07,Sales of the day,12000,0,daily,,done
+2026-10-07,Small daily spending,0,7000,daily,,done
+2026-10-08,Sales of the day,12000,0,daily,,done
+2026-10-08,Small daily spending,0,7000,daily,,done
+2026-10-09,Sales of the day,6000,0,daily,,done
+2026-10-09,Small daily spending,0,3000,daily,,done
+2026-10-10,Sales of the day,12000,0,daily,,done
+2026-10-10,Small daily spending,0,7000,daily,,done
+2026-10-11,Sales of the day,12000,0,daily,,done
+2026-10-11,Small daily spending,0,7000,daily,,done
+2026-10-12,Sales of the day,12000,0,daily,,done
+2026-10-12,Small daily spending,0,7000,daily,,done
+2026-10-13,Sales of the day,12000,0,daily,,done
+2026-10-13,Small daily spending,0,7000,daily,,done
+2026-10-13,Wholesaler Ahmed,0,25000,bill,2026-10-11,done
+2026-10-14,Sales of the day,12000,0,daily,,done
+2026-10-14,Small daily spending,0,7000,daily,,done
+2026-10-15,Sales of the day,12000,0,daily,,done
+2026-10-15,Small daily spending,0,7000,daily,,done
+2026-10-16,Sales of the day,6000,0,daily,,done
+2026-10-16,Small daily spending,0,3000,daily,,done
+2026-10-17,Sales of the day,12000,0,daily,,done
+2026-10-17,Small daily spending,0,7000,daily,,done
+2026-10-18,Sales of the day,12000,0,daily,,done
+2026-10-18,Small daily spending,0,7000,daily,,done
+2026-10-19,Sales of the day,12000,0,daily,,done
+2026-10-19,Small daily spending,0,7000,daily,,done
+2026-10-20,Electricity (Sonelgaz),0,8000,bill,2026-10-20,done
+2026-10-20,Sales of the day,12000,0,daily,,done
+2026-10-20,Small daily spending,0,7000,daily,,done
+2026-10-20,Wholesaler Ahmed,0,25000,bill,2026-10-18,done
+2026-10-21,Sales of the day,12000,0,daily,,done
+2026-10-21,Small daily spending,0,7000,daily,,done
+2026-10-22,Sales of the day,12000,0,daily,,done
+2026-10-22,Small daily spending,0,7000,daily,,done
+2026-10-23,Sales of the day,6000,0,daily,,done
+2026-10-23,Small daily spending,0,3000,daily,,done
+2026-10-24,Sales of the day,12000,0,daily,,done
+2026-10-24,Small daily spending,0,7000,daily,,done
+2026-10-25,Sales of the day,12000,0,daily,,done
+2026-10-25,Small daily spending,0,7000,daily,,done
+2026-10-26,Sales of the day,12000,0,daily,,done
+2026-10-26,Small daily spending,0,7000,daily,,done
+2026-10-27,Sales of the day,12000,0,daily,,done
+2026-10-27,Small daily spending,0,7000,daily,,done
+2026-10-27,Wholesaler Ahmed,0,25000,bill,2026-10-25,done
+2026-10-28,Sales of the day,12000,0,daily,,done
+2026-10-28,Small daily spending,0,7000,daily,,done
+2026-10-29,Sales of the day,12000,0,daily,,done
+2026-10-29,Small daily spending,0,7000,daily,,done
+2026-10-30,Sales of the day,6000,0,daily,,done
+2026-10-30,Small daily spending,0,3000,daily,,done
+2026-10-31,Helper salary,0,15000,bill,2026-10-31,done
+2026-10-31,Sales of the day,12000,0,daily,,done
+2026-10-31,Small daily spending,0,7000,daily,,done
+2026-11-01,Sales of the day,12000,0,daily,,done
+2026-11-01,Shop rent,0,60000,bill,2026-11-01,done
+2026-11-01,Small daily spending,0,7000,daily,,done
+2026-11-02,Sales of the day,12000,0,daily,,done
+2026-11-02,Small daily spending,0,7000,daily,,done
+2026-11-03,Sales of the day,12000,0,daily,,done
+2026-11-03,Small daily spending,0,7000,daily,,done
+2026-11-03,Wholesaler Ahmed,0,25000,bill,2026-11-01,done
+2026-11-04,Sales of the day,12000,0,daily,,done
+2026-11-04,Small daily spending,0,7000,daily,,done
+2026-11-05,Sales of the day,12000,0,daily,,done
+2026-11-05,Small daily spending,0,7000,daily,,done
+2026-11-06,Sales of the day,6000,0,daily,,done
+2026-11-06,Small daily spending,0,3000,daily,,done
+2026-11-07,Sales of the day,12000,0,daily,,done
+2026-11-07,School canteen order,30000,0,customer,2026-11-01,done
+2026-11-07,Small daily spending,0,7000,daily,,done
+2026-11-08,Sales of the day,12000,0,daily,,done
+2026-11-08,Small daily spending,0,7000,daily,,done
+2026-11-09,Sales of the day,12000,0,daily,,done
+2026-11-09,Small daily spending,0,7000,daily,,done
+2026-11-10,Sales of the day,12000,0,daily,,done
+2026-11-10,Small daily spending,0,7000,daily,,done
+2026-11-10,Wholesaler Ahmed,0,25000,bill,2026-11-08,done
+2026-11-11,Sales of the day,12000,0,daily,,done
+2026-11-11,Small daily spending,0,7000,daily,,done
+2026-11-12,Sales of the day,12000,0,daily,,done
+2026-11-12,Small daily spending,0,7000,daily,,done
+2026-11-13,Sales of the day,6000,0,daily,,done
+2026-11-13,Small daily spending,0,3000,daily,,done
+2026-11-14,Sales of the day,12000,0,daily,,done
+2026-11-14,Small daily spending,0,7000,daily,,done
+2026-11-15,Sales of the day,12000,0,daily,,done
+2026-11-15,Small daily spending,0,7000,daily,,done
+2026-11-16,Sales of the day,12000,0,daily,,done
+2026-11-16,Small daily spending,0,7000,daily,,done
+2026-11-17,Sales of the day,12000,0,daily,,done
+2026-11-17,Small daily spending,0,7000,daily,,done
+2026-11-17,Wholesaler Ahmed,0,25000,bill,2026-11-15,done
+2026-11-18,Sales of the day,12000,0,daily,,done
+2026-11-18,Small daily spending,0,7000,daily,,done
+2026-11-19,Sales of the day,12000,0,daily,,done
+2026-11-19,Small daily spending,0,7000,daily,,done
+2026-11-20,Sales of the day,6000,0,daily,,done
+2026-11-20,Small daily spending,0,3000,daily,,done
+2026-11-21,Sales of the day,12000,0,daily,,done
+2026-11-21,Small daily spending,0,7000,daily,,done
+2026-11-22,Sales of the day,12000,0,daily,,done
+2026-11-22,Small daily spending,0,7000,daily,,done
+2026-11-23,Sales of the day,12000,0,daily,,done
+2026-11-23,Small daily spending,0,7000,daily,,done
+2026-11-24,Sales of the day,12000,0,daily,,done
+2026-11-24,Small daily spending,0,7000,daily,,done
+2026-11-24,Wholesaler Ahmed,0,25000,bill,2026-11-22,done
+2026-11-25,Sales of the day,12000,0,daily,,done
+2026-11-25,Small daily spending,0,7000,daily,,done
+2026-11-26,Sales of the day,12000,0,daily,,done
+2026-11-26,Small daily spending,0,7000,daily,,done
+2026-11-27,Sales of the day,6000,0,daily,,done
+2026-11-27,Small daily spending,0,3000,daily,,done
+2026-11-28,Sales of the day,12000,0,daily,,done
+2026-11-28,Small daily spending,0,7000,daily,,done
+2026-11-29,Sales of the day,12000,0,daily,,done
+2026-11-29,Small daily spending,0,7000,daily,,done
+2026-11-30,Helper salary,0,15000,bill,2026-11-30,done
+2026-11-30,Sales of the day,12000,0,daily,,done
+2026-11-30,Small daily spending,0,7000,daily,,done
+2026-12-01,Sales of the day,12000,0,daily,,done
+2026-12-01,Shop rent,0,60000,bill,2026-12-01,done
+2026-12-01,Small daily spending,0,7000,daily,,done
+2026-12-01,Wholesaler Ahmed,0,25000,bill,2026-11-29,done
+2026-12-02,Sales of the day,12000,0,daily,,done
+2026-12-02,Small daily spending,0,7000,daily,,done
+2026-12-03,Sales of the day,12000,0,daily,,done
+2026-12-03,Small daily spending,0,7000,daily,,done
+2026-12-04,Sales of the day,6000,0,daily,,done
+2026-12-04,Small daily spending,0,3000,daily,,done
+2026-12-05,Sales of the day,12000,0,daily,,done
+2026-12-05,Small daily spending,0,7000,daily,,done
+2026-12-06,Sales of the day,12000,0,daily,,done
+2026-12-06,Small daily spending,0,7000,daily,,done
+2026-12-07,Sales of the day,12000,0,daily,,done
+2026-12-07,School canteen order,30000,0,customer,2026-12-01,done
+2026-12-07,Small daily spending,0,7000,daily,,done
+2026-12-08,Sales of the day,12000,0,daily,,done
+2026-12-08,Small daily spending,0,7000,daily,,done
+2026-12-08,Wholesaler Ahmed,0,25000,bill,2026-12-06,done
+2026-12-09,Sales of the day,12000,0,daily,,done
+2026-12-09,Small daily spending,0,7000,daily,,done
+2026-12-10,Sales of the day,12000,0,daily,,done
+2026-12-10,Small daily spending,0,7000,daily,,done
+2026-12-11,Sales of the day,6000,0,daily,,done
+2026-12-11,Small daily spending,0,3000,daily,,done
+2026-12-12,Sales of the day,12000,0,daily,,done
+2026-12-12,Small daily spending,0,7000,daily,,done
+2026-12-13,Sales of the day,12000,0,daily,,done
+2026-12-13,Small daily spending,0,7000,daily,,done
+2026-12-20,Electricity (Sonelgaz),0,8000,bill,2026-12-20,planned
+2026-12-20,Wholesaler Ahmed,0,25000,bill,2026-12-20,planned
+2026-12-27,Wholesaler Ahmed,0,25000,bill,2026-12-27,planned
+2026-12-28,School canteen order,30000,0,customer,2026-12-28,planned
+2026-12-31,Helper salary,0,15000,bill,2026-12-31,planned
+2027-01-01,Shop rent,0,60000,bill,2027-01-01,planned
+2027-01-03,Wholesaler Ahmed,0,25000,bill,2027-01-03,planned
+2027-01-10,Wholesaler Ahmed,0,25000,bill,2027-01-10,planned

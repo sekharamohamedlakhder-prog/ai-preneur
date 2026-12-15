@@ -1,0 +1,6 @@
+{% load ui %}<div class="grid g4">
+<div class="kpi"><small>{% w "Danger days caught (recall)" %}</small><b>{{ s.recall|pct }}</b><small>{{ s.caught }} / {{ s.caught|add:s.missed }}</small></div>
+<div class="kpi"><small>{% w "Warnings that were right (precision)" %}</small><b>{{ s.precision|pct }}</b><small>{{ s.caught }} / {{ s.caught|add:s.false }}</small></div>
+<div class="kpi"><small>F1</small><b>{{ s.f1|pct }}</b><small>{% w "balance of the two" %}</small></div>
+<div class="kpi"><small>{% w "Days right (accuracy)" %}</small><b>{{ s.accuracy|pct }}</b><small>{% w "missed" %} {{ s.missed }} · {% w "false warnings" %} {{ s.false }}</small></div>
+</div>

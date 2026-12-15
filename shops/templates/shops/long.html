@@ -1,0 +1,46 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<div class="pagehead"><div><h1>{% w "Long term" %}</h1><p>{{ rv.history_months }} {% w "full months of history" %}</p></div>{% include "shops/_example.html" %}</div>
+{% if kept_line %}<div class="act" style="font-size:20px">{{ kept_line }}</div>{% endif %}
+{% for g in growth %}<p>• {{ g }}</p>{% endfor %}
+
+<div class="card"><h3>{% w "Monthly review" %}</h3>
+{% for a in advice %}<p style="font-size:16px">• {{ a.text }} <small class="mute">({% w "rule" %} {{ a.rule }})</small></p>
+{% empty %}<p>{% w "Nothing special this month. Your cash plan is on track." %}</p>{% endfor %}
+<details><summary>{% w "How this is calculated" %}</summary><div class="how"><ul>
+<li>R1: {% w "money kept dropped" %} {{ rv.thresholds.R1|floatformat:0 }} {% w "points or more vs the month before" %}</li>
+<li>R2: {% w "supplier payments grew" %} {{ rv.thresholds.R2|floatformat:0 }}% {% w "or more while sales grew less" %}</li>
+<li>R3: {% w "customer payments already past their due date" %}</li>
+<li>R4: {% w "a name with" %} {{ rv.thresholds.R4_n }}+ {% w "past payments, on average" %} {{ rv.thresholds.R4_d }}+ {% w "days late" %}</li>
+<li>R5: {% w "a bill of" %} {{ rv.thresholds.R5|floatformat:0 }}% {% w "or more of a month's money in, in the next 60 days" %}</li>
+<li>R6: {% w "fixed costs are" %} {{ rv.thresholds.R6|floatformat:0 }}% {% w "or more of money in" %}</li>
+</ul><p>{% w "Check: cash at the start + money kept of every month = cash tonight." %} {% da rv.check.opening %} + {% da rv.check.sum_kept %} = <b>{% da rv.check.cash %}</b></p></div></details>
+</div>
+
+<div class="card"><h3>{% w "Month by month: how much you kept" %}{% help "kept" %}</h3>
+<div class="tablewrap"><table><thead><tr><th>{% w "Month" %}</th><th class="r">{% w "Money in" %}</th><th class="r">{% w "Money out" %}</th><th class="r">{% w "Kept" %}</th><th class="r">{% w "Kept %" %}</th><th class="r">{% w "Fixed costs %" %}</th></tr></thead><tbody>
+{% for m in months %}<tr class="{% if m.not_finished or m.partial %}grey{% endif %}"><td>{% monthname m.month %} {% if m.not_finished %}<small>({% w "not finished" %})</small>{% elif m.partial %}<small>({% w "partial" %})</small>{% endif %}</td>
+<td class="r money in">{% da m.money_in %}</td><td class="r money out">{% da m.money_out %}</td><td class="r money"><b>{% da m.kept %}</b></td><td class="r">{{ m.kept_pct|pct100 }}</td><td class="r">{{ m.fixed_pct|pct100 }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% if not rv.last_year %}<p class="note">{% w "Comparison with last year needs 12 months of history." %}</p>
+{% else %}<p class="note">{% w "Same month last year" %} ({% monthname rv.last_year.month %}): {% w "kept" %} {% da rv.last_year.kept %} {% w "out of" %} {% da rv.last_year.money_in %}.</p>{% endif %}
+</div>
+
+{% if cats %}<div class="card"><h3>{% w "Money out by category" %}: {% monthname rv.last_full.month %} {% if rv.prev_full %}<small class="mute">({% w "grey" %} = {% monthname rv.prev_full.month %})</small>{% endif %}</h3>
+<div class="bars pair">{% for c in cats %}<div><span>{% cat c.cat %}</span><span><i style="width:{{ c.w_now }}%"></i><i class="b" style="width:{{ c.w_before }}%"></i></span><span class="money">{% da c.now %}</span></div>{% endfor %}</div></div>{% endif %}
+
+<div class="card"><h3>{% w "Next 12 months" %}</h3>
+<p class="example" style="margin-bottom:12px">{% w "Planning view, month by month. Much less precise than the 30-day forecast. Use it to prepare, not to decide a date." %}</p>
+{{ plan_chart|json_script:"plandata" }}<div class="chart" data-plan data-src="plandata"></div>
+<div class="legend"><span><i style="background:#0f5d4a;height:10px"></i>{% w "Cash at the end of the month" %}</span>{% if plan_chart.alt %}<span><i style="background:#c27a0e;height:10px"></i>{% w "If rent is paid every month" %}</span>{% endif %}<span><i style="background:repeating-linear-gradient(90deg,#b3361f 0 7px,transparent 7px 11px)"></i>{% w "Safety cushion" %}</span></div>
+{% if not rv.plan.range %}<p class="note">{% w "Not enough history for a range." %}</p>{% endif %}
+<details><summary>{% w "Table" %}</summary><div class="tablewrap"><table><thead><tr><th>{% w "Month" %}</th><th class="r">{% w "Everyday money" %}</th><th class="r">{% w "Bills" %}</th><th class="r">{% w "Money expected" %}</th><th class="r">{% w "Cash at the end of the month" %}</th></tr></thead><tbody>
+{% for r in rv.plan.rows %}<tr><td>{% monthname r.month %}{% if r.season %} *{% endif %}</td><td class="r money">{% da r.everyday %}</td><td class="r money out">{% da r.bills %}</td><td class="r money in">{% da r.money_expected %}</td><td class="r money"><b>{% da r.end_cash %}</b></td></tr>{% endfor %}
+</tbody></table></div><p class="note">{% w "Everyday money = average daily money of the last 28 days x days in the month (with 12 months of history: same month last year, adjusted). Bills = planned lines + repeating bills." %}</p></details>
+</div>
+
+{% if rent %}<div class="card" style="border-inline-start:5px solid var(--warn)"><h3>{% w "Rent: every month or every 6 months?" %}</h3><p style="font-size:16px">{{ rent }}</p></div>{% endif %}
+
+{% if rv.repeating %}<div class="card"><h3>{% w "Bills that repeat" %}</h3><table><thead><tr><th>{% w "Name" %}</th><th>{% w "How often" %}</th><th class="r">{% w "Amount" %}</th><th>{% w "Next" %}</th></tr></thead><tbody>
+{% for r in rv.repeating %}<tr><td>{{ r.what }}</td><td>{% every r %}</td><td class="r money">{% da r.amount %}</td><td>{% if r.next %}{% day r.next.0 %}{% else %}-{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% endblock %}

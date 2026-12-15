@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<h1>{% w "Enter today" %}</h1>
+<div class="card"><form method="post">{% csrf_token %}
+<div class="row">
+  <div><label>{% w "Day" %}</label><input type="date" name="day" value="{{ next_day|date:'Y-m-d' }}" required></div>
+  <div><label>{% w "Sales of the day" %} ({{ shop.currency }})</label><input type="number" name="sales" min="0" step="any" required inputmode="decimal" style="font-size:20px"></div>
+  <div><label>{% w "Small spending of the day" %} ({{ shop.currency }})</label><input type="number" name="spending" min="0" step="any" value="0" inputmode="decimal" style="font-size:20px"></div>
+  <div style="flex:0"><button class="btn big">{% w "Save" %}</button></div>
+</div></form>
+<p class="note">{% w "Saved in the database on this computer. The forecast updates at once. Entering the same day again replaces it." %}</p></div>
+<div class="card"><h3>{% w "Last days entered" %}</h3><table><thead><tr><th>{% w "Day" %}</th><th class="r">{% w "Sales" %}</th><th class="r">{% w "Spending" %}</th><th class="r">{% w "Kept" %}</th></tr></thead><tbody>
+{% for r in recent %}<tr><td>{% day r.date|date:'Y-m-d' %}</td><td class="r money in">{% da r.sales %}</td><td class="r money out">{% da r.spending %}</td><td class="r money">{% da r.kept %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

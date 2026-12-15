@@ -1,0 +1,78 @@
+{% load static ui %}<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% w "Cash Assistant" %}{% endblock %}{% if shop %} - {{ shop.name }}{% endif %}</title>
+<link rel="stylesheet" href="{% static 'css/app.css' %}?v=3">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f5d4a'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>C</text></svg>">
+<script>
+window.CA = {label: "{{ shop.currency|default:'DA'|escapejs }}", fmt: "{{ shop.number_format|default:'comma' }}",
+  L: {expected: "{% w 'Expected cash' %}", range: "{% w 'Likely range' %}", alt: "{% w 'What if' %}", real: "{% w 'Really happened' %}", simple: "{% w 'Simple guess' %}"}};
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="{% url 'home' %}"><i>C</i><span>{% w "Cash Assistant" %}</span></a>
+  {% if shop %}<span class="shopname">{{ shop.name }}</span>{% endif %}
+  <span class="grow"></span>
+  <nav class="langs" aria-label="Language">
+    <a href="?lang=ar" class="{% if lang == 'ar' %}on{% endif %}">العربية</a>
+    <a href="?lang=fr" class="{% if lang == 'fr' %}on{% endif %}">FR</a>
+    <a href="?lang=en" class="{% if lang == 'en' %}on{% endif %}">EN</a>
+  </nav>
+  {% if user.is_authenticated %}
+    <span class="user">{{ user.username }}{% if role %} · {% w role %}{% endif %}</span>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">{% w "Log out" %}</button></form>
+  {% endif %}
+</header>
+
+{% if shop and allowed %}
+<div class="wrap">
+  <nav class="side">
+    {% if role != 'helper' %}
+    <h4>{% w "Owner" %}</h4>
+    <a href="{% url 'owner' shop.id %}" class="{% if page == 'owner' %}on{% endif %}"><span class="ic">●</span>{% w "Owner - simple" %}</a>
+    {% endif %}
+    <a href="{% url 'today' shop.id %}" class="{% if page == 'today' %}on{% endif %}"><span class="ic">☀</span>{% w "Today and this week" %}</a>
+    {% if 'details' in allowed %}
+    <h4>{% w "Plan" %}</h4>
+    <a href="{% url 'details' shop.id %}" class="{% if page == 'details' %}on{% endif %}"><span class="ic">📈</span>{% w "Details" %}</a>
+    <a href="{% url 'bills' shop.id %}" class="{% if page == 'bills' %}on{% endif %}"><span class="ic">🧾</span>{% w "Bills and payments" %}</a>
+    <a href="{% url 'late' shop.id %}" class="{% if page == 'late' %}on{% endif %}"><span class="ic">⏱</span>{% w "Late payment test" %}</a>
+    <a href="{% url 'chase' shop.id %}" class="{% if page == 'chase' %}on{% endif %}"><span class="ic">🤝</span>{% w "Who to chase, who to ask" %}</a>
+    <a href="{% url 'spend' shop.id %}" class="{% if page == 'spend' %}on{% endif %}"><span class="ic">🛒</span>{% w "Safe to spend" %}</a>
+    <a href="{% url 'long' shop.id %}" class="{% if page == 'long' %}on{% endif %}"><span class="ic">🗓</span>{% w "Long term" %}</a>
+    {% endif %}
+    <h4>{% w "Data" %}</h4>
+    {% if 'enter' in allowed %}<a href="{% url 'enter' shop.id %}" class="{% if page == 'enter' %}on{% endif %}"><span class="ic">✎</span>{% w "Enter today" %}</a>{% endif %}
+    {% if 'scan' in allowed %}<a href="{% url 'scan' shop.id %}" class="{% if page == 'scan' %}on{% endif %}"><span class="ic">📷</span>{% w "Scan a bill" %}</a>{% endif %}
+    {% if 'import' in allowed %}<a href="{% url 'import' shop.id %}" class="{% if page == 'import' %}on{% endif %}"><span class="ic">⇪</span>{% w "Import a file" %}</a>{% endif %}
+    {% if 'export' in allowed %}<a href="{% url 'export' shop.id %}"><span class="ic">⇩</span>{% w "Download CSV" %}</a>{% endif %}
+    {% if 'lab' in allowed %}
+    <h4>{% w "Proof" %}</h4>
+    <a href="{% url 'lab' shop.id %}" class="{% if page == 'lab' %}on{% endif %}"><span class="ic">🧪</span>{% w "Test lab" %}</a>
+    <a href="{% url 'reliable' shop.id %}" class="{% if page == 'reliable' %}on{% endif %}"><span class="ic">✓</span>{% w "How reliable" %}</a>
+    {% endif %}
+    {% if 'settings' in allowed %}
+    <h4>{% w "Shop" %}</h4>
+    <a href="{% url 'settings' shop.id %}" class="{% if page == 'settings' %}on{% endif %}"><span class="ic">⚙</span>{% w "Settings" %}</a>
+    {% endif %}
+    {% if role != 'helper' %}<a href="{% url 'shops' %}"><span class="ic">⌂</span>{% w "My shops" %}</a>{% endif %}
+  </nav>
+  <main class="main">
+    {% include "shops/_messages.html" %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% else %}
+<main class="single">
+  {% include "shops/_messages.html" %}
+  {% block single %}{% endblock %}
+</main>
+{% endif %}
+<footer class="foot">{% w "Advice only: the app never pays, calls or sends anything. Everything stays on this computer." %}</footer>
+<script src="{% static 'js/app.js' %}?v=3"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

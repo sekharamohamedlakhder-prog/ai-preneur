@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load ui %}
+{% block single %}
+<h1>{% w "Create a shop" %}</h1>
+<form method="post" class="card">{% csrf_token %}
+<div class="grid g2">
+<div><label>{% w "Shop name" %}</label><input type="text" name="name" required></div>
+<div><label>{% w "City" %}</label><input type="text" name="city"></div>
+<div><label>{% w "Safety cushion" %} (DA){% help "cushion" %}</label><input type="number" name="cushion" value="50000" min="0" step="any"></div>
+<div><label>{% w "Language of the shop" %}</label><select name="language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en" selected>English</option></select></div>
+</div><p style="margin-top:14px"><button class="btn">{% w "Create and load a file" %} →</button></p></form>
+{% endblock %}

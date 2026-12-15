@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<div class="pagehead"><div><h1>{% w "Who to chase, who to ask" %}</h1><p>{% w "Same money, different date, different result. The top 3 of each, by days won back." %}</p></div>{% include "shops/_example.html" %}</div>
+<div class="grid g2">
+<div class="card"><h3 class="in">↓ {% w "Customers to chase" %}</h3>
+  {% for c in chase %}<div style="border-bottom:1px solid var(--soft);padding:10px 0"><p style="font-size:16px;margin:0 0 4px"><b>{{ forloop.counter }}.</b> {{ c.text }}</p><small>{{ c.late }} {% w "Gain:" %} <b class="money">{% da c.gain True %}</b></small></div>
+  {% empty %}<p class="mute">{% w "No customer payment would raise your lowest cash." %}</p>{% endfor %}
+</div>
+<div class="card"><h3 class="out">↑ {% w "Suppliers to ask for a delay" %}</h3>
+  {% for a in ask %}<div style="border-bottom:1px solid var(--soft);padding:10px 0"><p style="font-size:16px;margin:0 0 4px"><b>{{ forloop.counter }}.</b> {{ a.text }}</p><small>{% w "Gain:" %} <b class="money">{% da a.gain True %}</b> · {% w "only with the supplier's agreement" %}</small></div>
+  {% empty %}<p class="mute">{% w "No bill is worth moving (rent, salaries and taxes are never suggested)." %}</p>{% endfor %}
+</div>
+</div>
+<p class="act">{% w "This is advice only. The app does not call, pay or send anything. You decide." %} {% w "cushion used:" %} {% da shop.cushion %}</p>
+<details class="card flat"><summary>{% w "How this is calculated" %}</summary><div class="how">
+<p>{% w "For each customer payment still to come, we put it on its due date (or tomorrow if already late) in all 1,000 possible futures, and look at the new lowest expected cash and the days under the cushion. For each bill (never rent, salaries or taxes), we move it 7 days later. Everything else stays exactly the same." %}</p></div></details>
+{% endblock %}

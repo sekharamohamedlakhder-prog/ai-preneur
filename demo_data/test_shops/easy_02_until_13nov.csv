@@ -1,0 +1,388 @@
+date,what,money_in,money_out,type,due_date,status
+2026-05-31,Cash at the start,72000.0,0,start,,done
+2026-06-01,Sales of the day,13400,0,daily,,done
+2026-06-01,Small daily spending,0,8400,daily,,done
+2026-06-02,Sales of the day,12800,0,daily,,done
+2026-06-02,Small daily spending,0,8000,daily,,done
+2026-06-03,Sales of the day,14100,0,daily,,done
+2026-06-03,Small daily spending,0,9000,daily,,done
+2026-06-04,Sales of the day,13500,0,daily,,done
+2026-06-04,Small daily spending,0,8500,daily,,done
+2026-06-05,Sales of the day,6200,0,daily,,done
+2026-06-05,Small daily spending,0,3900,daily,,done
+2026-06-06,Sales of the day,13100,0,daily,,done
+2026-06-06,Small daily spending,0,8000,daily,,done
+2026-06-07,Sales of the day,12700,0,daily,,done
+2026-06-07,Small daily spending,0,7500,daily,,done
+2026-06-08,Sales of the day,12900,0,daily,,done
+2026-06-08,Small daily spending,0,8300,daily,,done
+2026-06-09,Sales of the day,12800,0,daily,,done
+2026-06-09,Small daily spending,0,7700,daily,,done
+2026-06-09,Wholesaler,0,28700,bill,2026-06-07,done
+2026-06-10,Sales of the day,12900,0,daily,,done
+2026-06-10,Small daily spending,0,8100,daily,,done
+2026-06-11,Customer A,31300,0,customer,2026-06-06,done
+2026-06-11,Sales of the day,13100,0,daily,,done
+2026-06-11,Small daily spending,0,8100,daily,,done
+2026-06-12,Sales of the day,6000,0,daily,,done
+2026-06-12,Small daily spending,0,3800,daily,,done
+2026-06-13,Sales of the day,14600,0,daily,,done
+2026-06-13,Small daily spending,0,9300,daily,,done
+2026-06-14,Sales of the day,14000,0,daily,,done
+2026-06-14,Small daily spending,0,8800,daily,,done
+2026-06-15,Sales of the day,11900,0,daily,,done
+2026-06-15,Small daily spending,0,7100,daily,,done
+2026-06-16,Sales of the day,12300,0,daily,,done
+2026-06-16,Small daily spending,0,7700,daily,,done
+2026-06-16,Wholesaler,0,29300,bill,2026-06-14,done
+2026-06-17,Sales of the day,12500,0,daily,,done
+2026-06-17,Small daily spending,0,8000,daily,,done
+2026-06-18,Sales of the day,13200,0,daily,,done
+2026-06-18,Small daily spending,0,8200,daily,,done
+2026-06-19,Sales of the day,6700,0,daily,,done
+2026-06-19,Small daily spending,0,4200,daily,,done
+2026-06-20,Sales of the day,13300,0,daily,,done
+2026-06-20,Small daily spending,0,8700,daily,,done
+2026-06-21,Sales of the day,14000,0,daily,,done
+2026-06-21,Small daily spending,0,9000,daily,,done
+2026-06-22,Sales of the day,12500,0,daily,,done
+2026-06-22,Small daily spending,0,7400,daily,,done
+2026-06-23,Electricity,0,7800,bill,2026-06-20,done
+2026-06-23,Sales of the day,12000,0,daily,,done
+2026-06-23,Small daily spending,0,7200,daily,,done
+2026-06-23,Wholesaler,0,34500,bill,2026-06-21,done
+2026-06-24,Sales of the day,13600,0,daily,,done
+2026-06-24,Small daily spending,0,8600,daily,,done
+2026-06-25,Sales of the day,13900,0,daily,,done
+2026-06-25,Small daily spending,0,9100,daily,,done
+2026-06-26,Sales of the day,6700,0,daily,,done
+2026-06-26,Small daily spending,0,4200,daily,,done
+2026-06-27,Sales of the day,14000,0,daily,,done
+2026-06-27,Small daily spending,0,8600,daily,,done
+2026-06-28,Helper salary,0,15600,bill,2026-06-28,done
+2026-06-28,Sales of the day,12200,0,daily,,done
+2026-06-28,Small daily spending,0,7600,daily,,done
+2026-06-29,Sales of the day,13200,0,daily,,done
+2026-06-29,Small daily spending,0,8100,daily,,done
+2026-06-30,Sales of the day,12500,0,daily,,done
+2026-06-30,Small daily spending,0,7800,daily,,done
+2026-06-30,Wholesaler,0,33600,bill,2026-06-28,done
+2026-07-01,Sales of the day,13800,0,daily,,done
+2026-07-01,Shop rent (3 months),0,91000,bill,2026-07-01,done
+2026-07-01,Small daily spending,0,8600,daily,,done
+2026-07-02,Sales of the day,13200,0,daily,,done
+2026-07-02,Small daily spending,0,8100,daily,,done
+2026-07-03,Sales of the day,6400,0,daily,,done
+2026-07-03,Small daily spending,0,3900,daily,,done
+2026-07-04,Sales of the day,14100,0,daily,,done
+2026-07-04,Small daily spending,0,8600,daily,,done
+2026-07-05,Sales of the day,13300,0,daily,,done
+2026-07-05,Small daily spending,0,8500,daily,,done
+2026-07-06,Sales of the day,12400,0,daily,,done
+2026-07-06,Small daily spending,0,7900,daily,,done
+2026-07-07,Sales of the day,12700,0,daily,,done
+2026-07-07,Small daily spending,0,7800,daily,,done
+2026-07-07,Wholesaler,0,27400,bill,2026-07-05,done
+2026-07-08,Sales of the day,11600,0,daily,,done
+2026-07-08,Small daily spending,0,6700,daily,,done
+2026-07-09,Sales of the day,13500,0,daily,,done
+2026-07-09,Small daily spending,0,8100,daily,,done
+2026-07-10,Customer B,25700,0,customer,2026-07-05,done
+2026-07-10,Sales of the day,6800,0,daily,,done
+2026-07-10,Small daily spending,0,4200,daily,,done
+2026-07-11,Customer A,27300,0,customer,2026-07-06,done
+2026-07-11,Sales of the day,14500,0,daily,,done
+2026-07-11,Small daily spending,0,9300,daily,,done
+2026-07-12,Sales of the day,13000,0,daily,,done
+2026-07-12,Small daily spending,0,7400,daily,,done
+2026-07-13,Sales of the day,11900,0,daily,,done
+2026-07-13,Small daily spending,0,7500,daily,,done
+2026-07-14,Sales of the day,14300,0,daily,,done
+2026-07-14,Small daily spending,0,8800,daily,,done
+2026-07-14,Wholesaler,0,31700,bill,2026-07-12,done
+2026-07-15,Sales of the day,12500,0,daily,,done
+2026-07-15,Small daily spending,0,7500,daily,,done
+2026-07-16,Sales of the day,13400,0,daily,,done
+2026-07-16,Small daily spending,0,7900,daily,,done
+2026-07-17,Sales of the day,6100,0,daily,,done
+2026-07-17,Small daily spending,0,3800,daily,,done
+2026-07-18,Sales of the day,14400,0,daily,,done
+2026-07-18,Small daily spending,0,8800,daily,,done
+2026-07-19,Sales of the day,13700,0,daily,,done
+2026-07-19,Small daily spending,0,8200,daily,,done
+2026-07-20,Sales of the day,12200,0,daily,,done
+2026-07-20,Small daily spending,0,7500,daily,,done
+2026-07-21,Sales of the day,13000,0,daily,,done
+2026-07-21,Small daily spending,0,8000,daily,,done
+2026-07-21,Wholesaler,0,28900,bill,2026-07-19,done
+2026-07-22,Sales of the day,14300,0,daily,,done
+2026-07-22,Small daily spending,0,8700,daily,,done
+2026-07-23,Customer C,25300,0,customer,2026-07-18,done
+2026-07-23,Sales of the day,13400,0,daily,,done
+2026-07-23,Small daily spending,0,8200,daily,,done
+2026-07-24,Sales of the day,6600,0,daily,,done
+2026-07-24,Small daily spending,0,4000,daily,,done
+2026-07-25,Sales of the day,14000,0,daily,,done
+2026-07-25,Small daily spending,0,9000,daily,,done
+2026-07-26,Sales of the day,12800,0,daily,,done
+2026-07-26,Small daily spending,0,8300,daily,,done
+2026-07-27,Sales of the day,12500,0,daily,,done
+2026-07-27,Small daily spending,0,7600,daily,,done
+2026-07-28,Helper salary,0,15600,bill,2026-07-28,done
+2026-07-28,Sales of the day,13700,0,daily,,done
+2026-07-28,Small daily spending,0,7900,daily,,done
+2026-07-28,Wholesaler,0,29200,bill,2026-07-26,done
+2026-07-29,Sales of the day,11900,0,daily,,done
+2026-07-29,Small daily spending,0,7400,daily,,done
+2026-07-30,Sales of the day,13300,0,daily,,done
+2026-07-30,Small daily spending,0,8300,daily,,done
+2026-07-31,Sales of the day,6400,0,daily,,done
+2026-07-31,Small daily spending,0,3800,daily,,done
+2026-08-01,Sales of the day,14900,0,daily,,done
+2026-08-01,Small daily spending,0,9300,daily,,done
+2026-08-02,Sales of the day,12300,0,daily,,done
+2026-08-02,Small daily spending,0,7600,daily,,done
+2026-08-03,Sales of the day,14200,0,daily,,done
+2026-08-03,Small daily spending,0,8800,daily,,done
+2026-08-04,Sales of the day,12200,0,daily,,done
+2026-08-04,Small daily spending,0,7500,daily,,done
+2026-08-04,Wholesaler,0,31400,bill,2026-08-02,done
+2026-08-05,Sales of the day,12800,0,daily,,done
+2026-08-05,Small daily spending,0,8000,daily,,done
+2026-08-06,Sales of the day,13600,0,daily,,done
+2026-08-06,Small daily spending,0,8200,daily,,done
+2026-08-07,Sales of the day,6300,0,daily,,done
+2026-08-07,Small daily spending,0,4000,daily,,done
+2026-08-08,Sales of the day,14800,0,daily,,done
+2026-08-08,Small daily spending,0,9500,daily,,done
+2026-08-09,Sales of the day,12000,0,daily,,done
+2026-08-09,Small daily spending,0,7200,daily,,done
+2026-08-10,Sales of the day,13700,0,daily,,done
+2026-08-10,Small daily spending,0,8300,daily,,done
+2026-08-11,Sales of the day,13200,0,daily,,done
+2026-08-11,Small daily spending,0,8200,daily,,done
+2026-08-11,Wholesaler,0,28800,bill,2026-08-09,done
+2026-08-12,Sales of the day,12500,0,daily,,done
+2026-08-12,Small daily spending,0,8000,daily,,done
+2026-08-13,Sales of the day,13000,0,daily,,done
+2026-08-13,Small daily spending,0,7900,daily,,done
+2026-08-14,Sales of the day,6400,0,daily,,done
+2026-08-14,Small daily spending,0,4000,daily,,done
+2026-08-15,Sales of the day,13200,0,daily,,done
+2026-08-15,Small daily spending,0,8000,daily,,done
+2026-08-16,Customer A,21100,0,customer,2026-08-11,done
+2026-08-16,Customer B,26500,0,customer,2026-08-11,done
+2026-08-16,Sales of the day,12200,0,daily,,done
+2026-08-16,Small daily spending,0,7100,daily,,done
+2026-08-17,Sales of the day,13600,0,daily,,done
+2026-08-17,Small daily spending,0,8700,daily,,done
+2026-08-18,Sales of the day,13800,0,daily,,done
+2026-08-18,Small daily spending,0,8100,daily,,done
+2026-08-18,Wholesaler,0,32700,bill,2026-08-16,done
+2026-08-19,Sales of the day,13300,0,daily,,done
+2026-08-19,Small daily spending,0,8400,daily,,done
+2026-08-20,Sales of the day,12600,0,daily,,done
+2026-08-20,Small daily spending,0,8000,daily,,done
+2026-08-21,Electricity,0,7800,bill,2026-08-20,done
+2026-08-21,Sales of the day,6100,0,daily,,done
+2026-08-21,Small daily spending,0,3700,daily,,done
+2026-08-22,Sales of the day,13700,0,daily,,done
+2026-08-22,Small daily spending,0,8300,daily,,done
+2026-08-23,Sales of the day,12300,0,daily,,done
+2026-08-23,Small daily spending,0,7800,daily,,done
+2026-08-24,Sales of the day,12300,0,daily,,done
+2026-08-24,Small daily spending,0,7500,daily,,done
+2026-08-25,Sales of the day,12600,0,daily,,done
+2026-08-25,Small daily spending,0,8200,daily,,done
+2026-08-25,Wholesaler,0,27600,bill,2026-08-23,done
+2026-08-26,Sales of the day,12400,0,daily,,done
+2026-08-26,Small daily spending,0,7800,daily,,done
+2026-08-27,Sales of the day,14200,0,daily,,done
+2026-08-27,Small daily spending,0,8500,daily,,done
+2026-08-28,Customer C,31400,0,customer,2026-08-23,done
+2026-08-28,Helper salary,0,15600,bill,2026-08-28,done
+2026-08-28,Sales of the day,6200,0,daily,,done
+2026-08-28,Small daily spending,0,3800,daily,,done
+2026-08-29,Sales of the day,13300,0,daily,,done
+2026-08-29,Small daily spending,0,8500,daily,,done
+2026-08-30,Sales of the day,12700,0,daily,,done
+2026-08-30,Small daily spending,0,8100,daily,,done
+2026-08-31,Sales of the day,13300,0,daily,,done
+2026-08-31,Small daily spending,0,8200,daily,,done
+2026-09-01,Sales of the day,13600,0,daily,,done
+2026-09-01,Small daily spending,0,8300,daily,,done
+2026-09-01,Wholesaler,0,27500,bill,2026-08-30,done
+2026-09-02,Sales of the day,13700,0,daily,,done
+2026-09-02,Small daily spending,0,8200,daily,,done
+2026-09-03,Sales of the day,12500,0,daily,,done
+2026-09-03,Small daily spending,0,8000,daily,,done
+2026-09-04,Sales of the day,5800,0,daily,,done
+2026-09-04,Small daily spending,0,3600,daily,,done
+2026-09-05,Sales of the day,14000,0,daily,,done
+2026-09-05,Small daily spending,0,8500,daily,,done
+2026-09-06,Sales of the day,12500,0,daily,,done
+2026-09-06,Small daily spending,0,8000,daily,,done
+2026-09-07,Sales of the day,12000,0,daily,,done
+2026-09-07,Small daily spending,0,7600,daily,,done
+2026-09-08,Sales of the day,13300,0,daily,,done
+2026-09-08,Small daily spending,0,8100,daily,,done
+2026-09-08,Wholesaler,0,29600,bill,2026-09-06,done
+2026-09-09,Sales of the day,12900,0,daily,,done
+2026-09-09,Small daily spending,0,8100,daily,,done
+2026-09-10,Sales of the day,12600,0,daily,,done
+2026-09-10,Small daily spending,0,7500,daily,,done
+2026-09-11,Sales of the day,6600,0,daily,,done
+2026-09-11,Small daily spending,0,4000,daily,,done
+2026-09-12,Sales of the day,14000,0,daily,,done
+2026-09-12,Small daily spending,0,8700,daily,,done
+2026-09-13,Sales of the day,13500,0,daily,,done
+2026-09-13,Small daily spending,0,8700,daily,,done
+2026-09-14,Sales of the day,13200,0,daily,,done
+2026-09-14,Small daily spending,0,8200,daily,,done
+2026-09-15,Sales of the day,13500,0,daily,,done
+2026-09-15,Small daily spending,0,8400,daily,,done
+2026-09-15,Wholesaler,0,28000,bill,2026-09-13,done
+2026-09-16,Sales of the day,11900,0,daily,,done
+2026-09-16,Small daily spending,0,7200,daily,,done
+2026-09-17,Sales of the day,12200,0,daily,,done
+2026-09-17,Small daily spending,0,7700,daily,,done
+2026-09-18,Customer C,24900,0,customer,2026-09-13,done
+2026-09-18,Sales of the day,6900,0,daily,,done
+2026-09-18,Small daily spending,0,4300,daily,,done
+2026-09-19,Sales of the day,13600,0,daily,,done
+2026-09-19,Small daily spending,0,8600,daily,,done
+2026-09-20,Sales of the day,12400,0,daily,,done
+2026-09-20,Small daily spending,0,7700,daily,,done
+2026-09-21,Sales of the day,12200,0,daily,,done
+2026-09-21,Small daily spending,0,7300,daily,,done
+2026-09-22,Sales of the day,12100,0,daily,,done
+2026-09-22,Small daily spending,0,7500,daily,,done
+2026-09-22,Wholesaler,0,34000,bill,2026-09-20,done
+2026-09-23,Sales of the day,12600,0,daily,,done
+2026-09-23,Small daily spending,0,7900,daily,,done
+2026-09-24,Sales of the day,12200,0,daily,,done
+2026-09-24,Small daily spending,0,7600,daily,,done
+2026-09-25,Sales of the day,6300,0,daily,,done
+2026-09-25,Small daily spending,0,4000,daily,,done
+2026-09-26,Customer B,25700,0,customer,2026-09-21,done
+2026-09-26,Sales of the day,15000,0,daily,,done
+2026-09-26,Small daily spending,0,9200,daily,,done
+2026-09-27,Customer A,27400,0,customer,2026-09-22,done
+2026-09-27,Sales of the day,13100,0,daily,,done
+2026-09-27,Small daily spending,0,8200,daily,,done
+2026-09-28,Helper salary,0,15600,bill,2026-09-28,done
+2026-09-28,Sales of the day,13300,0,daily,,done
+2026-09-28,Small daily spending,0,8200,daily,,done
+2026-09-29,Sales of the day,13700,0,daily,,done
+2026-09-29,Small daily spending,0,8400,daily,,done
+2026-09-29,Wholesaler,0,33300,bill,2026-09-27,done
+2026-09-30,Sales of the day,11700,0,daily,,done
+2026-09-30,Small daily spending,0,7300,daily,,done
+2026-10-01,Sales of the day,12900,0,daily,,done
+2026-10-01,Shop rent (3 months),0,91000,bill,2026-10-01,done
+2026-10-01,Small daily spending,0,8100,daily,,done
+2026-10-02,Sales of the day,6700,0,daily,,done
+2026-10-02,Small daily spending,0,4200,daily,,done
+2026-10-03,Sales of the day,14400,0,daily,,done
+2026-10-03,Small daily spending,0,8900,daily,,done
+2026-10-04,Sales of the day,12600,0,daily,,done
+2026-10-04,Small daily spending,0,7600,daily,,done
+2026-10-05,Sales of the day,12500,0,daily,,done
+2026-10-05,Small daily spending,0,7700,daily,,done
+2026-10-06,Sales of the day,11500,0,daily,,done
+2026-10-06,Small daily spending,0,7000,daily,,done
+2026-10-06,Wholesaler,0,31700,bill,2026-10-04,done
+2026-10-07,Sales of the day,12400,0,daily,,done
+2026-10-07,Small daily spending,0,7700,daily,,done
+2026-10-08,Sales of the day,12500,0,daily,,done
+2026-10-08,Small daily spending,0,7700,daily,,done
+2026-10-09,Sales of the day,6400,0,daily,,done
+2026-10-09,Small daily spending,0,4100,daily,,done
+2026-10-10,Sales of the day,14100,0,daily,,done
+2026-10-10,Small daily spending,0,8700,daily,,done
+2026-10-11,Sales of the day,13000,0,daily,,done
+2026-10-11,Small daily spending,0,7700,daily,,done
+2026-10-12,Sales of the day,12300,0,daily,,done
+2026-10-12,Small daily spending,0,7900,daily,,done
+2026-10-13,Customer A,32000,0,customer,2026-10-08,done
+2026-10-13,Sales of the day,13300,0,daily,,done
+2026-10-13,Small daily spending,0,8200,daily,,done
+2026-10-13,Wholesaler,0,33000,bill,2026-10-11,done
+2026-10-14,Sales of the day,13700,0,daily,,done
+2026-10-14,Small daily spending,0,8400,daily,,done
+2026-10-15,Customer B,21200,0,customer,2026-10-10,done
+2026-10-15,Sales of the day,12800,0,daily,,done
+2026-10-15,Small daily spending,0,7900,daily,,done
+2026-10-16,Sales of the day,5900,0,daily,,done
+2026-10-16,Small daily spending,0,3700,daily,,done
+2026-10-17,Sales of the day,14200,0,daily,,done
+2026-10-17,Small daily spending,0,8800,daily,,done
+2026-10-18,Sales of the day,12800,0,daily,,done
+2026-10-18,Small daily spending,0,7800,daily,,done
+2026-10-19,Sales of the day,11500,0,daily,,done
+2026-10-19,Small daily spending,0,7100,daily,,done
+2026-10-20,Electricity,0,7800,bill,2026-10-20,done
+2026-10-20,Sales of the day,14400,0,daily,,done
+2026-10-20,Small daily spending,0,9100,daily,,done
+2026-10-20,Wholesaler,0,27400,bill,2026-10-18,done
+2026-10-21,Sales of the day,12800,0,daily,,done
+2026-10-21,Small daily spending,0,7700,daily,,done
+2026-10-22,Sales of the day,13000,0,daily,,done
+2026-10-22,Small daily spending,0,8100,daily,,done
+2026-10-23,Sales of the day,6500,0,daily,,done
+2026-10-23,Small daily spending,0,4100,daily,,done
+2026-10-24,Sales of the day,13600,0,daily,,done
+2026-10-24,Small daily spending,0,8600,daily,,done
+2026-10-25,Sales of the day,13100,0,daily,,done
+2026-10-25,Small daily spending,0,8000,daily,,done
+2026-10-26,Sales of the day,12800,0,daily,,done
+2026-10-26,Small daily spending,0,8000,daily,,done
+2026-10-27,Sales of the day,13500,0,daily,,done
+2026-10-27,Small daily spending,0,8400,daily,,done
+2026-10-27,Wholesaler,0,29200,bill,2026-10-25,done
+2026-10-28,Helper salary,0,15600,bill,2026-10-28,done
+2026-10-28,Sales of the day,13400,0,daily,,done
+2026-10-28,Small daily spending,0,8800,daily,,done
+2026-10-29,Sales of the day,11900,0,daily,,done
+2026-10-29,Small daily spending,0,7000,daily,,done
+2026-10-30,Sales of the day,6500,0,daily,,done
+2026-10-30,Small daily spending,0,3900,daily,,done
+2026-10-31,Sales of the day,14400,0,daily,,done
+2026-10-31,Small daily spending,0,8500,daily,,done
+2026-11-01,Sales of the day,13100,0,daily,,done
+2026-11-01,Small daily spending,0,8400,daily,,done
+2026-11-02,Sales of the day,13700,0,daily,,done
+2026-11-02,Small daily spending,0,8200,daily,,done
+2026-11-03,Sales of the day,12800,0,daily,,done
+2026-11-03,Small daily spending,0,8100,daily,,done
+2026-11-03,Wholesaler,0,31300,bill,2026-11-01,done
+2026-11-04,Sales of the day,14200,0,daily,,done
+2026-11-04,Small daily spending,0,8600,daily,,done
+2026-11-05,Sales of the day,12400,0,daily,,done
+2026-11-05,Small daily spending,0,7900,daily,,done
+2026-11-06,Sales of the day,6400,0,daily,,done
+2026-11-06,Small daily spending,0,3900,daily,,done
+2026-11-07,Sales of the day,15100,0,daily,,done
+2026-11-07,Small daily spending,0,8900,daily,,done
+2026-11-08,Sales of the day,12600,0,daily,,done
+2026-11-08,Small daily spending,0,8000,daily,,done
+2026-11-09,Sales of the day,12600,0,daily,,done
+2026-11-09,Small daily spending,0,7900,daily,,done
+2026-11-10,Sales of the day,12200,0,daily,,done
+2026-11-10,Small daily spending,0,7700,daily,,done
+2026-11-10,Wholesaler,0,33600,bill,2026-11-08,done
+2026-11-11,Sales of the day,13300,0,daily,,done
+2026-11-11,Small daily spending,0,8600,daily,,done
+2026-11-12,Sales of the day,12800,0,daily,,done
+2026-11-12,Small daily spending,0,7800,daily,,done
+2026-11-13,Sales of the day,6500,0,daily,,done
+2026-11-13,Small daily spending,0,4100,daily,,done
+2026-11-10,Customer A,28200,0,customer,2026-11-10,planned
+2026-11-15,Wholesaler,0,31900,bill,2026-11-15,planned
+2026-11-22,Wholesaler,0,29900,bill,2026-11-22,planned
+2026-11-28,Helper salary,0,15600,bill,2026-11-28,planned
+2026-11-29,Wholesaler,0,29300,bill,2026-11-29,planned
+2026-12-06,Wholesaler,0,34000,bill,2026-12-06,planned
+2026-12-08,Customer C,25400,0,customer,2026-12-08,planned
+2026-12-11,Customer B,30000,0,customer,2026-12-11,planned
+2026-12-13,Wholesaler,0,31600,bill,2026-12-13,planned

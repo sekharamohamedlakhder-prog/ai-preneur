@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<h1>{% w "Settings" %}</h1>
+<form method="post" class="card">{% csrf_token %}<input type="hidden" name="action" value="save">
+<div class="grid g3">
+<div><label>{% w "Shop name" %}</label><input type="text" name="name" value="{{ shop.name }}"></div>
+<div><label>{% w "City" %}</label><input type="text" name="city" value="{{ shop.city }}"></div>
+<div><label>{% w "Safety cushion" %} ({{ shop.currency }}){% help "cushion" %}</label><input type="number" name="cushion" min="0" step="any" value="{{ shop.cushion|floatformat:0 }}"></div>
+<div><label>{% w "Language of the shop" %}</label><select name="language">{% for c, n in shop.LANGS %}<option value="{{ c }}" {% if shop.language == c %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></div>
+<div><label>{% w "Money label" %}</label><select name="currency">{% for c in currencies %}<option {% if shop.currency == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+<div><label>{% w "Number format" %}</label><select name="number_format">{% for c, n in shop.FORMATS %}<option value="{{ c }}" {% if shop.number_format == c %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></div>
+</div>
+<p class="note">{% w "Payday window: 26th to 3rd (Algeria, the tested setting). The engine learns each shop's own week by itself, so any weekend works." %}</p>
+<button class="btn">{% w "Save" %}</button></form>
+
+<div class="card"><h3>{% w "Who can open this shop" %}</h3>
+<table><thead><tr><th>{% w "User" %}</th><th>{% w "Role" %}</th><th></th></tr></thead><tbody>
+{% for m in members %}<tr><td>{{ m.user.username }}</td><td>{% w m.get_role_display %}</td><td>{% if role == "owner" and m.user != user %}<form method="post" class="inline">{% csrf_token %}<input type="hidden" name="action" value="remove"><input type="hidden" name="mid" value="{{ m.id }}"><button class="btn small light">{% w "Remove" %}</button></form>{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+{% if role == "owner" %}<form method="post" style="margin-top:14px">{% csrf_token %}<input type="hidden" name="action" value="member">
+<div class="row"><div><label>{% w "Username" %}</label><input type="text" name="username" required></div>
+<div><label>{% w "Password (new account only)" %}</label><input type="password" name="password" autocomplete="new-password"></div>
+<div><label>{% w "Role" %}</label><select name="role"><option value="manager">{% w "Manager" %}</option><option value="helper">{% w "Helper" %}</option><option value="adviser">{% w "Bank adviser" %}</option><option value="owner">{% w "Owner" %}</option></select></div>
+<div style="flex:0"><button class="btn">{% w "Add" %}</button></div></div></form>{% endif %}
+<p class="note">{% w "Owner and manager see everything; only the owner adds or removes people. Helper sees only Today and Enter today. Bank adviser sees the shop in read only." %}</p></div>
+
+{% if role == "owner" %}<div class="card"><h3 class="out">{% w "Delete all money lines" %}</h3>
+<form method="post" onsubmit="return confirm('{% w 'Delete all money lines of this shop? This cannot be undone.' %}')">{% csrf_token %}<input type="hidden" name="action" value="wipe"><button class="btn danger">{% w "Delete all money lines" %}</button></form></div>{% endif %}
+{% endblock %}

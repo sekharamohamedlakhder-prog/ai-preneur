@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load ui %}
+{% block single %}
+<div class="pagehead"><div><h1>🏦 {% w "Bank view" %}</h1><p>{% w "Example: made-up shops." %}</p></div><a class="btn ghost" href="{% url 'shops' %}">← {% w "My shops" %}</a></div>
+<div class="grid g3">
+<div class="kpi" style="border-top:4px solid var(--danger)"><small>{% w "Danger" %}</small><b>{{ n.danger }}</b></div>
+<div class="kpi" style="border-top:4px solid var(--warn)"><small>{% w "To watch" %}</small><b>{{ n.careful }}</b></div>
+<div class="kpi" style="border-top:4px solid var(--ok)"><small>{% w "Safe this month" %}</small><b>{{ n.safe }}</b></div>
+</div>
+<div class="card" style="margin-top:16px"><div class="tablewrap"><table>
+<thead><tr><th>{% w "Shop" %}</th><th>{% w "Status" %}</th><th>{% w "First day at risk" %}</th><th class="r">{% w "Lowest expected cash" %}</th><th class="r">{% w "Cushion" %}</th><th class="r">{% w "Money missing" %}</th><th class="r">{% w "Chance below cushion (worst day)" %}</th></tr></thead><tbody>
+{% for r in rows %}<tr class="{% if r.fc.status == 'danger' %}danger{% elif r.fc.status == 'careful' %}watch{% endif %}" style="cursor:pointer" onclick="location.href='{% url 'owner' r.shop.id %}'">
+<td><a href="{% url 'owner' r.shop.id %}"><b>{{ r.shop.name }}</b></a></td>
+<td><span class="pill {{ r.fc.status }}">{% if r.fc.status == 'danger' %}{% w "Danger" %}{% elif r.fc.status == 'careful' %}{% w "Be careful" %}{% else %}{% w "Safe" %}{% endif %}</span></td>
+<td>{% if r.fc.first_risk_day %}{% day r.fc.first_risk_day %}{% else %}-{% endif %}</td>
+<td class="r money">{% da r.fc.lowest.expected %}</td><td class="r money mute">{% da r.fc.cushion %}</td><td class="r money">{% da r.fc.missing.likely %}</td><td class="r">{{ r.fc.worst_chance|pct }}</td></tr>
+{% empty %}<tr><td colspan="7" class="mute">{% w "No shop yet." %}</td></tr>{% endfor %}
+</tbody></table></div></div>
+<p class="act">{% w "In real life, a bank sees this only with each shop owner's agreement, and only to help, never to refuse. Files never leave the computer." %}</p>
+{% endblock %}

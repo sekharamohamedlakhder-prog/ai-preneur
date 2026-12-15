@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<h1>{% w "Scan a bill" %}</h1>
+<div class="grid g2">
+<div class="card"><h3>1. {% w "Photo of the bill" %}</h3>
+  <input type="file" accept="image/*" capture="environment" id="photo">
+  <img id="prev" alt="" style="max-width:100%;margin-top:12px;border-radius:10px;display:none">
+  <p class="note">{% w "Automatic reading is coming soon (a local reader, no online service). The photo stays in your browser: it is not saved or sent." %}</p></div>
+<div class="card"><h3>2. {% w "Check and add the bill" %}</h3>
+<form method="post">{% csrf_token %}
+  <label>{% w "Name" %}</label><input type="text" name="what" required><br><br>
+  <div class="row"><div><label>{% w "Amount" %} ({{ shop.currency }})</label><input type="number" name="amount" min="1" step="any" required></div>
+  <div><label>{% w "Due date" %}</label><input type="date" name="due" required></div></div><br>
+  <label>{% w "Category" %}</label><select name="category"><option value="">{% w "Guess from the name" %}</option>{% for c in categories %}<option value="{{ c }}">{% cat c %}</option>{% endfor %}</select><br><br>
+  <button class="btn">{% w "Add this bill" %}</button>
+</form></div></div>
+{% endblock %}
+{% block scripts %}<script>document.getElementById("photo").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var i=document.getElementById("prev");i.src=URL.createObjectURL(f);i.style.display="block";});</script>{% endblock %}

@@ -1,0 +1,162 @@
+{
+ "settings": {
+  "N": 1000,
+  "H": 30,
+  "K_NEAR": 2.0,
+  "K_FAR": 3.5,
+  "WATCH": 0.25,
+  "DANGER": 0.4,
+  "MAIN": 0.3,
+  "MIN_OWN": 3
+ },
+ "practice": {
+  "days_checked": 13500,
+  "forecasts": 450,
+  "main_30pct": {
+   "accuracy": 0.9564,
+   "precision": 0.7432,
+   "recall": 0.8261,
+   "f1": 0.7824,
+   "caught": 1059,
+   "missed": 223,
+   "false": 366,
+   "calm_right": 11852,
+   "danger_days_share": 0.095
+  },
+  "danger_40pct": {
+   "accuracy": 0.9589,
+   "precision": 0.8002,
+   "recall": 0.7559,
+   "f1": 0.7774,
+   "caught": 969,
+   "missed": 313,
+   "false": 242,
+   "calm_right": 11976,
+   "danger_days_share": 0.095
+  },
+  "danger_plus_watch_25pct": {
+   "accuracy": 0.9529,
+   "precision": 0.7081,
+   "recall": 0.8573,
+   "f1": 0.7756,
+   "caught": 1099,
+   "missed": 183,
+   "false": 453,
+   "calm_right": 11765,
+   "danger_days_share": 0.095
+  },
+  "inside_likely_range": 0.7996,
+  "gap_day7_DA": 12398.0,
+  "gap_day30_DA": 18536.0,
+  "by_level_main": {
+   "easy": {
+    "accuracy": 0.9847,
+    "precision": 0.9038,
+    "recall": 0.9495,
+    "f1": 0.926,
+    "caught": 432,
+    "missed": 23,
+    "false": 46,
+    "calm_right": 3999,
+    "danger_days_share": 0.1011
+   },
+   "medium": {
+    "accuracy": 0.9709,
+    "precision": 0.6824,
+    "recall": 0.7768,
+    "f1": 0.7265,
+    "caught": 174,
+    "missed": 50,
+    "false": 81,
+    "calm_right": 4195,
+    "danger_days_share": 0.0498
+   },
+   "hard": {
+    "accuracy": 0.9136,
+    "precision": 0.6546,
+    "recall": 0.7512,
+    "f1": 0.6996,
+    "caught": 453,
+    "missed": 150,
+    "false": 239,
+    "calm_right": 3658,
+    "danger_days_share": 0.134
+   }
+  }
+ },
+ "exam": {
+  "days_checked": 13500,
+  "forecasts": 450,
+  "main_30pct": {
+   "accuracy": 0.9401,
+   "precision": 0.8245,
+   "recall": 0.9097,
+   "f1": 0.865,
+   "caught": 2588,
+   "missed": 257,
+   "false": 551,
+   "calm_right": 10104,
+   "danger_days_share": 0.2107
+  },
+  "danger_40pct": {
+   "accuracy": 0.9416,
+   "precision": 0.853,
+   "recall": 0.8731,
+   "f1": 0.8629,
+   "caught": 2484,
+   "missed": 361,
+   "false": 428,
+   "calm_right": 10227,
+   "danger_days_share": 0.2107
+  },
+  "danger_plus_watch_25pct": {
+   "accuracy": 0.941,
+   "precision": 0.8151,
+   "recall": 0.9315,
+   "f1": 0.8694,
+   "caught": 2650,
+   "missed": 195,
+   "false": 601,
+   "calm_right": 10054,
+   "danger_days_share": 0.2107
+  },
+  "inside_likely_range": 0.797,
+  "gap_day7_DA": 12656.0,
+  "gap_day30_DA": 20070.0,
+  "by_level_main": {
+   "easy": {
+    "accuracy": 0.9956,
+    "precision": 0.9854,
+    "recall": 0.9823,
+    "f1": 0.9838,
+    "caught": 609,
+    "missed": 11,
+    "false": 9,
+    "calm_right": 3871,
+    "danger_days_share": 0.1378
+   },
+   "medium": {
+    "accuracy": 0.9469,
+    "precision": 0.7716,
+    "recall": 0.939,
+    "f1": 0.8471,
+    "caught": 662,
+    "missed": 43,
+    "false": 196,
+    "calm_right": 3599,
+    "danger_days_share": 0.1567
+   },
+   "hard": {
+    "accuracy": 0.878,
+    "precision": 0.7919,
+    "recall": 0.8664,
+    "f1": 0.8275,
+    "caught": 1317,
+    "missed": 203,
+    "false": 346,
+    "calm_right": 2634,
+    "danger_days_share": 0.3378
+   }
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<h1>{% w "Match the columns" %}</h1>
+<p class="mute">{{ imp.name }} · {{ imp.rows|length }} {% w "lines" %}</p>
+<div class="card"><h3>{% w "First 10 lines of your file" %}</h3><div class="tablewrap"><table class="preview"><thead><tr>{% for i, h in header %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>
+{% for r in preview %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div></div>
+<form method="post" class="card">{% csrf_token %}
+<h3>2. {% w "Which column is which?" %}</h3>
+<p><label style="display:inline;font-weight:400"><input type="radio" name="amount_mode" value="one" {% if mode == 'one' %}checked{% endif %}> {% w "One amount column (+ for money in, - for money out, or a direction column)" %}</label><br>
+<label style="display:inline;font-weight:400"><input type="radio" name="amount_mode" value="two" {% if mode == 'two' %}checked{% endif %}> {% w "Two columns: money in and money out (credit / debit)" %}</label></p>
+<div class="grid g3">
+{% for r in roles %}<div><label>{% w r.label %}{% if r.role == 'date' %} *{% endif %}</label>
+<select name="m_{{ r.role }}"><option value="-1">— {% w "not in my file" %} —</option>{% for i, h in header %}<option value="{{ i }}" {% if r.sel == i %}selected{% endif %}>{{ h }}</option>{% endfor %}</select></div>{% endfor %}
+</div>
+<div class="row" style="margin-top:16px">
+<div><label>{% w "Dates are written" %}</label><select name="date_order"><option value="day">{% w "day/month/year (or year-month-day)" %}</option><option value="month">{% w "month/day/year" %}</option></select></div>
+<div><label>{% w "Cash at the start (if the file has no start line)" %}</label><input type="number" name="opening_cash" step="any" value="0"></div>
+</div>
+<p class="note">{% w "Rows with a due date become bills (money out) or customers (money in). With a paid date column, an empty paid date means still to come. On the next page you can tick which names or categories are bills." %}</p>
+<button class="btn">{% w "Check my file" %} →</button>
+</form>
+{% endblock %}

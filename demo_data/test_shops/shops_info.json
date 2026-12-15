@@ -1,0 +1,272 @@
+[
+ {
+  "seed": 100,
+  "level": "easy",
+  "daily_sales": 21000.0,
+  "cushion": 84000.0,
+  "opening": 144000.0,
+  "shock": null,
+  "name": "easy_01"
+ },
+ {
+  "seed": 101,
+  "level": "easy",
+  "daily_sales": 13000.0,
+  "cushion": 52000.0,
+  "opening": 72000.0,
+  "shock": null,
+  "name": "easy_02"
+ },
+ {
+  "seed": 102,
+  "level": "easy",
+  "daily_sales": 15000.0,
+  "cushion": 60000.0,
+  "opening": 91000.0,
+  "shock": null,
+  "name": "easy_03"
+ },
+ {
+  "seed": 103,
+  "level": "easy",
+  "daily_sales": 17000.0,
+  "cushion": 68000.0,
+  "opening": 124000.0,
+  "shock": null,
+  "name": "easy_04"
+ },
+ {
+  "seed": 104,
+  "level": "easy",
+  "daily_sales": 20000.0,
+  "cushion": 80000.0,
+  "opening": 137000.0,
+  "shock": null,
+  "name": "easy_05"
+ },
+ {
+  "seed": 105,
+  "level": "easy",
+  "daily_sales": 13000.0,
+  "cushion": 52000.0,
+  "opening": 74000.0,
+  "shock": null,
+  "name": "easy_06"
+ },
+ {
+  "seed": 106,
+  "level": "easy",
+  "daily_sales": 17000.0,
+  "cushion": 68000.0,
+  "opening": 134000.0,
+  "shock": null,
+  "name": "easy_07"
+ },
+ {
+  "seed": 107,
+  "level": "easy",
+  "daily_sales": 9000.0,
+  "cushion": 36000.0,
+  "opening": 52000.0,
+  "shock": null,
+  "name": "easy_08"
+ },
+ {
+  "seed": 108,
+  "level": "easy",
+  "daily_sales": 8000.0,
+  "cushion": 32000.0,
+  "opening": 63000.0,
+  "shock": null,
+  "name": "easy_09"
+ },
+ {
+  "seed": 109,
+  "level": "easy",
+  "daily_sales": 17000.0,
+  "cushion": 68000.0,
+  "opening": 70000.0,
+  "shock": null,
+  "name": "easy_10"
+ },
+ {
+  "seed": 200,
+  "level": "medium",
+  "daily_sales": 8000.0,
+  "cushion": 32000.0,
+  "opening": 51000.0,
+  "shock": null,
+  "name": "medium_01"
+ },
+ {
+  "seed": 201,
+  "level": "medium",
+  "daily_sales": 13000.0,
+  "cushion": 52000.0,
+  "opening": 104000.0,
+  "shock": null,
+  "name": "medium_02"
+ },
+ {
+  "seed": 202,
+  "level": "medium",
+  "daily_sales": 11000.0,
+  "cushion": 44000.0,
+  "opening": 76000.0,
+  "shock": null,
+  "name": "medium_03"
+ },
+ {
+  "seed": 203,
+  "level": "medium",
+  "daily_sales": 13000.0,
+  "cushion": 52000.0,
+  "opening": 56000.0,
+  "shock": null,
+  "name": "medium_04"
+ },
+ {
+  "seed": 204,
+  "level": "medium",
+  "daily_sales": 21000.0,
+  "cushion": 84000.0,
+  "opening": 122000.0,
+  "shock": null,
+  "name": "medium_05"
+ },
+ {
+  "seed": 205,
+  "level": "medium",
+  "daily_sales": 17000.0,
+  "cushion": 68000.0,
+  "opening": 112000.0,
+  "shock": null,
+  "name": "medium_06"
+ },
+ {
+  "seed": 206,
+  "level": "medium",
+  "daily_sales": 17000.0,
+  "cushion": 68000.0,
+  "opening": 77000.0,
+  "shock": null,
+  "name": "medium_07"
+ },
+ {
+  "seed": 207,
+  "level": "medium",
+  "daily_sales": 9000.0,
+  "cushion": 36000.0,
+  "opening": 50000.0,
+  "shock": null,
+  "name": "medium_08"
+ },
+ {
+  "seed": 208,
+  "level": "medium",
+  "daily_sales": 24000.0,
+  "cushion": 96000.0,
+  "opening": 140000.0,
+  "shock": null,
+  "name": "medium_09"
+ },
+ {
+  "seed": 209,
+  "level": "medium",
+  "daily_sales": 20000.0,
+  "cushion": 80000.0,
+  "opening": 104000.0,
+  "shock": null,
+  "name": "medium_10"
+ },
+ {
+  "seed": 300,
+  "level": "hard",
+  "daily_sales": 8000.0,
+  "cushion": 32000.0,
+  "opening": 37000.0,
+  "shock": "2026-10-29 x1.2",
+  "name": "hard_01"
+ },
+ {
+  "seed": 301,
+  "level": "hard",
+  "daily_sales": 12000.0,
+  "cushion": 48000.0,
+  "opening": 52000.0,
+  "shock": "2026-10-13 x0.8",
+  "name": "hard_02"
+ },
+ {
+  "seed": 302,
+  "level": "hard",
+  "daily_sales": 22000.0,
+  "cushion": 88000.0,
+  "opening": 175000.0,
+  "shock": "2026-11-03 x0.8",
+  "name": "hard_03"
+ },
+ {
+  "seed": 303,
+  "level": "hard",
+  "daily_sales": 15000.0,
+  "cushion": 60000.0,
+  "opening": 113000.0,
+  "shock": "2026-10-01 x0.8",
+  "name": "hard_04"
+ },
+ {
+  "seed": 304,
+  "level": "hard",
+  "daily_sales": 21000.0,
+  "cushion": 84000.0,
+  "opening": 84000.0,
+  "shock": "2026-10-22 x1.2",
+  "name": "hard_05"
+ },
+ {
+  "seed": 305,
+  "level": "hard",
+  "daily_sales": 13000.0,
+  "cushion": 52000.0,
+  "opening": 91000.0,
+  "shock": "2026-10-31 x0.8",
+  "name": "hard_06"
+ },
+ {
+  "seed": 306,
+  "level": "hard",
+  "daily_sales": 22000.0,
+  "cushion": 88000.0,
+  "opening": 108000.0,
+  "shock": "2026-09-22 x0.8",
+  "name": "hard_07"
+ },
+ {
+  "seed": 307,
+  "level": "hard",
+  "daily_sales": 25000.0,
+  "cushion": 100000.0,
+  "opening": 135000.0,
+  "shock": "2026-10-26 x0.8",
+  "name": "hard_08"
+ },
+ {
+  "seed": 308,
+  "level": "hard",
+  "daily_sales": 19000.0,
+  "cushion": 76000.0,
+  "opening": 137000.0,
+  "shock": "2026-10-30 x0.8",
+  "name": "hard_09"
+ },
+ {
+  "seed": 309,
+  "level": "hard",
+  "daily_sales": 18000.0,
+  "cushion": 72000.0,
+  "opening": 98000.0,
+  "shock": "2026-10-03 x1.2",
+  "name": "hard_10"
+ }
+]
