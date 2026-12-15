@@ -1,5 +1,4 @@
-/* Cash Assistant - small script, no library, works offline. It only draws and copies:
-   every number comes from the server (the engine). */
+/* Cash Assistant: no library, works offline */
 (function () {
   "use strict";
   var CA = window.CA || { label: "DA", fmt: "comma", L: {} };
@@ -43,33 +42,33 @@
     if (rtl) svg.style.direction = "ltr";
     for (var i = 0; i <= 4; i++) {
       var v = lo + (hi - lo) * i / 4;
-      el("line", { x1: l, x2: W - r, y1: Y(v), y2: Y(v), stroke: "#1d2a24", "stroke-opacity": .08 }, svg);
-      var tx = el("text", { x: l - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11.5, fill: "#5f6b64" }, svg);
+      el("line", { x1: l, x2: W - r, y1: Y(v), y2: Y(v), stroke: "#1a2a24", "stroke-opacity": .08 }, svg);
+      var tx = el("text", { x: l - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11.5, fill: "#5a6e65" }, svg);
       tx.textContent = k(v);
     }
     var step = n > 10 ? 7 : 1;
     for (var j = 0; j < n; j += step) {
-      var tt = el("text", { x: X(j), y: H - 22, "text-anchor": "middle", "font-size": 11.5, fill: "#5f6b64" }, svg);
+      var tt = el("text", { x: X(j), y: H - 22, "text-anchor": "middle", "font-size": 11.5, fill: "#5a6e65" }, svg);
       tt.textContent = short(d.dates[j]);
     }
     var x0 = d.cash !== null && d.cash !== undefined ? X(-1) + "," + Y(d.cash) + " " : "";
     var pts = function (a) { return a.map(function (v, j) { return v === null ? null : X(j) + "," + Y(v); }).filter(Boolean).join(" "); };
     // likely range
     var band = x0 + pts(d.good) + " " + d.bad.map(function (v, j) { return X(j) + "," + Y(v); }).reverse().join(" ");
-    el("polygon", { points: band, fill: "rgba(15,93,74,.14)" }, svg);
-    if (lo < 0 && hi > 0) el("line", { x1: l, x2: W - r, y1: Y(0), y2: Y(0), stroke: "#1d2a24", "stroke-opacity": .45 }, svg);
+    el("polygon", { points: band, fill: "rgba(10,79,62,.14)" }, svg);
+    if (lo < 0 && hi > 0) el("line", { x1: l, x2: W - r, y1: Y(0), y2: Y(0), stroke: "#1a2a24", "stroke-opacity": .45 }, svg);
     if (d.cushion !== null && d.cushion !== undefined)
-      el("line", { x1: l, x2: W - r, y1: Y(d.cushion), y2: Y(d.cushion), stroke: "#b3361f", "stroke-width": 2, "stroke-dasharray": "7 5" }, svg);
-    if (d.alt) el("polyline", { points: x0 + pts(d.alt), fill: "none", stroke: "#c27a0e", "stroke-width": 3, "stroke-dasharray": "2 5", "stroke-linecap": "round" }, svg);
-    el("polyline", { points: x0 + pts(d.expected), fill: "none", stroke: "#0f5d4a", "stroke-width": 3, "stroke-linejoin": "round" }, svg);
+      el("line", { x1: l, x2: W - r, y1: Y(d.cushion), y2: Y(d.cushion), stroke: "#c73828", "stroke-width": 2, "stroke-dasharray": "7 5" }, svg);
+    if (d.alt) el("polyline", { points: x0 + pts(d.alt), fill: "none", stroke: "#b87012", "stroke-width": 3, "stroke-dasharray": "2 5", "stroke-linecap": "round" }, svg);
+    el("polyline", { points: x0 + pts(d.expected), fill: "none", stroke: "#0a4f3e", "stroke-width": 3, "stroke-linejoin": "round" }, svg);
     if (d.real) el("polyline", { points: x0 + pts(d.real), fill: "none", stroke: "#2563eb", "stroke-width": 3, "stroke-linejoin": "round" }, svg);
     (d.events || []).forEach(function (e) {
-      var c = el("circle", { cx: X(e.day), cy: H - b + 6, r: 5, fill: e.amount < 0 ? "#b3361f" : "#1f7a45" }, svg);
+      var c = el("circle", { cx: X(e.day), cy: H - b + 6, r: 5, fill: e.amount < 0 ? "#c73828" : "#1a7840" }, svg);
       var ti = el("title", {}, c); ti.textContent = e.what + " " + money(e.amount);
     });
-    if (d.low !== null && d.low !== undefined) el("circle", { cx: X(d.low), cy: Y(d.expected[d.low]), r: 6.5, fill: "#b3361f", stroke: "#fff", "stroke-width": 2 }, svg);
+    if (d.low !== null && d.low !== undefined) el("circle", { cx: X(d.low), cy: Y(d.expected[d.low]), r: 6.5, fill: "#c73828", stroke: "#fff", "stroke-width": 2 }, svg);
     // hover
-    var guide = el("line", { y1: t, y2: H - b, stroke: "#1d2a24", "stroke-opacity": 0, "stroke-width": 1 }, svg);
+    var guide = el("line", { y1: t, y2: H - b, stroke: "#1a2a24", "stroke-opacity": 0, "stroke-width": 1 }, svg);
     var tip = document.createElement("div"); tip.className = "ctip"; box.appendChild(tip);
     svg.addEventListener("mousemove", function (ev) {
       var rect = svg.getBoundingClientRect(), x = (ev.clientX - rect.left) * W / rect.width;
@@ -97,19 +96,19 @@
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H }, box); svg.style.direction = "ltr";
     for (var i = 0; i <= 4; i++) {
       var v = lo + (hi - lo) * i / 4;
-      el("line", { x1: l, x2: W - r, y1: Y(v), y2: Y(v), stroke: "#1d2a24", "stroke-opacity": .08 }, svg);
-      el("text", { x: l - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11.5, fill: "#5f6b64" }, svg).textContent = k(v);
+      el("line", { x1: l, x2: W - r, y1: Y(v), y2: Y(v), stroke: "#1a2a24", "stroke-opacity": .08 }, svg);
+      el("text", { x: l - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11.5, fill: "#5a6e65" }, svg).textContent = k(v);
     }
-    el("line", { x1: l, x2: W - r, y1: Y(0), y2: Y(0), stroke: "#1d2a24", "stroke-opacity": .4 }, svg);
-    el("line", { x1: l, x2: W - r, y1: Y(d.cushion), y2: Y(d.cushion), stroke: "#b3361f", "stroke-width": 2, "stroke-dasharray": "7 5" }, svg);
+    el("line", { x1: l, x2: W - r, y1: Y(0), y2: Y(0), stroke: "#1a2a24", "stroke-opacity": .4 }, svg);
+    el("line", { x1: l, x2: W - r, y1: Y(d.cushion), y2: Y(d.cushion), stroke: "#c73828", "stroke-width": 2, "stroke-dasharray": "7 5" }, svg);
     d.end.forEach(function (v, j) {
       var x = l + j * bw + bw * .18, w = bw * (d.alt ? .32 : .64);
-      el("rect", { x: x, y: Math.min(Y(v), Y(0)), width: w, height: Math.abs(Y(v) - Y(0)), rx: 3, fill: v < d.cushion ? "#b3361f" : "#0f5d4a" }, svg)
+      el("rect", { x: x, y: Math.min(Y(v), Y(0)), width: w, height: Math.abs(Y(v) - Y(0)), rx: 3, fill: v < d.cushion ? "#c73828" : "#0a4f3e" }, svg)
         .appendChild(document.createElementNS(NS, "title")).textContent = d.months[j] + ": " + money(v);
-      if (d.alt) el("rect", { x: x + w + 2, y: Math.min(Y(d.alt[j]), Y(0)), width: w, height: Math.abs(Y(d.alt[j]) - Y(0)), rx: 3, fill: "#c27a0e" }, svg)
+      if (d.alt) el("rect", { x: x + w + 2, y: Math.min(Y(d.alt[j]), Y(0)), width: w, height: Math.abs(Y(d.alt[j]) - Y(0)), rx: 3, fill: "#b87012" }, svg)
         .appendChild(document.createElementNS(NS, "title")).textContent = d.months[j] + ": " + money(d.alt[j]);
-      if (d.low[j] !== null) el("line", { x1: l + j * bw + bw / 2, x2: l + j * bw + bw / 2, y1: Y(d.low[j]), y2: Y(d.high[j]), stroke: "#1d2a24", "stroke-opacity": .5, "stroke-width": 1.5 }, svg);
-      var tx = el("text", { x: l + j * bw + bw / 2, y: H - 24, "text-anchor": "middle", "font-size": 10.5, fill: "#5f6b64" }, svg);
+      if (d.low[j] !== null) el("line", { x1: l + j * bw + bw / 2, x2: l + j * bw + bw / 2, y1: Y(d.low[j]), y2: Y(d.high[j]), stroke: "#1a2a24", "stroke-opacity": .5, "stroke-width": 1.5 }, svg);
+      var tx = el("text", { x: l + j * bw + bw / 2, y: H - 24, "text-anchor": "middle", "font-size": 10.5, fill: "#5a6e65" }, svg);
       tx.textContent = d.months[j].split(" ")[0].slice(0, 5);
     });
   }
@@ -180,10 +179,69 @@
     s.addEventListener("input", function () { hid.value = dates[+s.value]; lab.textContent = dates[+s.value]; });
   });
 
+  /* ---- topbar: scroll shadow ---- */
+  document.addEventListener("DOMContentLoaded", function() {
+    var top = document.querySelector(".top");
+    if (!top) return;
+    function sync() { top.classList.toggle("top--scrolled", window.scrollY > 8); }
+    window.addEventListener("scroll", sync, {passive: true});
+    sync();
+  });
+
+  /* ---- KPI / aCard count-up ---- */
+  document.addEventListener("DOMContentLoaded", function() {
+    if (window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    document.querySelectorAll(".kpi b, .acard b").forEach(function(b) {
+      var orig = b.textContent.trim();
+      var neg = orig.startsWith("-") || orig.startsWith("−");
+      /* only count up elements that contain a 3+ digit money-like number */
+      var digits = orig.replace(/[^\d]/g, "");
+      if (!digits || digits.length < 3) return;
+      var abs = parseInt(digits, 10);
+      if (isNaN(abs) || abs < 100) return;
+      var t0 = null;
+      var dur = Math.max(500, Math.min(900, 300 + abs / 1000));
+      b.textContent = money(0);
+      requestAnimationFrame(function tick(now) {
+        if (!t0) t0 = now;
+        var p = Math.min(1, (now - t0) / dur);
+        var eased = 1 - Math.pow(1 - p, 3);
+        b.textContent = money((neg ? -1 : 1) * Math.round(eased * abs));
+        if (p < 1) requestAnimationFrame(tick); else b.textContent = orig;
+      });
+    });
+  });
+
   /* jury page: same sales on every past day */
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-fill-past]");
     if (b) document.querySelectorAll(".past input").forEach(function (i) { i.value = document.getElementById("fillpast").value; });
+  });
+
+  /* bills: show / hide the edit row of one line */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-edit]");
+    if (!b) return;
+    var row = document.getElementById(b.getAttribute("data-edit"));
+    if (!row) return;
+    var opening = row.hidden;
+    /* only one line open at a time */
+    document.querySelectorAll(".editrow").forEach(function (r) { r.hidden = true; });
+    row.hidden = !opening;
+    if (opening) {
+      var first = row.querySelector("input[name=what]");
+      if (first) { first.focus(); first.select(); }
+    }
+  });
+
+  /* bills: name the file the owner picked, so they see it was taken */
+  document.addEventListener("change", function (e) {
+    if (!e.target.matches || !e.target.matches(".scanrow input[type=file]")) return;
+    var row = e.target.closest(".scanrow");
+    var out = row.querySelector(".filename") || Object.assign(document.createElement("small"), {className: "filename"});
+    var f = e.target.files && e.target.files[0];
+    out.textContent = f ? f.name : "";
+    if (!out.parentNode) row.appendChild(out);
   });
 
   /* auto-submit */

@@ -1,29 +1,124 @@
 {% load static ui %}<!DOCTYPE html>
-<html lang="{{ lang }}" dir="{{ dir }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% w "Cash Assistant" %}</title><link rel="stylesheet" href="{% static 'css/app.css' %}?v=6"></head>
-<body><div class="auth">
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% w "Cash Assistant" %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="{% static 'css/app.css' %}?v=10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f5d4a'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>C</text></svg>">
+</head>
+<body>
+<div class="auth">
+
+<!-- ───── LEFT: HERO ───── -->
 <section class="hero">
-  <h1>{% w "Cash Assistant" %}</h1>
-  <p>{% w "Will your cash stay above your cushion in the next 30 days? If not: when, why, and what to do." %}</p>
-  <ul>
-    <li>● {% w "One answer: Safe, Careful or Danger" %}</li>
-    <li>● {% w "The day, the amount and the cause" %}</li>
-    <li>● {% w "91% of danger days caught in the final exam" %}</li>
-    <li>● {% w "Runs on this computer. No AI writes the numbers." %}</li>
+
+  <!-- Top row: logo + language switcher -->
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px">
+    <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff">
+      <span style="width:32px;height:32px;border-radius:7px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-weight:800;font-size:16px;flex-shrink:0">C</span>
+      {% w "Cash Assistant" %}
+    </div>
+    <nav style="display:flex;gap:2px;background:rgba(255,255,255,.12);border-radius:6px;padding:3px;flex-shrink:0">
+      <a href="?lang=ar" style="padding:4px 10px;border-radius:4px;font-size:13px;text-decoration:none;color:rgba(255,255,255,.7){% if lang == 'ar' %};background:rgba(255,255,255,.2);color:#fff;font-weight:600{% endif %}">عر</a>
+      <a href="?lang=fr" style="padding:4px 10px;border-radius:4px;font-size:13px;text-decoration:none;color:rgba(255,255,255,.7){% if lang == 'fr' %};background:rgba(255,255,255,.2);color:#fff;font-weight:600{% endif %}">FR</a>
+      <a href="?lang=en" style="padding:4px 10px;border-radius:4px;font-size:13px;text-decoration:none;color:rgba(255,255,255,.7){% if lang == 'en' %};background:rgba(255,255,255,.2);color:#fff;font-weight:600{% endif %}">EN</a>
+    </nav>
+  </div>
+
+  <!-- Headline -->
+  <h1 style="margin-bottom:8px">{% w "Will your cash run short?" %}</h1>
+  <p style="font-size:15px;opacity:.85;line-height:1.6;margin-bottom:22px;max-width:400px">{% w "7-day and 30-day cash forecast for Algerian merchants. Know the day, the amount, and what to do." %}</p>
+
+  <!-- Key stats -->
+  <div style="display:flex;gap:20px;margin-bottom:22px;flex-wrap:wrap;align-items:flex-end">
+    <div>
+      <div style="font-size:48px;font-weight:900;line-height:1;letter-spacing:-.03em">91%</div>
+      <div style="font-size:12px;opacity:.7;margin-top:4px">{% w "danger days caught" %}</div>
+    </div>
+    <div style="border-inline-start:1px solid rgba(255,255,255,.18);padding-inline-start:20px">
+      <div style="font-size:48px;font-weight:900;line-height:1;letter-spacing:-.03em">30</div>
+      <div style="font-size:12px;opacity:.7;margin-top:4px">{% w "day outlook" %}</div>
+    </div>
+    <div style="border-inline-start:1px solid rgba(255,255,255,.18);padding-inline-start:20px">
+      <div style="font-size:48px;font-weight:900;line-height:1;letter-spacing:-.03em">1K</div>
+      <div style="font-size:12px;opacity:.7;margin-top:4px">{% w "simulated futures" %}</div>
+    </div>
+  </div>
+
+  <!-- Feature list -->
+  <ul style="padding:0;list-style:none;margin:0 0 22px">
+    <li style="display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14.5px;opacity:.92">
+      <i class="ti ti-check" style="font-size:16px;flex-shrink:0;opacity:.75"></i>
+      {% w "Statistical model — no AI invents any number" %}
+    </li>
+    <li style="display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14.5px;opacity:.92">
+      <i class="ti ti-check" style="font-size:16px;flex-shrink:0;opacity:.75"></i>
+      {% w "Advisory only — no payment is ever executed" %}
+    </li>
+    <li style="display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14.5px;opacity:.92">
+      <i class="ti ti-check" style="font-size:16px;flex-shrink:0;opacity:.75"></i>
+      {% w "Arabic, French and English · Algerian DZD" %}
+    </li>
   </ul>
+
+  <!-- No-login access -->
+  <div style="border-top:1px solid rgba(255,255,255,.18);padding-top:24px">
+    <p style="font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;opacity:.6;margin:0 0 12px">{% w "No login needed" %}</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a href="{% url 'jury' %}" style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.22);border-radius:7px;padding:9px 16px;font-size:14px;font-weight:600;transition:background .15s">
+        <i class="ti ti-certificate" style="font-size:16px"></i> {% w "Jury page" %}
+      </a>
+      <a href="{% url 'results' %}" style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.22);border-radius:7px;padding:9px 16px;font-size:14px;font-weight:600;transition:background .15s">
+        <i class="ti ti-checklist" style="font-size:16px"></i> {% w "Model results" %}
+      </a>
+    </div>
+  </div>
+
 </section>
-<section class="box"><div class="card">
-  <nav class="seg" style="margin-bottom:16px"><a href="?lang=ar" class="{% if lang == 'ar' %}on{% endif %}">العربية</a><a href="?lang=fr" class="{% if lang == 'fr' %}on{% endif %}">Français</a><a href="?lang=en" class="{% if lang == 'en' %}on{% endif %}">English</a></nav>
-  <h2>{% w "Log in" %}</h2>
-  {% if form.errors %}<ul class="msgs"><li class="error">{% w "Wrong username or password." %}</li></ul>{% endif %}
-  <form method="post">{% csrf_token %}
-    <label for="u">{% w "Username" %}</label><input id="u" type="text" name="username" autocomplete="username" required autofocus><br><br>
-    <label for="p">{% w "Password" %}</label><input id="p" type="password" name="password" autocomplete="current-password" required><br><br>
-    <input type="hidden" name="next" value="{{ next }}">
-    <button class="btn" style="width:100%">{% w "Log in" %}</button>
-  </form>
-  <div class="demo-acc">{% w "Demo account (made-up data):" %} <button type="button" data-u="demo">demo</button> · {% w "password" %} <code>demo1234</code></div>
-  <p style="margin-top:14px;font-size:14px"><a href="{% url 'signup' %}">{% w "Create an account" %}</a> · <a href="{% url 'jury' %}">{% w "Jury page" %}</a> · <a href="{% url 'results' %}">{% w "Model results" %}</a></p>
-</div></section></div>
-<script>document.querySelectorAll("[data-u]").forEach(function(b){b.addEventListener("click",function(){document.getElementById("u").value=b.dataset.u;document.getElementById("p").value="demo1234";});});</script>
-</body></html>
+
+<!-- ───── RIGHT: LOGIN CARD ───── -->
+<section class="box">
+  <div class="card" style="width:100%;max-width:400px">
+
+    <h2 style="margin-bottom:20px">{% w "Log in" %}</h2>
+
+    {% if form.errors %}
+    <ul class="msgs"><li class="error">{% w "Wrong username or password." %}</li></ul>
+    {% endif %}
+
+    <form method="post" id="login-form">{% csrf_token %}
+      <div style="margin-bottom:14px">
+        <label for="u">{% w "Username" %}</label>
+        <input id="u" type="text" name="username" autocomplete="username" required autofocus>
+      </div>
+      <div style="margin-bottom:20px">
+        <label for="p">{% w "Password" %}</label>
+        <input id="p" type="password" name="password" autocomplete="current-password" required>
+      </div>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn" style="width:100%;margin-bottom:10px">{% w "Log in" %}</button>
+    </form>
+
+    <button type="button" class="btn ghost" style="width:100%" id="demo-btn">
+      <i class="ti ti-player-play"></i> {% w "Try the demo" %}
+    </button>
+    <p style="font-size:12px;color:var(--mute);text-align:center;margin:10px 0 0">{% w "Synthetic Algerian merchant data — nothing is real" %}</p>
+
+  </div>
+</section>
+
+</div>
+<script>
+document.getElementById("demo-btn").addEventListener("click", function () {
+  document.getElementById("u").value = "demo";
+  document.getElementById("p").value = "demo1234";
+  document.getElementById("login-form").submit();
+});
+</script>
+</body>
+</html>

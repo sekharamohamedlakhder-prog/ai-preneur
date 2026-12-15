@@ -172,7 +172,7 @@ def settings_table():
         ("block", 7, "Past surprises are kept in blocks of this many days"),
         ("K_NEAR", f"× {K_NEAR}", "Width of the likely range, days 1-14"),
         ("K_FAR", f"× {K_FAR}", "Width of the likely range, days 15-30"),
-        ("P10 / P50 / P90", "10% / 50% / 90%", "Bad case, expected cash, good case"),
+        ("P10 / P50 / P90", "10% / 50% / 90%", "Bad case, expected cash, good case: an 80% prediction interval"),
         ("WATCH", f"{WATCH:.0%}", "Chance from which a day is orange"),
         ("DANGER", f"{DANGER:.0%}", "Chance from which a day is red"),
         ("MAIN", f"{MAIN:.0%}", "Chance used for the official exam scores"),

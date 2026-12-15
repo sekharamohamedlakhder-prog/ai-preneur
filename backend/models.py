@@ -12,9 +12,18 @@ Transaction  one money line. Same 7 columns as the model's input table:
 ImportBatch  one imported file (so an import can be removed in one click).
 ForecastRun  cache of the last forecast per shop (pages open instantly).
 """
+import uuid
+from pathlib import Path
+
 from django.conf import settings
 from django.db import models
 from django.db.models import F
+
+
+def bill_photo_path(instance, filename):
+    """uploads/bills/<shop id>/<random>.<ext> - the name the user uploaded is never reused."""
+    ext = Path(filename).suffix.lower()[:10]
+    return f"bills/{instance.shop_id}/{uuid.uuid4().hex}{ext}"
 
 
 class Shop(models.Model):
@@ -61,6 +70,9 @@ class Transaction(models.Model):
     due_date = models.DateField(null=True, blank=True)
     status = models.CharField(max_length=8, choices=STATUS, default="done")
     category = models.CharField(max_length=20, blank=True)
+    photo = models.FileField(upload_to=bill_photo_path, null=True, blank=True,
+                             help_text="Photo or PDF of the paper bill, kept on this computer")
+    photo_name = models.CharField(max_length=200, blank=True, help_text="File name the user chose, for display only")
     import_batch = models.ForeignKey(ImportBatch, null=True, blank=True, on_delete=models.CASCADE)
     created = models.DateTimeField(auto_now_add=True)
 
@@ -71,6 +83,13 @@ class Transaction(models.Model):
     @property
     def amount(self):
         return self.money_in - self.money_out
+
+    def drop_photo(self):
+        """Delete the file on disk and empty the fields (does not save)."""
+        if self.photo:
+            self.photo.delete(save=False)
+        self.photo = None
+        self.photo_name = ""
 
 
 class ForecastRun(models.Model):

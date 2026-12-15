@@ -5,12 +5,85 @@
 <a class="btn" href="{% url 'shop_new' %}">+ {% w "New shop" %}</a>
 <form method="post" action="{% url 'try_demo' %}" class="inline">{% csrf_token %}<button class="btn ghost">{% w "Try the demo shop" %}</button></form>
 </div></div>
+
 {% for r in rows %}
-<a class="card shopcard" href="{% url 'forecast' r.shop.id %}">
-  <div><h3 style="margin:0">{% if r.fc %}<span class="dot {{ r.fc.status }}"></span>{% endif %}{{ r.shop.name }}</h3>
-  {% if r.shop.is_example %}<small class="example">{% w "Example data" %}</small>{% endif %}</div>
-  <div style="text-align:end">{% if r.fc %}<span class="pill {{ r.fc.status }}">{% if r.fc.status == 'danger' %}{% w "Danger" %}{% elif r.fc.status == 'careful' %}{% w "Careful" %}{% else %}{% w "Safe" %}{% endif %}</span><br><small>{% w "Cash today" %}: <b class="money">{% da r.fc.cash_tonight %}</b></small>{% else %}<span class="pill grey">{% w "No data yet" %}</span>{% endif %}</div>
-</a>
+<div style="position:relative;margin-bottom:0">
+  <a class="card shopcard" href="{% if r.fc %}{% url 'forecast' r.shop.id %}{% else %}{% url 'settings' r.shop.id %}{% endif %}" style="padding-inline-end:52px">
+    <div><h3 style="margin:0">{% if r.fc %}<span class="dot {{ r.fc.status }}"></span>{% endif %}{{ r.shop.name }}</h3>
+    {% if r.shop.is_example %}<small class="example">{% w "Example data" %}</small>{% endif %}</div>
+    <div style="text-align:end">{% if r.fc %}<span class="pill {{ r.fc.status }}">{% if r.fc.status == 'danger' %}{% w "Danger" %}{% elif r.fc.status == 'careful' %}{% w "Careful" %}{% else %}{% w "Safe" %}{% endif %}</span><br><small>{% w "Cash today" %}: <b class="money">{% da r.fc.cash_tonight %}</b></small>{% else %}<span class="pill grey">{% w "No data yet" %}</span>{% endif %}</div>
+  </a>
+  <button type="button"
+          data-id="{{ r.shop.id }}"
+          data-name="{{ r.shop.name }}"
+          onclick="openDeleteModal(this)"
+          title="{% w 'Delete shop' %}"
+          style="position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--bg);color:var(--mute);display:grid;place-items:center;cursor:pointer;transition:color .15s,border-color .15s,background .15s"
+          onmouseenter="this.style.color='var(--danger)';this.style.borderColor='var(--danger)';this.style.background='var(--danger-soft)'"
+          onmouseleave="this.style.color='var(--mute)';this.style.borderColor='var(--line)';this.style.background='var(--bg)'">
+    <i class="ti ti-trash" style="font-size:16px;pointer-events:none"></i>
+  </button>
+</div>
 {% empty %}<div class="card"><h3>{% w "Welcome" %}</h3><p>{% w "Create your shop, or try the demo shop first." %}</p></div>{% endfor %}
-<p class="note"><a href="{% url 'results' %}">{% w "Model results" %} →</a></p>
+
+<p class="note">{% w "All demo data is synthetic and for illustration only." %} <a href="{% url 'results' %}">{% w "Model results" %} →</a></p>
+
+<!-- Delete confirmation modal -->
+<div id="del-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:900;align-items:center;justify-content:center;padding:16px">
+  <div class="card" style="max-width:420px;width:100%;margin:0;position:relative;z-index:901">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <div style="width:40px;height:40px;border-radius:50%;background:var(--danger-soft);display:grid;place-items:center;flex-shrink:0">
+        <i class="ti ti-trash" style="font-size:20px;color:var(--danger)"></i>
+      </div>
+      <div>
+        <p style="font-weight:700;font-size:16px;margin:0 0 2px">{% w "Delete shop?" %}</p>
+        <p id="del-name" style="font-size:13px;color:var(--mute);margin:0"></p>
+      </div>
+    </div>
+    <p style="font-size:14px;margin:0 0 24px;padding:14px 16px;background:var(--danger-soft);border-radius:var(--r);color:var(--danger)">
+      {% w "This permanently deletes the shop and all its data — balance, bills, and sales history. This cannot be undone." %}
+    </p>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button type="button" onclick="closeDeleteModal()" class="btn ghost">{% w "Cancel" %}</button>
+      <button type="button" id="del-confirm" onclick="doDelete()"
+              style="background:var(--danger);border-color:var(--danger);color:#fff"
+              class="btn">{% w "Delete shop" %}</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var _delId = null;
+
+function openDeleteModal(btn) {
+  _delId = btn.dataset.id;
+  document.getElementById('del-name').textContent = btn.dataset.name;
+  var overlay = document.getElementById('del-overlay');
+  overlay.style.display = 'flex';
+}
+
+function closeDeleteModal() {
+  document.getElementById('del-overlay').style.display = 'none';
+  _delId = null;
+}
+
+document.getElementById('del-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeDeleteModal();
+});
+
+function doDelete() {
+  var btn = document.getElementById('del-confirm');
+  btn.disabled = true;
+  btn.textContent = '…';
+  var csrf = document.cookie.split(';').map(function(c){return c.trim()})
+              .find(function(c){return c.startsWith('csrftoken=')});
+  fetch('/api/shops/' + _delId, {
+    method: 'DELETE',
+    headers: {'X-CSRFToken': csrf ? csrf.split('=')[1] : ''}
+  }).then(function(r) {
+    if (r.ok) location.reload();
+    else { btn.disabled = false; btn.textContent = '{% w "Delete shop" %}'; }
+  }).catch(function() { btn.disabled = false; btn.textContent = '{% w "Delete shop" %}'; });
+}
+</script>
 {% endblock %}

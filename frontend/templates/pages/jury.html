@@ -51,7 +51,8 @@
 <div class="card"><h3><span class="num-step">4</span>{% w "Add it up, day by day" %}</h3><div class="tablewrap"><table>
 <thead><tr><th>{% w "Day" %}</th><th class="r">{% w "Cash in the morning" %}</th><th class="r">+ {% w "Normal day" %}</th><th class="r">± {% w "Bills & income" %}</th><th class="r">= {% w "By hand" %}</th><th class="r">{% w "Model" %}{% help "by_hand" %}</th><th class="r">{% w "Bad case" %}{% help "bad" %}</th><th class="r">{% w "Good case" %}</th><th class="r">{% w "Risk" %}{% help "chance" %}</th></tr></thead><tbody>
 {% for d in res.steps.days %}<tr class="{{ d.level }}"><td style="white-space:nowrap">{% day d.date %}</td><td class="r money">{% da d.start %}</td><td class="r money">{% da d.sales %}</td><td class="r">{% for p in d.items %}<div>{{ p.what }} <span class="money {% if p.amount < 0 %}out{% else %}in{% endif %}">{% da p.amount True %}</span></div>{% endfor %}</td><td class="r money">{% da d.end %}</td><td class="r money"><b>{% da d.expected %}</b></td><td class="r money">{% da d.bad %}</td><td class="r money">{% da d.good %}</td><td class="r">{{ d.chance|pct }}</td></tr>{% endfor %}
-</tbody></table></div></div>
+</tbody></table></div>
+<p class="note">{% w "Bad case = 10th percentile, good case = 90th percentile: an 80% prediction interval." %}</p></div>
 {% endif %}
 
 <div class="card"><h3>{% w "Every variable of the model" %}</h3>

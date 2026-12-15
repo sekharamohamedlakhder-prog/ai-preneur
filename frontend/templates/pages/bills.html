@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load ui %}
+{% extends "base.html" %}{% load ui static %}
 {% block content %}
 {% include "parts/title.html" with title="Bills & income" help="page_bills" sub="Rent, suppliers, salaries to pay. Money customers owe you." %}
 
@@ -6,8 +6,8 @@
   <h3>{% w "Add" %}</h3>
   <form method="post">{% csrf_token %}<input type="hidden" name="action" value="add">
   <div class="kind">
-    <label><input type="radio" name="kind" value="bill" checked><span>↑ {% w "Bill to pay" %}</span></label>
-    <label><input type="radio" name="kind" value="income"><span>↓ {% w "Money expected" %}</span></label>
+    <label><input type="radio" name="kind" value="bill" checked><span><i class="ti ti-arrow-narrow-up" aria-hidden="true"></i> {% w "Bill to pay" %}</span></label>
+    <label><input type="radio" name="kind" value="income"><span><i class="ti ti-arrow-narrow-down" aria-hidden="true"></i> {% w "Money expected" %}</span></label>
   </div>
   <div class="row">
     {% for n in name_lists %}
@@ -23,8 +23,67 @@
     <div><label>{% w "Amount" %} ({{ shop.currency }})</label><input type="number" name="amount" min="1" step="any" required inputmode="decimal"></div>
     <div><label>{% w "Due date" %}</label><input type="date" name="due" required value="{{ today|date:'Y-m-d' }}"></div>
     <div style="flex:0"><button class="btn">{% w "Add" %}</button></div>
-  </div></form>
+  </div>
+  </form>
 </div>
+
+<section class="card scan" data-scan>
+  <div class="scanhead">
+    <span class="scanicon"><i class="ti ti-scan" aria-hidden="true"></i></span>
+    <div>
+      <h3>{% w "Scan a bill" %}</h3>
+      <p class="mute">{% w "Take a photo of the paper bill. The app reads it here on this computer and fills the lines below. Nothing is sent anywhere, and nothing is saved until you press Add." %}</p>
+    </div>
+  </div>
+
+  <label class="scandrop" data-scan-drop>
+    <input type="file" accept="image/*" capture="environment" data-scan-file hidden>
+    <i class="ti ti-camera-plus" aria-hidden="true"></i>
+    <b>{% w "Take a photo or drop it here" %}</b>
+    <span class="btn light">{% w "Choose a photo" %}</span>
+    <small class="mute">{% w "Reads printed bills in Arabic, French and English. Handwriting is not read." %}</small>
+  </label>
+
+  <div class="scanbusy" data-scan-busy hidden>
+    <div class="scanprog"><i data-scan-bar></i></div>
+    <small data-scan-step>{% w "Getting the reader ready" %}</small>
+  </div>
+
+  <div class="scanfail" data-scan-fail hidden>
+    <b><i class="ti ti-alert-triangle" aria-hidden="true"></i> {% w "This does not look like a bill." %}</b>
+    <span data-scan-why></span>
+    <button type="button" class="btn small light" data-scan-again>{% w "Scan another" %}</button>
+  </div>
+
+  <div class="scanout" data-scan-out hidden>
+    <div class="scanshot"><img alt="" data-scan-preview hidden></div>
+    <div class="scanfields">
+      <h4>{% w "Check what it read" %}</h4>
+      <p class="mute">{% w "The app can misread a blurry photo. Correct anything wrong before you add it." %}</p>
+      <form method="post" enctype="multipart/form-data" data-scan-form>{% csrf_token %}
+        <input type="hidden" name="action" value="add">
+        <input type="file" name="photo" data-scan-carry hidden>
+        <div class="kind">
+          <label><input type="radio" name="kind" value="bill" checked><span><i class="ti ti-arrow-narrow-up" aria-hidden="true"></i> {% w "Bill to pay" %}</span></label>
+          <label><input type="radio" name="kind" value="income"><span><i class="ti ti-arrow-narrow-down" aria-hidden="true"></i> {% w "Money expected" %}</span></label>
+        </div>
+        <div class="row">
+          <div style="flex:2"><label for="sc-what">{% w "Name" %} <i class="scanmark" data-mark="name"></i></label>
+            <input id="sc-what" type="text" name="what" maxlength="200" required></div>
+          <div><label for="sc-amount">{% w "Amount" %} ({{ shop.currency }}) <i class="scanmark" data-mark="amount"></i></label>
+            <input id="sc-amount" type="number" name="amount" min="1" step="any" required inputmode="decimal"></div>
+          <div><label for="sc-due">{% w "Due date" %} <i class="scanmark" data-mark="due"></i></label>
+            <input id="sc-due" type="date" name="due" required></div>
+        </div>
+        <div class="scanact">
+          <button class="btn">{% w "Add this line" %}</button>
+          <button type="button" class="btn light" data-scan-again>{% w "Scan another" %}</button>
+        </div>
+      </form>
+      <details class="scanraw"><summary>{% w "Text read from the photo" %}</summary><pre data-scan-raw></pre></details>
+    </div>
+  </div>
+</section>
 
 <div class="card">
 <h3>{% w "Coming up" %}</h3>
@@ -33,25 +92,64 @@
 <tbody>
 {% for p in planned %}
 <tr>
-  <td><b>{{ p.what }}</b>{% if p.late_now %} <span class="pill careful">{% w "late" %}</span>{% endif %}</td>
+  <td><b>{{ p.what }}</b>{% if p.late_now %} <span class="pill careful">{% w "late" %}</span>{% endif %}
+    {% if p.photo %}<a class="photochip" href="{% url 'bill_photo' shop.id p.id %}" target="_blank" rel="noopener" title="{% w 'See the photo' %}"><i class="ti {% if p.photo.is_pdf %}ti-file-type-pdf{% else %}ti-photo{% endif %}" aria-hidden="true"></i> {% if p.photo.is_pdf %}{% w "PDF" %}{% else %}{% w "Photo" %}{% endif %}</a>{% endif %}</td>
   <td class="r money {% if p.amount < 0 %}out{% else %}in{% endif %}">{% da p.amount True %}</td>
   <td>{% day p.due %}</td>
   <td>{% usual p %}</td>
   <td>{% if p.expected_date %}<b>{% day p.expected_date %}</b>{% else %}<span class="pill danger">{% w "may never pay" %}</span>{% endif %}{% if not p.in_forecast and not p.lost %} <small>({% w "after 30 days" %})</small>{% endif %}</td>
   <td style="white-space:nowrap">
-    <form method="post" class="inline">{% csrf_token %}<input type="hidden" name="action" value="paid"><input type="hidden" name="id" value="{{ p.id }}"><button class="btn small" title="{% w 'Mark as paid today' %}">✓ {% w "Paid" %}</button></form>
-    <form method="post" class="inline" onsubmit="return confirm('{% w 'Delete this line?' %}')">{% csrf_token %}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ p.id }}"><button class="btn small light" title="{% w 'Delete' %}">✕</button></form>
+    <form method="post" class="inline">{% csrf_token %}<input type="hidden" name="action" value="paid"><input type="hidden" name="id" value="{{ p.id }}"><button class="btn small" title="{% w 'Mark as paid today' %}"><i class="ti ti-check" aria-hidden="true"></i> {% w "Paid" %}</button></form>
+    <button type="button" class="btn small light" data-edit="e{{ p.id }}" title="{% w 'Edit this line' %}"><i class="ti ti-pencil" aria-hidden="true"></i> {% w "Edit" %}</button>
+    <form method="post" class="inline" onsubmit="return confirm('{% w 'Delete this line?' %}')">{% csrf_token %}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ p.id }}"><button class="btn small danger" title="{% w 'Delete' %}"><i class="ti ti-x" aria-hidden="true"></i></button></form>
   </td>
 </tr>
+<tr class="editrow" id="e{{ p.id }}" hidden><td colspan="6">
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+  <input type="hidden" name="action" value="edit"><input type="hidden" name="id" value="{{ p.id }}">
+  <div class="row">
+    <div style="flex:2"><label for="e{{ p.id }}n">{% w "Name" %}</label><input id="e{{ p.id }}n" type="text" name="what" maxlength="200" value="{{ p.what }}" required></div>
+    <div><label for="e{{ p.id }}a">{% w "Amount" %} ({{ shop.currency }})</label><input id="e{{ p.id }}a" type="number" name="amount" min="1" step="any" required inputmode="decimal" value="{{ p.edit_amount|floatformat:0 }}"></div>
+    <div><label for="e{{ p.id }}d">{% w "Due date" %}</label><input id="e{{ p.id }}d" type="date" name="due" required value="{{ p.due }}"></div>
+    <div style="flex:0;align-self:end"><button class="btn small">{% w "Save changes" %}</button></div>
+    <div style="flex:0;align-self:end"><button type="button" class="btn small light" data-edit="e{{ p.id }}">{% w "Cancel" %}</button></div>
+  </div>
+  <div class="scanrow">
+    <label for="e{{ p.id }}p"><i class="ti ti-camera" aria-hidden="true"></i> {% if p.photo %}{% w "Replace the photo" %}{% else %}{% w "Add a photo" %}{% endif %}</label>
+    <input type="file" id="e{{ p.id }}p" name="photo" accept="image/*,application/pdf" capture="environment">
+  </div></form>
+  {% if p.photo %}<form method="post" class="inline" onsubmit="return confirm('{% w 'Remove the photo of this bill?' %}')">{% csrf_token %}<input type="hidden" name="action" value="photo_delete"><input type="hidden" name="id" value="{{ p.id }}"><button class="btn small danger"><i class="ti ti-trash" aria-hidden="true"></i> {% w "Remove the photo" %}</button></form>{% endif %}
+</td></tr>
 {% empty %}<tr><td colspan="6" class="mute">{% w "Nothing yet. Add your rent first." %}</td></tr>{% endfor %}
 </tbody></table></div>
 </div>
 
 <details class="card">
   <summary>{% w "Past payments" %}{% help "past" %}</summary>
-  <div class="tablewrap"><table><thead><tr><th>{% w "Name" %}</th><th class="r">{% w "Amount" %}</th><th>{% w "Due" %}</th><th>{% w "Paid on" %}</th><th class="r">{% w "Days late" %}</th></tr></thead><tbody>
-  {% for x in past %}<tr><td>{{ x.what }}</td><td class="r money {% if x.amount < 0 %}out{% else %}in{% endif %}">{% da x.amount True %}</td><td>{% day x.due %}</td><td>{% day x.paid_on %}</td><td class="r">{{ x.days_late|default_if_none:"-" }}</td></tr>
-  {% empty %}<tr><td colspan="5" class="mute">-</td></tr>{% endfor %}
+  <div class="tablewrap"><table><thead><tr><th>{% w "Name" %}</th><th class="r">{% w "Amount" %}</th><th>{% w "Due" %}</th><th>{% w "Paid on" %}</th><th class="r">{% w "Days late" %}</th><th></th></tr></thead><tbody>
+  {% for x in past %}<tr><td>{{ x.what }}{% if x.photo %} <a class="photochip" href="{% url 'bill_photo' shop.id x.id %}" target="_blank" rel="noopener" title="{% w 'See the photo' %}"><i class="ti {% if x.photo.is_pdf %}ti-file-type-pdf{% else %}ti-photo{% endif %}" aria-hidden="true"></i> {% if x.photo.is_pdf %}{% w "PDF" %}{% else %}{% w "Photo" %}{% endif %}</a>{% endif %}</td><td class="r money {% if x.amount < 0 %}out{% else %}in{% endif %}">{% da x.amount True %}</td><td>{% day x.due %}</td><td>{% day x.paid_on %}</td><td class="r">{{ x.days_late|default_if_none:"-" }}</td>
+  <td style="white-space:nowrap"><button type="button" class="btn small light" data-edit="p{{ x.id }}" title="{% w 'Edit this line' %}"><i class="ti ti-pencil" aria-hidden="true"></i> {% w "Edit" %}</button></td></tr>
+  <tr class="editrow" id="p{{ x.id }}" hidden><td colspan="6">
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    <input type="hidden" name="action" value="edit"><input type="hidden" name="id" value="{{ x.id }}">
+    <div class="row">
+      <div style="flex:2"><label for="p{{ x.id }}n">{% w "Name" %}</label><input id="p{{ x.id }}n" type="text" name="what" maxlength="200" value="{{ x.what }}" required></div>
+      <div><label for="p{{ x.id }}a">{% w "Amount" %} ({{ shop.currency }})</label><input id="p{{ x.id }}a" type="number" name="amount" min="1" step="any" required inputmode="decimal" value="{{ x.edit_amount|floatformat:0 }}"></div>
+      <div><label for="p{{ x.id }}d">{% w "Due date" %}</label><input id="p{{ x.id }}d" type="date" name="due" required value="{{ x.due }}"></div>
+      <div><label for="p{{ x.id }}o">{% w "Paid on" %}</label><input id="p{{ x.id }}o" type="date" name="paid_on" required value="{{ x.paid_on }}"></div>
+      <div style="flex:0;align-self:end"><button class="btn small">{% w "Save changes" %}</button></div>
+      <div style="flex:0;align-self:end"><button type="button" class="btn small light" data-edit="p{{ x.id }}">{% w "Cancel" %}</button></div>
+    </div>
+    <div class="scanrow">
+      <label for="p{{ x.id }}p"><i class="ti ti-camera" aria-hidden="true"></i> {% if x.photo %}{% w "Replace the photo" %}{% else %}{% w "Add a photo" %}{% endif %}</label>
+      <input type="file" id="p{{ x.id }}p" name="photo" accept="image/*,application/pdf" capture="environment">
+    </div></form>
+    {% if x.photo %}<form method="post" class="inline" onsubmit="return confirm('{% w 'Remove the photo of this bill?' %}')">{% csrf_token %}<input type="hidden" name="action" value="photo_delete"><input type="hidden" name="id" value="{{ x.id }}"><button class="btn small danger"><i class="ti ti-trash" aria-hidden="true"></i> {% w "Remove the photo" %}</button></form>{% endif %}
+  </td></tr>
+  {% empty %}<tr><td colspan="6" class="mute">-</td></tr>{% endfor %}
   </tbody></table></div>
 </details>
+{{ scancfg|json_script:"scancfg" }}
+<script src="{% static 'vendor/tesseract/tesseract.min.js' %}"></script>
+<script src="{% static 'js/scan.js' %}?v=4"></script>
 {% endblock %}

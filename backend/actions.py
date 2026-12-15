@@ -7,6 +7,7 @@ so both always behave the same. Errors are raised as UserError with a short Engl
 (the pages translate it, the API returns it as {"error": ...}).
 """
 from datetime import date, timedelta
+from pathlib import Path
 
 from django.db import transaction as db_tx
 
@@ -114,20 +115,112 @@ def mark_paid(shop, line_id, paid_on=None):
 
 
 def delete_line(shop, line_id):
-    n, _ = Transaction.objects.filter(shop=shop, pk=line_id).exclude(type="start").delete()
-    if not n:
+    t = Transaction.objects.filter(shop=shop, pk=line_id).exclude(type="start").first()
+    if not t:
         raise UserError("This line does not exist.")
+    t.drop_photo()
+    t.delete()
 
 
-def planned_lines(fc):
-    """The forecast's planned list, sorted by the day the money is expected."""
-    return sorted(fc["planned"], key=lambda p: (p["expected_date"] or "9999", p["due"]))
+def edit_line(shop, line_id, what=None, amount=None, due=None, paid_on=None):
+    """Change a bill or a money-expected line after it was added.
+
+    Only the fields given are touched. A line already marked paid can also have
+    its paid-on day corrected. The first balance and the daily sales lines are
+    not editable here: they have their own pages.
+    """
+    t = Transaction.objects.filter(shop=shop, pk=line_id, type__in=["bill", "customer"]).first()
+    if not t:
+        raise UserError("This line does not exist.")
+    if what is not None:
+        what = str(what).strip()
+        if not what:
+            raise UserError("Please enter a name.")
+        t.what = what[:200]
+    if amount is not None:
+        value = _amount(amount)
+        income = t.type == "customer"
+        t.money_in, t.money_out = (value, 0) if income else (0, value)
+    if due is not None:
+        t.due_date = _day(due)
+        if t.status == "planned":
+            # a planned line sits on its due date until it is paid
+            t.date = t.due_date
+    if paid_on is not None and t.status == "done":
+        t.date = _day(paid_on)
+    t.save()
+    return t
+
+
+# ------------------------------------------------------------------ photo of the paper bill
+PHOTO_TYPES = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".heic", ".heif", ".pdf"}
+PHOTO_MAX_BYTES = 10 * 1024 * 1024
+
+
+def set_photo(shop, line_id, upload):
+    """Attach a photo (or PDF) of the paper bill to a line. Replaces any earlier one."""
+    if not upload:
+        raise UserError("Please choose a photo of the bill.")
+    name = getattr(upload, "name", "") or "photo"
+    ext = Path(name).suffix.lower()
+    if ext not in PHOTO_TYPES:
+        raise UserError("A bill photo must be an image (JPG, PNG, WEBP, HEIC) or a PDF.")
+    if getattr(upload, "size", 0) > PHOTO_MAX_BYTES:
+        raise UserError("That file is too big: 10 MB is the limit.")
+    t = Transaction.objects.filter(shop=shop, pk=line_id, type__in=["bill", "customer"]).first()
+    if not t:
+        raise UserError("This line does not exist.")
+    t.drop_photo()
+    t.photo = upload
+    t.photo_name = Path(name).name[:200]
+    t.save()
+    return t
+
+
+def clear_photo(shop, line_id):
+    t = Transaction.objects.filter(shop=shop, pk=line_id).first()
+    if not t:
+        raise UserError("This line does not exist.")
+    t.drop_photo()
+    t.save()
+    return t
+
+
+def photo_line(shop, line_id):
+    """The line, only if it belongs to this shop and really has a photo."""
+    t = Transaction.objects.filter(shop=shop, pk=line_id).exclude(photo="").first()
+    if not t or not t.photo:
+        raise UserError("This line does not exist.")
+    return t
+
+
+def _photos_of(shop, ids):
+    rows = Transaction.objects.filter(shop=shop, pk__in=[i for i in ids if i is not None])
+    return {t.id: {"name": t.photo_name or "bill", "is_pdf": (t.photo.name or "").lower().endswith(".pdf")}
+            for t in rows if t.photo}
+
+
+def planned_lines(fc, shop=None):
+    """The forecast's planned list, sorted by the day the money is expected.
+
+    The forecast itself comes from the frozen model, so the photo is looked up
+    here and added on top: the model never sees it.
+    """
+    rows = sorted(fc["planned"], key=lambda p: (p["expected_date"] or "9999", p["due"]))
+    if shop is None:
+        return rows
+    photos = _photos_of(shop, [p.get("id") for p in rows])
+    # the edit form asks for a plain positive amount; the sign comes from the line's type
+    return [{**p, "photo": photos.get(p.get("id")), "edit_amount": abs(p["amount"])} for p in rows]
 
 
 def past_payments(shop, n=15):
     rows = Transaction.objects.filter(shop=shop, status="done", type__in=["bill", "customer"]).order_by("-date")[:n]
-    return [{"id": t.id, "what": t.what, "amount": t.amount, "due": t.due_date.isoformat() if t.due_date else None,
-             "paid_on": t.date.isoformat(), "days_late": (t.date - t.due_date).days if t.due_date else None}
+    return [{"id": t.id, "what": t.what, "amount": t.amount, "edit_amount": abs(t.amount),
+             "due": t.due_date.isoformat() if t.due_date else None,
+             "paid_on": t.date.isoformat(), "days_late": (t.date - t.due_date).days if t.due_date else None,
+             "photo": {"name": t.photo_name or "bill",
+                       "is_pdf": (t.photo.name or "").lower().endswith(".pdf")} if t.photo else None}
             for t in rows]
 
 

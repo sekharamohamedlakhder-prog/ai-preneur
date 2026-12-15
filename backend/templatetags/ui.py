@@ -59,7 +59,7 @@ def help(context, key):
     if not h:
         return ""
     txt = h.get(lang) or h["en"]
-    return mark_safe(f'<button type="button" class="q" aria-label="?" data-tip="{_esc(txt)}">?</button>')
+    return mark_safe(f'<button type="button" class="q" aria-label="{_esc(txt)}" data-tip="{_esc(txt)}">?</button>')
 
 
 @register.simple_tag

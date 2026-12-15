@@ -4,7 +4,7 @@
 <div class="card"><form method="post">{% csrf_token %}
 <div class="row">
   <div><label>{% w "Day" %}</label><input type="date" name="day" value="{{ next_day|date:'Y-m-d' }}" max="{{ today|date:'Y-m-d' }}" required></div>
-  <div style="flex:2"><label>{% w "Sales of the day" %} ({{ shop.currency }})</label><input type="number" name="amount" min="0" step="any" required inputmode="decimal" autofocus style="font-size:22px"></div>
+  <div style="flex:2"><label>{% w "Sales of the day" %} ({{ shop.currency }})</label><input type="number" name="amount" min="0" step="any" required inputmode="decimal" autofocus class="big-num"></div>
   <div style="flex:0"><button class="btn big">{% w "Save" %}</button></div>
 </div></form></div>
 <div class="card"><h3>{% w "Last days" %}</h3><table><thead><tr><th>{% w "Day" %}</th><th class="r">{% w "Sales" %}</th></tr></thead><tbody>

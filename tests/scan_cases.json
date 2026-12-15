@@ -1,0 +1,178 @@
+[
+ {
+  "label": "French invoice: NET A PAYER wins over Total HT",
+  "text": "SARL ALIMENTS DU SUD\nRC 16/00-1234567 B 09\nFacture N 2026-0412\nDate: 02/12/2026\nEcheance: 16/12/2026\nSucre 50kg 10 4 500,00 45 000,00\nTotal HT 69 000,00\nTVA 19% 13 110,00\nNET A PAYER 82 110,00",
+  "want": {
+   "amount": 82110,
+   "due": "2026-12-16",
+   "readable": true
+  }
+ },
+ {
+  "label": "a name the shop already uses is recognised",
+  "text": "WHOLESALER AHMED\nBon de livraison\nle 05/01/2027\nTotal: 25 000,00 DA",
+  "want": {
+   "amount": 25000,
+   "due": "2027-01-05",
+   "name": "Wholesaler Ahmed"
+  }
+ },
+ {
+  "label": "English receipt with dot decimals",
+  "text": "GREEN MARKET LTD\nInvoice no 99881\nDue date 2027-03-01\nSubtotal 1,250.00\nAmount due 1,350.00",
+  "want": {
+   "amount": 1350,
+   "due": "2027-03-01"
+  }
+ },
+ {
+  "label": "no total word: the biggest number wins",
+  "text": "BOULANGERIE EL NASR\n12/11/2026\npain 300\ngateaux 1 700\nlait 450",
+  "want": {
+   "amount": 1700,
+   "due": "2026-11-12"
+  }
+ },
+ {
+  "label": "an invoice number is not an amount",
+  "text": "SONELGAZ\nFacture N 4512398745\nRC 0912345\nMontant: 9 870,50\nEcheance 20/01/2027",
+  "want": {
+   "amount": 9870.5,
+   "due": "2027-01-20"
+  }
+ },
+ {
+  "label": "a phone number is not an amount",
+  "text": "PLOMBERIE SUD\nTel 0551 23 45 67\nEcheance 01/09/2027\nMontant 3 200,00",
+  "want": {
+   "amount": 3200,
+   "due": "2027-09-01"
+  }
+ },
+ {
+  "label": "table columns are not glued into one number",
+  "text": "FOURNISSEUR\nEcheance 10/04/2027\nSucre 10 4 500,00 45 000,00\nNET A PAYER 45 000,00",
+  "want": {
+   "amount": 45000,
+   "due": "2027-04-10"
+  }
+ },
+ {
+  "label": "the total may sit on the next line",
+  "text": "FOURNISSEUR NORD\nEcheance 10/04/2027\nNET A PAYER\n   15 400,00",
+  "want": {
+   "amount": 15400,
+   "due": "2027-04-10"
+  }
+ },
+ {
+  "label": "an impossible date is not invented",
+  "text": "Y SARL\n25/13/2027\nTotal 900,00",
+  "want": {
+   "amount": 900,
+   "due": null
+  }
+ },
+ {
+  "label": "a photo that is not a bill is refused",
+  "text": "smiling\noutdoors\ntree",
+  "want": {
+   "readable": false
+  }
+ },
+ {
+  "label": "noise is refused",
+  "text": "~~~ ### ...\n?!?!",
+  "want": {
+   "readable": false
+  }
+ },
+ {
+  "label": "a lone date is not enough to be a bill",
+  "text": "14/06/2027",
+  "want": {
+   "readable": false
+  }
+ },
+ {
+  "label": "Arabic bill with Arabic-Indic digits",
+  "text": "شركة النور للتوزيع\nرقم الفاتورة ٢٠٢٦-٠٤١٢\nالتاريخ ٠٢/١٢/٢٠٢٦\nالاستحقاق ١٦/١٢/٢٠٢٦\nالمجموع ٨٢ ١١٠٫٠٠",
+  "want": {
+   "amount": 82110,
+   "due": "2026-12-16",
+   "readable": true
+  }
+ },
+ {
+  "label": "Arabic words with Latin digits",
+  "text": "مخبزة الأمل\nالاستحقاق 05/02/2027\nالمبلغ 7 250,00",
+  "want": {
+   "amount": 7250,
+   "due": "2027-02-05"
+  }
+ },
+ {
+  "label": "alef and taa marbuta spelling still matches",
+  "text": "مؤسسة الجنوب\nأجل الدفع 10/04/2027\nالإجمالي 15 400,00",
+  "want": {
+   "amount": 15400,
+   "due": "2027-04-10"
+  }
+ },
+ {
+  "label": "an Arabic name the shop already uses is recognised",
+  "text": "فاتورة\nشراء كبير\nالاستحقاق 16/12/2026\nالمجموع 600 000,00",
+  "want": {
+   "amount": 600000,
+   "due": "2026-12-16",
+   "name": "شراء كبير"
+  }
+ },
+ {
+  "label": "Arabic comma is a separator, not a decimal point",
+  "text": "شركة س\nالاستحقاق 01/03/2027\nالمجموع 3 200,50",
+  "want": {
+   "amount": 3200.5,
+   "due": "2027-03-01"
+  }
+ },
+ {
+  "label": "mixed Arabic and French bill",
+  "text": "SARL EL NOUR / شركة النور\nEcheance 20/05/2027\nالمجموع / Total 12 750,00",
+  "want": {
+   "amount": 12750,
+   "due": "2027-05-20"
+  }
+ },
+ {
+  "label": "a name containing 'no' is not mistaken for a guard word",
+  "text": "SARL EL NOUR\nEcheance : 20/05/2027\nTotal TTC : 12 750,00",
+  "want": {
+   "name": "SARL EL NOUR",
+   "amount": 12750,
+   "due": "2027-05-20"
+  }
+ },
+ {
+  "label": "invisible direction marks are stripped from the name",
+  "text": "SARL EL NOUR / ‏شركة النور‎\nEcheance : 20/05/2027\nTotal : 12 750,00",
+  "want": {
+   "name": "SARL EL NOUR / شركة النور",
+   "amount": 12750
+  }
+ },
+ {
+  "label": "a registry line is still skipped as a name",
+  "text": "RC 16/00-12345\nSOCIETE X\nEcheance 01/02/2027\nTotal 500,00",
+  "want": {
+   "name": "SOCIETE X"
+  }
+ },
+ {
+  "label": "a phone line is still skipped as a name",
+  "text": "Tel 0551 22 33 44\nSOCIETE Y\nEcheance 01/02/2027\nTotal 500,00",
+  "want": {
+   "name": "SOCIETE Y"
+  }
+ }
+]

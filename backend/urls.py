@@ -20,6 +20,7 @@ urlpatterns = [
     # main
     path(S, pages.forecast, name="forecast"),
     path(S + "bills/", pages.bills, name="bills"),
+    path(S + "bills/<int:line_id>/photo/", pages.bill_photo, name="bill_photo"),
     path(S + "sales/", pages.sales, name="sales"),
     path(S + "import/", pages.import_upload, name="import"),
     path(S + "import/columns/", pages.import_map, name="import_map"),
@@ -34,6 +35,7 @@ urlpatterns = [
     path(S + "extras/who-to-chase/", pages.extra_chase, name="chase"),
     path(S + "extras/safe-to-spend/", pages.extra_spend, name="spend"),
     path(S + "extras/long-term/", pages.extra_long, name="long"),
+    path(S + "assistant/", pages.assistant, name="assistant"),
 
     # ---------------- JSON API (docs/API.md)
     path("api/csrf", api.csrf),

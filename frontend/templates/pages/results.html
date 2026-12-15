@@ -40,5 +40,5 @@
 <li>{% w "1,000 possible futures: each payment gets one of its past delays at random; normal days get past surprises in blocks of 7 days, x2.0 for days 1-14 and x3.5 for days 15-30." %}</li>
 <li>{% w "Read the futures: middle = expected cash, 10th and 90th = bad and good case, share under the cushion = chance. Watch 25-40%, Danger 40%+ or expected under the cushion." %}</li>
 <li>{% w "Test: pretend every past Sunday is today, forecast with only what was known, compare with reality, 15 forecasts per shop. Practice on 30 shops, then a final exam on 30 new shops run once." %}</li>
-</ol><p>{% w "Frozen settings" %}: N=1000, H=30, K_NEAR=2.0, K_FAR=3.5, WATCH=0.25, DANGER=0.40, MAIN=0.30, MIN_OWN=3. {% w "No AI writes the sentences: fixed templates filled with these numbers." %}</p></div></details>
+</ol><p class="note">{% w "Bad case = 10th percentile, good case = 90th percentile: an 80% prediction interval." %}</p><p>{% w "Frozen settings" %}: N=1000, H=30, K_NEAR=2.0, K_FAR=3.5, WATCH=0.25, DANGER=0.40, MAIN=0.30, MIN_OWN=3. {% w "No AI writes the sentences: fixed templates filled with these numbers." %}</p></div></details>
 {% endblock %}

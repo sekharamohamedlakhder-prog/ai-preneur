@@ -3,13 +3,34 @@
 {% include "parts/title.html" with title="Forecast" help="page_forecast" sub="Next 30 days, from your first balance, bills and sales." %}
 
 {% if not steps.done %}
-<div class="card steps">
-  <h3>{% w "Get started" %}{% help "page_start" %}</h3>
-  <ol>
-    <li class="{% if steps.balance %}ok{% endif %}"><a href="{% url 'settings' shop.id %}">{% w "Set your first balance" %}</a></li>
-    <li class="{% if steps.bills %}ok{% endif %}"><a href="{% url 'bills' shop.id %}">{% w "Add your bills and money expected" %}</a></li>
-    <li class="{% if steps.sales %}ok{% endif %}"><a href="{% url 'sales' shop.id %}">{% w "Enter your sales each day" %}</a></li>
-  </ol>
+<div class="card" style="margin-bottom:16px">
+  <p style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:10px">{% w "Get started" %}{% help "page_start" %}</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+    <a href="{% url 'settings' shop.id %}" style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:var(--r-sm);border:1px solid {% if steps.balance %}var(--ok){% else %}var(--line){% endif %};text-decoration:none;background:{% if steps.balance %}var(--ok-soft){% else %}var(--soft){% endif %}">
+      <i class="ti {% if steps.balance %}ti-circle-check{% else %}ti-circle{% endif %}" style="font-size:16px;color:{% if steps.balance %}var(--ok){% else %}var(--mute){% endif %};flex-shrink:0"></i>
+      <span style="font-size:13px;font-weight:{% if steps.balance %}600{% else %}400{% endif %};color:{% if steps.balance %}var(--ok){% else %}var(--mute){% endif %}">{% w "Opening balance" %}</span>
+    </a>
+    <a href="{% url 'bills' shop.id %}" style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:var(--r-sm);border:1px solid {% if steps.bills %}var(--ok){% else %}var(--line){% endif %};text-decoration:none;background:{% if steps.bills %}var(--ok-soft){% else %}var(--soft){% endif %}">
+      <i class="ti {% if steps.bills %}ti-circle-check{% else %}ti-circle{% endif %}" style="font-size:16px;color:{% if steps.bills %}var(--ok){% else %}var(--mute){% endif %};flex-shrink:0"></i>
+      <span style="font-size:13px;font-weight:{% if steps.bills %}600{% else %}400{% endif %};color:{% if steps.bills %}var(--ok){% else %}var(--mute){% endif %}">{% w "Bills & income" %}</span>
+    </a>
+    <a href="{% url 'sales' shop.id %}" style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:var(--r-sm);border:1px solid {% if steps.sales %}var(--ok){% else %}var(--line){% endif %};text-decoration:none;background:{% if steps.sales %}var(--ok-soft){% else %}var(--soft){% endif %}">
+      <i class="ti {% if steps.sales %}ti-circle-check{% else %}ti-circle{% endif %}" style="font-size:16px;color:{% if steps.sales %}var(--ok){% else %}var(--mute){% endif %};flex-shrink:0"></i>
+      <span style="font-size:13px;font-weight:{% if steps.sales %}600{% else %}400{% endif %};color:{% if steps.sales %}var(--ok){% else %}var(--mute){% endif %}">{% w "Daily sales" %}</span>
+    </a>
+  </div>
+</div>
+{% endif %}
+
+{% if fc.status == 'danger' or fc.status == 'careful' %}
+<div class="fc-alert {{ fc.status }}">
+  <i class="ti ti-alert-triangle"></i>
+  {% if alert_day %}{% w "Cash may drop below your safety cushion on" %} <b style="margin-inline-start:4px">{% day alert_day %}</b>{% else %}{% w "Cash is running low — check the forecast table." %}{% endif %}
+</div>
+{% else %}
+<div class="fc-alert ok">
+  <i class="ti ti-circle-check"></i>
+  {% w "Cash stays safe for the next 30 days." %}
 </div>
 {% endif %}
 
@@ -56,7 +77,24 @@
   <p><b>2.</b> {% w "Payday days (26th to 3rd) get their own extra:" %} <b class="money">{% da fc.payday_extra %}</b></p>
   <p><b>3.</b> {% w "Each bill is placed on its due date + its usual delay." %}</p>
   <p><b>4.</b> {% w "1,000 possible futures. Middle = expected, 1 in 10 lower = bad case." %}</p>
+  <p class="note">{% w "Bad case = 10th percentile, good case = 90th percentile: an 80% prediction interval." %}</p>
   <p class="note">{% w "Tested on 30 new shops: 91% of danger days caught." %} <a href="{% url 'results' %}">{% w "Model results" %} →</a></p>
   </div>
 </details>
+
+<p class="side-sec" style="padding:0;margin:8px 0 10px">{% w "What if?" %}</p>
+<div class="extra-cards">
+  <a href="{% url 'late' shop.id %}" class="extra-card">
+    <i class="ti ti-clock"></i>
+    <div><b>{% w "Late payment" %}</b><small>{% w "What if a customer pays late?" %}</small></div>
+  </a>
+  <a href="{% url 'chase' shop.id %}" class="extra-card">
+    <i class="ti ti-users"></i>
+    <div><b>{% w "Who to chase" %}</b><small>{% w "Which customers to follow up with?" %}</small></div>
+  </a>
+  <a href="{% url 'spend' shop.id %}" class="extra-card">
+    <i class="ti ti-wallet"></i>
+    <div><b>{% w "Safe to spend?" %}</b><small>{% w "Can you afford a big purchase?" %}</small></div>
+  </a>
+</div>
 {% endblock %}

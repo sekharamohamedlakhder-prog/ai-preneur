@@ -7,6 +7,7 @@ Extras      late payment · who to chase · safe to spend · long term
 """
 from datetime import date, timedelta
 from functools import wraps
+from pathlib import Path
 from types import SimpleNamespace
 
 from django.conf import settings
@@ -15,7 +16,7 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.db import transaction as db_tx
-from django.http import Http404, HttpResponse
+from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
@@ -52,7 +53,10 @@ def shop_page(page, needs_data=True):
 
 
 def show(request, template, shop=None, **kw):
-    return render(request, "pages/" + template, {"shop": shop, "page": getattr(request, "page", ""), **kw})
+    ctx = {"shop": shop, "page": getattr(request, "page", "")}
+    if shop and request.user.is_authenticated:
+        ctx["all_shops"] = Shop.objects.filter(owner=request.user).order_by("name").only("id", "name")
+    return render(request, "pages/" + template, {**ctx, **kw})
 
 
 def _err(request, e):
@@ -127,12 +131,14 @@ def try_demo(request):
 def forecast(request, shop):
     f = actions.forecast(shop, request.lang)
     fc = f["forecast"]
-    return show(request, "forecast.html", shop, fc=fc, s=f["text"], cards=f["cards"], week=f["coming_up"], few_sales=f["few_sales"],
-                steps=actions.setup_steps(shop), chart=chart_data(fc),
-                days=[{"date": d, "expected": fc["expected"][j], "bad": fc["bad"][j], "good": fc["good"][j],
-                       "chance": fc["chance_below"][j], "level": fc["level"][j],
-                       "items": [p for p in fc["planned"] if p["expected_date"] == d]}
-                      for j, d in enumerate(fc["dates"])],
+    days = [{"date": d, "expected": fc["expected"][j], "bad": fc["bad"][j], "good": fc["good"][j],
+             "chance": fc["chance_below"][j], "level": fc["level"][j],
+             "items": [p for p in fc["planned"] if p["expected_date"] == d]}
+            for j, d in enumerate(fc["dates"])]
+    alert_day = next((d["date"] for d in days if d["level"] in ("danger", "watch")), None)
+    return show(request, "forecast.html", shop, fc=fc, s=f["text"], cards=f["cards"], week=f["coming_up"],
+                few_sales=f["few_sales"], steps=actions.setup_steps(shop), chart=chart_data(fc),
+                days=days, alert_day=alert_day,
                 normal=[{"name": DAYS_FULL[request.lang][w],
                          "v": fc["normal_day"].get(w, fc["normal_day"].get(str(w), 0))} for w in range(7)])
 
@@ -148,8 +154,10 @@ def bills(request, shop):
                 what = request.POST.get("what_" + kind) or request.POST.get("what")
                 if what == choices.OTHER:
                     what = request.POST.get("what_other")
-                actions.add_planned(shop, kind, what,
-                                    request.POST.get("amount"), request.POST.get("due"))
+                line = actions.add_planned(shop, kind, what,
+                                           request.POST.get("amount"), request.POST.get("due"))
+                if request.FILES.get("photo"):
+                    actions.set_photo(shop, line.id, request.FILES["photo"])
                 messages.success(request, word("Added. Forecast updated.", request.lang))
             elif a == "paid":
                 actions.mark_paid(shop, request.POST.get("id"), request.POST.get("paid_on"))
@@ -157,16 +165,84 @@ def bills(request, shop):
             elif a == "delete":
                 actions.delete_line(shop, request.POST.get("id"))
                 messages.success(request, word("Deleted. Forecast updated.", request.lang))
+            elif a == "edit":
+                actions.edit_line(shop, request.POST.get("id"), what=request.POST.get("what"),
+                                  amount=request.POST.get("amount"), due=request.POST.get("due"),
+                                  paid_on=request.POST.get("paid_on") or None)
+                if request.FILES.get("photo"):
+                    actions.set_photo(shop, request.POST.get("id"), request.FILES["photo"])
+                messages.success(request, word("Changed. Forecast updated.", request.lang))
+            elif a == "photo":
+                actions.set_photo(shop, request.POST.get("id"), request.FILES.get("photo"))
+                messages.success(request, word("Photo of the bill saved.", request.lang))
+            elif a == "photo_delete":
+                actions.clear_photo(shop, request.POST.get("id"))
+                messages.success(request, word("Photo removed.", request.lang))
         except UserError as e:
             _err(request, e)
         return redirect("bills", shop.id)
     fc = actions.forecast(shop, request.lang)["forecast"]
-    return show(request, "bills.html", shop, fc=fc, planned=actions.planned_lines(fc), past=actions.past_payments(shop),
+    return show(request, "bills.html", shop, fc=fc, scancfg=_scan_config(request, shop),
+                planned=actions.planned_lines(fc, shop), past=actions.past_payments(shop),
                 steps=actions.setup_steps(shop), today=date.today(), other=choices.OTHER,
                 name_lists=[{"kind": kind, "used": choices.shop_names(shop, type_),
                              "usual": [n for _, n in choices.options(names, request.lang)]}
                             for kind, type_, names in (("bill", "bill", choices.BILLS),
                                                        ("income", "customer", choices.INCOME))])
+
+
+def _scan_config(request, shop):
+    """Everything scan.js needs: where the reader's files are, the names this shop
+    already uses (so a known supplier is recognised), and the words to show."""
+    lang = request.lang
+    static = settings.STATIC_URL
+    return {
+        "workerPath": static + "vendor/tesseract/worker.min.js",
+        "corePath": static + "vendor/tesseract/tesseract-core-simd-lstm.wasm.js",
+        "langPath": static + "vendor/tesseract/lang",
+        # Read with the Latin reader first, then with the Arabic one if that was poor
+        # (see scan.js): loading both into one reader makes each of them worse.
+        # An Arabic shop is most likely holding an Arabic bill, so it starts there.
+        "langs": ["ara", "fra+eng"] if lang == "ar" else ["fra+eng", "ara"],
+        "names": choices.shop_names(shop, "bill") + choices.shop_names(shop, "customer"),
+        "words": {
+            "loading": word("Getting the reader ready", lang),
+            "reading": word("Reading the bill", lang),
+            "read": word("read", lang),
+            "guess": word("best guess", lang),
+            "notfound": word("not found", lang),
+            "unreadable": word("No amount and no date could be found on this photo. Type the line by hand in Add, above.", lang),
+            "pdf": word("Scanning reads photos only. For a PDF, add the line by hand and attach the file with Edit.", lang),
+            "notimage": word("That file is not a photo.", lang),
+            "broken": word("The reader could not start. Type the line by hand in Add, above.", lang),
+        },
+    }
+
+
+# ------------------------------------------------------------------ photo of a paper bill
+# Bill photos are NOT static files. They are served only here, so that the login
+# and the shop-owner check of @shop_page run on every single read.
+_PHOTO_TYPES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp",
+                ".gif": "image/gif", ".heic": "image/heic", ".heif": "image/heif", ".pdf": "application/pdf"}
+
+
+@shop_page("bills", needs_data=False)
+def bill_photo(request, shop, line_id):
+    try:
+        t = actions.photo_line(shop, line_id)
+    except UserError:
+        raise Http404
+    ext = Path(t.photo.name).suffix.lower()
+    r = FileResponse(t.photo.open("rb"), content_type=_PHOTO_TYPES.get(ext, "application/octet-stream"))
+    # never let a browser guess a different type, and never run anything the file carries.
+    # The browser's own picture viewer styles itself inline, so that much is allowed;
+    # scripts, frames and plugins are not.
+    r["X-Content-Type-Options"] = "nosniff"
+    r["Content-Security-Policy"] = ("default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; "
+                                    "script-src 'none'; object-src 'none'; frame-ancestors 'self'")
+    r["Referrer-Policy"] = "no-referrer"
+    r["Content-Disposition"] = 'inline; filename="%s"' % (Path(t.photo_name or "bill").name.replace('"', ""))
+    return r
 
 
 # ------------------------------------------------------------------ main: sales of the day
@@ -420,3 +496,23 @@ def extra_spend(request, shop):
 @shop_page("long")
 def extra_long(request, shop):
     return show(request, "extra_long.html", shop, rv=extras_actions.long_term(shop, request.lang))
+
+
+# ------------------------------------------------------------------ assistant (ask your data, RAG interface preview)
+@shop_page("assistant", needs_data=False)
+def assistant(request, shop):
+    key = f"assistant_{shop.id}"
+    chat = request.session.get(key, [])
+    if request.method == "POST":
+        if request.POST.get("action") == "clear":
+            request.session.pop(key, None)
+            return redirect("assistant", shop.id)
+        q = (request.POST.get("question") or "").strip()
+        if q:
+            chat = chat + [{"role": "user", "text": q},
+                           {"role": "bot", "text": word(
+                               "Not connected to your data yet. This is only a preview of the assistant.",
+                               request.lang)}]
+            request.session[key] = chat
+        return redirect("assistant", shop.id)
+    return show(request, "assistant.html", shop, chat=chat)

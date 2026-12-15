@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+{% include "parts/title.html" with title="Ask your data" help="page_assistant" sub="Ask a question about this shop in plain words." %}
+<div class="card chat-card">
+  <div class="chat-log" id="chat-log">
+    {% if not chat %}
+    <div class="chat-empty">
+      <i class="ti ti-message-chatbot-2" aria-hidden="true"></i>
+      <p>{% w 'Ask about your bills, sales or forecast. For example: "How much do I owe this month?"' %}</p>
+    </div>
+    {% else %}
+      {% for m in chat %}
+      <div class="chat-msg {{ m.role }}"><div class="chat-bubble">{{ m.text }}</div></div>
+      {% endfor %}
+    {% endif %}
+  </div>
+  <form method="post" class="chat-form">
+    {% csrf_token %}
+    <input type="text" name="question" placeholder="{% w 'Type your question' %}" autocomplete="off" autofocus required>
+    <button class="btn" type="submit"><i class="ti ti-send" aria-hidden="true"></i>{% w "Ask" %}</button>
+  </form>
+</div>
+{% if chat %}
+<form method="post">{% csrf_token %}<input type="hidden" name="action" value="clear">
+  <button class="btn ghost small" type="submit">{% w "Clear conversation" %}</button>
+</form>
+{% endif %}
+<p class="note">{% w "Preview only: answers are not yet generated from your data." %}</p>
+<script>
+(function() {
+  var log = document.getElementById('chat-log');
+  if (log) log.scrollTop = log.scrollHeight;
+})();
+</script>
+{% endblock %}

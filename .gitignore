@@ -7,3 +7,4 @@ staticfiles/
 wheels/
 .idea/
 .vscode/
+uploads/

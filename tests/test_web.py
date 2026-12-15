@@ -2,12 +2,14 @@
 Run: python manage.py test tests
 """
 import json
+import shutil
+import tempfile
 from datetime import date, timedelta
 
 from django.contrib.auth.models import User
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
-from django.test import Client, TestCase
+from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
 from backend import actions, jury
@@ -15,7 +17,15 @@ from backend.models import ForecastRun, Shop
 
 YESTERDAY = date.today() - timedelta(days=1)
 
+# Bill photos written by the tests go to a throwaway folder, never to the real uploads/.
+MEDIA = tempfile.mkdtemp(prefix="cash-assistant-tests-")
 
+
+def tearDownModule():
+    shutil.rmtree(MEDIA, ignore_errors=True)
+
+
+@override_settings(MEDIA_ROOT=MEDIA)
 class Pages(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -85,6 +95,74 @@ class Pages(TestCase):
         self.client.post(reverse("bills", args=[s]), {"action": "delete", "id": line.id})
         self.assertFalse(self.green.transactions.filter(what="Test bill").exists())
 
+    def test_bill_can_be_edited_after_adding(self):
+        s = self.green.id
+        due = (date.fromisoformat(actions.forecast(self.green)["forecast"]["today"]) + timedelta(days=5)).isoformat()
+        self.client.post(reverse("bills", args=[s]),
+                         {"action": "add", "kind": "bill", "what": "Typo bill", "amount": "7000", "due": due})
+        line = self.green.transactions.get(what="Typo bill")
+        later = (date.fromisoformat(due) + timedelta(days=3)).isoformat()
+        self.client.post(reverse("bills", args=[s]),
+                         {"action": "edit", "id": line.id, "what": "Fixed bill", "amount": "9500", "due": later})
+        line.refresh_from_db()
+        self.assertEqual((line.what, line.money_out, line.money_in), ("Fixed bill", 9500, 0))
+        self.assertEqual(line.due_date.isoformat(), later)
+        # the forecast must use the new amount, not the old one
+        hit = [p for p in actions.forecast(self.green)["forecast"]["planned"] if p["id"] == line.id]
+        self.assertEqual(hit[0]["amount"], -9500)
+
+    def test_edit_keeps_the_side_of_money_expected(self):
+        s = self.green.id
+        due = (date.fromisoformat(actions.forecast(self.green)["forecast"]["today"]) + timedelta(days=4)).isoformat()
+        self.client.post(reverse("bills", args=[s]),
+                         {"action": "add", "kind": "income", "what": "A customer", "amount": "1000", "due": due})
+        line = self.green.transactions.get(what="A customer")
+        self.client.post(reverse("bills", args=[s]),
+                         {"action": "edit", "id": line.id, "what": "A customer", "amount": "2500", "due": due})
+        line.refresh_from_db()
+        self.assertEqual((line.money_in, line.money_out, line.type), (2500, 0, "customer"))
+
+    def test_paid_bill_can_have_its_paid_day_corrected(self):
+        s = self.green.id
+        line = self.green.transactions.filter(status="done", type="bill").first()
+        due = line.due_date.isoformat()
+        paid = (line.due_date + timedelta(days=6)).isoformat()
+        self.client.post(reverse("bills", args=[s]),
+                         {"action": "edit", "id": line.id, "what": line.what,
+                          "amount": str(int(line.money_out)), "due": due, "paid_on": paid})
+        line.refresh_from_db()
+        self.assertEqual((line.status, line.date.isoformat()), ("done", paid))
+
+    def test_bill_photo_round_trip(self):
+        s = self.green.id
+        due = (date.fromisoformat(actions.forecast(self.green)["forecast"]["today"]) + timedelta(days=5)).isoformat()
+        self.client.post(reverse("bills", args=[s]),
+                         {"action": "add", "kind": "bill", "what": "Photo bill", "amount": "100", "due": due,
+                          "photo": SimpleUploadedFile("facture.png", b"\x89PNG\r\n\x1a\n fake", content_type="image/png")})
+        line = self.green.transactions.get(what="Photo bill")
+        self.assertTrue(line.photo)
+        self.assertEqual(line.photo_name, "facture.png")
+        path = line.photo.path
+        r = self.client.get(reverse("bill_photo", args=[s, line.id]))
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r["X-Content-Type-Options"], "nosniff")
+        # removing the photo also removes the file from the disk
+        self.client.post(reverse("bills", args=[s]), {"action": "photo_delete", "id": line.id})
+        line.refresh_from_db()
+        self.assertFalse(line.photo)
+        self.assertFalse(__import__("os").path.exists(path))
+
+    def test_only_an_image_or_pdf_can_be_attached(self):
+        s = self.green.id
+        line = self.green.transactions.filter(status="planned").first()
+        r = self.client.post(reverse("bills", args=[s]),
+                             {"action": "photo", "id": line.id,
+                              "photo": SimpleUploadedFile("evil.html", b"<script>", content_type="text/html")},
+                             follow=True)
+        self.assertContains(r, "must be an image")
+        line.refresh_from_db()
+        self.assertFalse(line.photo)
+
     def test_bad_amount_is_refused(self):
         r = self.client.post(reverse("bills", args=[self.green.id]),
                              {"action": "add", "kind": "bill", "what": "X", "amount": "-5", "due": "2027-01-01"}, follow=True)
@@ -113,6 +191,7 @@ class Pages(TestCase):
         self.assertEqual(r.status_code, 200)
 
 
+@override_settings(MEDIA_ROOT=MEDIA)
 class NewShop(TestCase):
     """A new shop: first balance, then bills. No sales yet: forecast = balance + planned in/out."""
 
@@ -146,6 +225,17 @@ class NewShop(TestCase):
         green = Shop.objects.get(name="Green Store (example)")
         self.assertEqual(self.client.get(reverse("forecast", args=[green.id])).status_code, 404)
         self.assertEqual(self.client.get(f"/api/shops/{green.id}/forecast").status_code, 404)
+
+    def test_other_owner_cannot_read_a_bill_photo(self):
+        call_command("load_demo", stdout=open("nul" if __import__("os").name == "nt" else "/dev/null", "w"))
+        green = Shop.objects.get(name="Green Store (example)")
+        line = green.transactions.filter(status="planned").first()
+        actions.set_photo(green, line.id, SimpleUploadedFile("bill.png", b"fake", content_type="image/png"))
+        url = reverse("bill_photo", args=[green.id, line.id])
+        self.assertEqual(self.client.get(url).status_code, 404)        # signed in as someone else
+        self.assertEqual(Client().get(url).status_code, 302)           # signed out -> login
+        line.refresh_from_db()
+        line.drop_photo()
 
 
 class Api(TestCase):
