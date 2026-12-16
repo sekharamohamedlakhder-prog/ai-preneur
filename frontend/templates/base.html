@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont/dist/tabler-icons.min.css">
 <link rel="stylesheet" href="{% static 'css/app.css' %}?v=20">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 30'><path d='M2 15 C6 5 14 1 22 1 C30 1 38 5 42 15 C38 25 30 29 22 29 C14 29 6 25 2 15Z' fill='%23141414'/><ellipse cx='22' cy='14.5' rx='11' ry='10' fill='%23D2D2D2'/><path d='M11 14 C14 14 15 21 20.5 14.5 C26 8 28 14 33 14' stroke='%23141414' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='22' cy='22.5' r='2.2' fill='%23141414'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 30'><path d='M2 15 C5 7 13 5 22 5 C31 5 39 7 42 15 C39 23 31 25 22 25 C13 25 5 23 2 15Z' fill='%23141414'/><ellipse cx='22' cy='14' rx='12' ry='9' fill='%23D2D2D2'/><path d='M11 13 C15 13 19 20 22 20 C25 20 29 13 33 13' stroke='%23141414' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='22' cy='23' r='2' fill='%23141414'/></svg>">
 <script>
 window.CA = {label: "{{ shop.currency|default:'DA'|escapejs }}",
   L: {expected: "{% w 'Expected cash' %}", range: "{% w 'Likely range' %}", alt: "{% w 'What if' %}", real: "{% w 'Really happened' %}", day7: "{% w 'Day 7' %}"}};
@@ -17,7 +17,7 @@ window.CA = {label: "{{ shop.currency|default:'DA'|escapejs }}",
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="{% url 'home' %}"><svg width="34" height="23" viewBox="0 0 44 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0"><path d="M2 15 C6 5 14 1 22 1 C30 1 38 5 42 15 C38 25 30 29 22 29 C14 29 6 25 2 15Z" fill="#141414"/><ellipse cx="22" cy="14.5" rx="11" ry="10" fill="#D2D2D2"/><path d="M11 14 C14 14 15 21 20.5 14.5 C26 8 28 14 33 14" stroke="#141414" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="22.5" r="2.2" fill="#141414"/></svg><span>basira</span></a>
+  <a class="logo" href="{% url 'home' %}"><svg width="34" height="23" viewBox="0 0 44 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0"><path d="M2 15 C5 7 13 5 22 5 C31 5 39 7 42 15 C39 23 31 25 22 25 C13 25 5 23 2 15Z" fill="#141414"/><ellipse cx="22" cy="14" rx="12" ry="9" fill="#D2D2D2"/><path d="M11 13 C15 13 19 20 22 20 C25 20 29 13 33 13" stroke="#141414" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="23" r="2" fill="#141414"/></svg><span>basira</span></a>
   {% if shop %}<span class="shopname">{{ shop.name }}</span>{% endif %}
   <span class="grow"></span>
   <nav class="langs" aria-label="Language">
@@ -36,7 +36,7 @@ window.CA = {label: "{{ shop.currency|default:'DA'|escapejs }}",
   <nav class="side">
     <!-- Brand + shop switcher (desktop) -->
     <div class="side-header">
-      <a class="logo" href="{% url 'home' %}"><svg width="34" height="23" viewBox="0 0 44 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0"><path d="M2 15 C6 5 14 1 22 1 C30 1 38 5 42 15 C38 25 30 29 22 29 C14 29 6 25 2 15Z" fill="#141414"/><ellipse cx="22" cy="14.5" rx="11" ry="10" fill="#D2D2D2"/><path d="M11 14 C14 14 15 21 20.5 14.5 C26 8 28 14 33 14" stroke="#141414" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="22.5" r="2.2" fill="#141414"/></svg><span>basira</span></a>
+      <a class="logo" href="{% url 'home' %}"><svg width="34" height="23" viewBox="0 0 44 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0"><path d="M2 15 C5 7 13 5 22 5 C31 5 39 7 42 15 C39 23 31 25 22 25 C13 25 5 23 2 15Z" fill="#141414"/><ellipse cx="22" cy="14" rx="12" ry="9" fill="#D2D2D2"/><path d="M11 13 C15 13 19 20 22 20 C25 20 29 13 33 13" stroke="#141414" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="23" r="2" fill="#141414"/></svg><span>basira</span></a>
       <div class="shop-switcher">
         <button type="button" class="side-shop" onclick="toggleShops(this)" style="width:100%;background:none;cursor:pointer;text-align:start">
           <span class="side-shop-ic"><i class="ti ti-building-store" aria-hidden="true"></i></span>
