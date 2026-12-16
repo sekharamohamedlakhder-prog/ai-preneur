@@ -1,7 +1,7 @@
 /* Cash Assistant: one file, no internet needed */
 :root{
   --bg:#F7F8F8; --paper:#ffffff; --ink:#393E41; --mute:#737B7D; --mute2:#9AA1A2; --line:#E7EBE8; --soft:#F3F5F4;
-  --brand:#157F1F; --brand2:#11691A; --brand-soft:#EDF4ED; --accent:#00AF54;
+  --brand:#141414; --brand2:#2D2D2D; --brand-soft:#F0F0F0; --accent:#6366F1;
   --danger:#D00000; --danger-soft:#FCEBEC; --warn:#A66B18; --warn-soft:#FFF3E4; --ok:#157F1F; --ok-soft:#EDF4ED;
   --band:rgba(21,127,31,.10); --shadow:0 2px 12px rgba(57,62,65,.045);
   --shadow-lg:0 4px 20px rgba(57,62,65,.07); --shadow-dd:0 8px 28px rgba(57,62,65,.10);
@@ -24,8 +24,7 @@ small,.mute{color:var(--mute)}
 /* top bar */
 .top{position:sticky;top:0;z-index:20;background:#fff;color:var(--ink);display:flex;align-items:center;gap:14px;padding:10px 20px;border-bottom:1px solid var(--line)}
 .top a{color:var(--ink);text-decoration:none}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--brand)}
-.logo i{width:30px;height:30px;border-radius:var(--r-btn);background:var(--brand);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink)}
 .top .shopname{font-size:14px;color:var(--mute);border-inline-start:1px solid var(--line);padding-inline-start:14px}
 .top .grow{flex:1}
 .langs{display:flex;gap:2px;background:var(--soft);border-radius:var(--r-btn);padding:3px}

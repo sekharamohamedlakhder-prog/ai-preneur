@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% w "Cash Assistant" %}</title>
+<title>Basira</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont/dist/tabler-icons.min.css">
 <link rel="stylesheet" href="{% static 'css/app.css' %}?v=10">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23157F1F'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>C</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 30'><path d='M2 15 C6 5 14 1 22 1 C30 1 38 5 42 15 C38 25 30 29 22 29 C14 29 6 25 2 15Z' fill='%23141414'/><ellipse cx='22' cy='14.5' rx='11' ry='10' fill='%23D2D2D2'/><path d='M11 14 C14 14 15 21 20.5 14.5 C26 8 28 14 33 14' stroke='%23141414' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='22' cy='22.5' r='2.2' fill='%23141414'/></svg>">
 </head>
 <body>
 <div class="auth">
@@ -17,11 +17,17 @@
 <!-- ───── LEFT: HERO ───── -->
 <section class="hero">
 
-  <!-- Top row: logo + language switcher -->
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px">
-    <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff">
-      <span style="width:32px;height:32px;border-radius:7px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-weight:800;font-size:16px;flex-shrink:0">C</span>
-      {% w "Cash Assistant" %}
+  <!-- Top row: Basira logo + language switcher -->
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:36px">
+    <div style="display:flex;align-items:center;gap:11px">
+      <!-- Basira eye mark — white/dark inverted for dark hero -->
+      <svg width="42" height="28" viewBox="0 0 44 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0">
+        <path d="M2 15 C6 5 14 1 22 1 C30 1 38 5 42 15 C38 25 30 29 22 29 C14 29 6 25 2 15Z" fill="white"/>
+        <ellipse cx="22" cy="14.5" rx="11" ry="10" fill="#141414"/>
+        <path d="M11 14 C14 14 15 21 20.5 14.5 C26 8 28 14 33 14" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="22" cy="22.5" r="2.2" fill="white"/>
+      </svg>
+      <span style="font-weight:700;font-size:20px;color:#fff;letter-spacing:-.01em">basira</span>
     </div>
     <nav style="display:flex;gap:2px;background:rgba(255,255,255,.12);border-radius:6px;padding:3px;flex-shrink:0">
       <a href="?lang=ar" style="padding:4px 10px;border-radius:4px;font-size:13px;text-decoration:none;color:rgba(255,255,255,.7){% if lang == 'ar' %};background:rgba(255,255,255,.2);color:#fff;font-weight:600{% endif %}">عر</a>
@@ -30,9 +36,9 @@
     </nav>
   </div>
 
-  <!-- Headline -->
-  <h1 style="margin-bottom:8px">{% w "Will your cash run short?" %}</h1>
-  <p style="font-size:15px;opacity:.85;line-height:1.6;margin-bottom:22px;max-width:400px">{% w "7-day and 30-day cash forecast for Algerian merchants. Know the day, the amount, and what to do." %}</p>
+  <!-- Tagline as the brand promise — the whole product in one line -->
+  <h1 style="margin-bottom:10px;font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.1">{% w "See it before it happens." %}</h1>
+  <p style="font-size:15px;opacity:.75;line-height:1.65;margin-bottom:26px;max-width:400px">{% w "7-day and 30-day cash forecast for Algerian merchants. Know the day, the amount, and what to do." %}</p>
 
   <!-- Key stats -->
   <div style="display:flex;gap:20px;margin-bottom:22px;flex-wrap:wrap;align-items:flex-end">

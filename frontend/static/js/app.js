@@ -194,30 +194,6 @@
     sync();
   });
 
-  /* ---- KPI / aCard count-up ---- */
-  document.addEventListener("DOMContentLoaded", function() {
-    if (window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-    document.querySelectorAll(".kpi b, .acard b").forEach(function(b) {
-      var orig = b.textContent.trim();
-      var neg = orig.startsWith("-") || orig.startsWith("−");
-      /* only count up elements that contain a 3+ digit money-like number */
-      var digits = orig.replace(/[^\d]/g, "");
-      if (!digits || digits.length < 3) return;
-      var abs = parseInt(digits, 10);
-      if (isNaN(abs) || abs < 100) return;
-      var t0 = null;
-      var dur = Math.max(500, Math.min(900, 300 + abs / 1000));
-      b.textContent = money(0);
-      requestAnimationFrame(function tick(now) {
-        if (!t0) t0 = now;
-        var p = Math.min(1, (now - t0) / dur);
-        var eased = 1 - Math.pow(1 - p, 3);
-        b.textContent = money((neg ? -1 : 1) * Math.round(eased * abs));
-        if (p < 1) requestAnimationFrame(tick); else b.textContent = orig;
-      });
-    });
-  });
-
   /* jury page: same sales on every past day */
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-fill-past]");
